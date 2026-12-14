@@ -1328,6 +1328,60 @@
   })();
 </script>
 
+  <!-- LICZNIK WYŚWIETLEŃ STRONY (PRL) -->
+<footer id="prlVisitCounterBar" style="max-width:960px; margin:20px auto 12px; padding:12px 16px; background:#1b1613; border:1px solid #362b24; border-radius:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; font-size:0.84rem; color:#b9a99a;">
+  <div>
+    <strong style="color:#e3a765;">PRL — Pracownia Rękodzieła Lokalnego</strong> • Zawiercie
+  </div>
+  <div style="display:flex; align-items:center; gap:8px; background:#241d19; border:1px solid #362b24; padding:6px 12px; border-radius:999px;">
+    <span>Wyświetlenia strony:</span>
+    <strong id="visitCountValue" style="color:#e3a765; font-size:0.95rem;">...</strong>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    const countEl = document.getElementById("visitCountValue");
+    if (!countEl) return;
+
+    // Unikalny klucz licznika dla Twojego projektu na GitHub Pages
+    const namespace = "prlzawiercie-github-io-start";
+    const key = "page-views";
+    const sessionKey = "prl_counted_view_v1";
+    const alreadyCounted = sessionStorage.getItem(sessionKey) === "1";
+
+    // Jeśli użytkownik już był na stronie w tej sesji, pobieramy sam stan bez podbijania;
+    // przy nowym wejściu zwiększamy licznik o 1 (/up).
+    const endpoint = alreadyCounted
+      ? `https://api.counterapi.dev/v1/${encodeURIComponent(namespace)}/${encodeURIComponent(key)}/`
+      : `https://api.counterapi.dev/v1/${encodeURIComponent(namespace)}/${encodeURIComponent(key)}/up`;
+
+    fetch(endpoint)
+      .then((res) => {
+        if (!res.ok) throw new Error("Błąd odpowiedzi licznika");
+        return res.json();
+      })
+      .then((data) => {
+        const val = typeof data.count === "number" ? data.count : data.value;
+        if (typeof val === "number") {
+          countEl.textContent = val.toLocaleString("pl-PL");
+          if (!alreadyCounted) {
+            sessionStorage.setItem(sessionKey, "1");
+          }
+        } else {
+          countEl.textContent = "—";
+        }
+      })
+      .catch(() => {
+        // Awaryjnie lokalny licznik, gdyby zewnętrzne API było chwilowo niedostępne
+        const fallbackKey = "prl_local_visits_fallback";
+        const current = (parseInt(localStorage.getItem(fallbackKey) || "0", 10) || 0) + (alreadyCounted ? 0 : 1);
+        localStorage.setItem(fallbackKey, String(current));
+        if (!alreadyCounted) sessionStorage.setItem(sessionKey, "1");
+        countEl.textContent = current.toLocaleString("pl-PL");
+      });
+  })();
+</script>
   
 </body>
 </html>
