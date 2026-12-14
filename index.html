@@ -1383,42 +1383,131 @@
   })();
 </script>
 
-<!-- MODUŁ: AUTOMATYCZNY NR ZAMÓWIENIA + LINK POTWIERDZAJĄCY -->
+<!-- MODUŁ: ZAKŁADKA "REALIZACJE ZAMÓWIEŃ" OBOK "PRZYKŁADOWYCH WZORÓW" -->
 <script>
   (function () {
-    // Wklej tutaj adres URL swojego wdrożonego Google Apps Script (Web App), jeśli chcesz wysyłać potwierdzenia jednym kliknięciem
-    const APPS_SCRIPT_CONFIRM_URL = "WKLEJ_TUTAJ_LINK_GOOGLE_APPS_SCRIPT";
+    // Aktualna lista realizacji — możesz tu dopisywać kolejne zlecenia i statusy
+    const PRL_ORDERS = [
+      { code: "PRL-101", client: "Jakub", item: "Skrzynka na wczepy — wzór na wieczko", status: "W realizacji", note: "Wypalanie grafiki i przygotowanie do wysyłki" },
+      { code: "PRL-102", client: "Anna", item: "Deska z dedykacją", status: "Czeka na wysyłkę", note: "Gotowe, czeka na nadanie paczki" },
+      { code: "PRL-103", client: "Marek", item: "Komplet zawieszek", status: "Zakończone", note: "Odebrane / dostarczone" },
+      { code: "PRL-104", client: "Kowal88", item: "Tarcza pamiątkowa", status: "Zlecone", note: "Przyjęte do kolejki realizacji" }
+    ];
 
-    // Generuje krótki numer zamówienia przy starcie lub kliknięciu
-    function generateOrderCode() {
-      const rand = Math.floor(1000 + Math.random() * 9000);
-      return `PRL-${rand}`; }  let currentOrderCode = generateOrderCode();  // Dodajemy subtelny badge z numerem zamówienia nad podsumowaniem zamówienia, jeśli istnieje #orderSummary const summaryEl = document.getElementById("orderSummary"); let badgeEl = document.getElementById("prlLiveOrderBadge");  if (summaryEl && !badgeEl) { badgeEl = document.createElement("div"); badgeEl.id = "prlLiveOrderBadge"; badgeEl.style.cssText = "display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; padding:8px 12px; background:#241d19; border:1px solid #362b24; border-radius:10px; font-size:0.83rem;"; summaryEl.parentNode.insertBefore(badgeEl, summaryEl); }  function buildConfirmUrl(orderCode, clientRaw, prodVal) { if (!APPS_SCRIPT_CONFIRM_URL \vert{}\vert{} APPS_SCRIPT_CONFIRM_URL.startsWith("WKLEJ_")) { return "(najpierw wklej URL Google Apps Script w APPS_SCRIPT_CONFIRM_URL)"; } // Próba wyciągnięcia e-maila, jeśli klient wpisał go np. w polu klienta const emailMatch = (clientRaw \vert{}\vert{} "").match(/[^\s@]+@[^\s@]+\.[^\s@]+/); const clientEmail = emailMatch ? emailMatch[0] : "";  const params = new URLSearchParams({ order: orderCode, client: clientRaw \vert{}\vert{} "Klient", email: clientEmail, item: prodVal \vert{}\vert{} "" }); return `${APPS_SCRIPT_CONFIRM_URL}?${params.toString()}`; }  const origBuildOrderBody = window.buildOrderBody; const origUpdateOrderPreview = window.updateOrderPreview;  window.buildOrderBody = function () { const base = typeof origBuildOrderBody === "function" ? origBuildOrderBody() : ""; const client = document.getElementById("clientName")?.value.trim() \vert{}\vert{} "(nie podano)"; const prod = document.getElementById("productSelect")?.value \vert{}\vert{} ""; const confirmLink = buildConfirmUrl(currentOrderCode, client, prod);  const cleanBase = base.replace( "ZAMÓWIENIE — PRL (Pracownia Rękodzieła Lokalnego)", `ZAMÓWIENIE [${currentOrderCode}] — PRL (Pracownia Rękodzieła Lokalnego)`
-      );
-
-      return `${cleanBase}\nNumer zamówienia: ${currentOrderCode}\nLink potwierdzenia przyjęcia: ${confirmLink}`;
+    const STATUS_COLORS = {
+      "Zlecone": "#b9a99a",
+      "W realizacji": "#e3a765",
+      "Czeka na wysyłkę": "#63b3ed",
+      "Zakończone": "#68d391"
     };
 
-    window.updateOrderPreview = function () {
-      if (typeof origUpdateOrderPreview === "function") {
-        origUpdateOrderPreview();
-      }
-      if (badgeEl) {
-        badgeEl.innerHTML = `
-          <div>Numer bieżącego zlecenia: <strong style="color:#e3a765;">${currentOrderCode}</strong></div>
-          <button type="button" id="prlRegenCodeBtn" style="background:#1b1613; color:#f7f1ea; border:1px solid #362b24; border-radius:8px; padding:4px 10px; font-size:0.78rem; cursor:pointer;">Nowy numer</button>
-        `;
-        const regenBtn = document.getElementById("prlRegenCodeBtn");
-        if (regenBtn && !regenBtn.dataset.bound) {
-          regenBtn.dataset.bound = "1";
-          regenBtn.addEventListener("click", function () {
-            currentOrderCode = generateOrderCode();
-            window.updateOrderPreview();
-          });
-        }
-      }
-    };
+    // Znajdujemy nagłówek "Przykładowe wzory i propozycje (układ aukcyjny)" oraz elementy poniżej niego
+    const allHeadings = Array.from(document.querySelectorAll("h2"));
+    const wzoryHeading = allHeadings.find((h) => h.textContent.includes("Przykładowe wzory i propozycje"));
+    const wzoryHeadRow = wzoryHeading ? wzoryHeading.closest(".section-head") : null;
+    const filtersEl = document.getElementById("filters");
+    const gridEl = document.getElementById("grid");
 
-    window.updateOrderPreview();
+    if (!wzoryHeadRow || !filtersEl || !gridEl) return;
+
+    // Tworzymy kontener przycisków zakładek obok tytułu sekcji
+    const tabsWrap = document.createElement("div");
+    tabsWrap.id = "prlCatalogTopTabs";
+    tabsWrap.style.cssText = "display:flex; flex-wrap:wrap; gap:8px; align-items:center;";
+    tabsWrap.innerHTML = `
+      <button type="button" id="prlTabBtnWzory" class="chip active">Przykładowe wzory</button>
+      <button type="button" id="prlTabBtnRealizacje" class="chip">Realizacje zamówień</button>
+    `;
+    wzoryHeadRow.appendChild(tabsWrap);
+
+    // Tworzymy panel "Realizacje zamówień" tuż pod siatką wzorów
+    const panelEl = document.createElement("section");
+    panelEl.id = "prlRealizacjeCatalogPanel";
+    panelEl.style.cssText =
+      "display:none; background:#1b1613; border:1px solid #c88a4b; border-radius:16px; padding:16px; margin-bottom:16px; color:#f7f1ea;";
+    panelEl.innerHTML = `
+      <p style="font-size:0.86rem; color:#b9a99a; margin-bottom:10px;">
+        Wpisz numer zamówienia (np. <strong>PRL-101</strong>), imię lub nazwę wyrobu, aby sprawdzić jego status.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <input type="text" id="prlCatalogOrderSearch" placeholder="Np. PRL-101 lub Jakub" style="flex:1; min-width:180px; background:#241d19; color:#f7f1ea; border:1px solid #362b24; border-radius:10px; padding:9px 12px; font-size:0.9rem;" />
+        <select id="prlCatalogOrderStatus" style="background:#241d19; color:#f7f1ea; border:1px solid #362b24; border-radius:10px; padding:9px 12px; font-size:0.88rem;">
+          <option value="ALL">Wszystkie statusy</option>
+          <option value="Zlecone">Zlecone</option>
+          <option value="W realizacji">W realizacji</option>
+          <option value="Czeka na wysyłkę">Czeka na wysyłkę</option>
+          <option value="Zakończone">Zakończone</option>
+        </select>
+      </div>
+      <div id="prlCatalogOrdersList" style="display:grid; gap:8px;"></div>
+    `;
+    gridEl.parentNode.insertBefore(panelEl, gridEl.nextSibling);
+
+    // Jeśli na stronie był już wcześniejszy osobny moduł realizacji na dole, chowamy go żeby nie dublować widoku
+    const legacyModule = document.getElementById("prlRealizacjeModule");
+    if (legacyModule) {
+      legacyModule.style.display = "none";
+    }
+
+    const btnWzory = document.getElementById("prlTabBtnWzory");
+    const btnRealizacje = document.getElementById("prlTabBtnRealizacje");
+    const searchInput = document.getElementById("prlCatalogOrderSearch");
+    const statusSelect = document.getElementById("prlCatalogOrderStatus");
+    const listEl = document.getElementById("prlCatalogOrdersList");
+
+    function renderCatalogOrders() {
+      const q = (searchInput.value || "").trim().toLowerCase();
+      const st = statusSelect.value || "ALL";
+
+      const matches = PRL_ORDERS.filter((o) => {
+        const okQuery =
+          !q ||
+          o.code.toLowerCase().includes(q) ||
+          o.client.toLowerCase().includes(q) ||
+          o.item.toLowerCase().includes(q);
+        const okStatus = st === "ALL" || o.status === st;
+        return okQuery && okStatus;
+      });
+
+      if (!matches.length) {
+        listEl.innerHTML = `<div style="background:#241d19; border:1px solid #362b24; border-radius:10px; padding:12px; font-size:0.85rem; color:#b9a99a;">Nie znaleziono realizacji dla podanych kryteriów.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = matches
+        .map((o) => {
+          const color = STATUS_COLORS[o.status] || "#e3a765";
+          return `
+            <div style="background:#241d19; border:1px solid #362b24; border-radius:10px; padding:10px 12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+              <div>
+                <strong style="color:#e3a765;">${o.code}</strong> • <span>${o.client}</span> — <span style="color:#eadcc9;">${o.item}</span>
+                <div style="font-size:0.78rem; color:#b9a99a; margin-top:2px;">${o.note}</div>
+              </div>
+              <span style="border:1px solid ${color}; color:${color}; border-radius:999px; padding:4px 10px; font-size:0.78rem; font-weight:800;">${o.status}</span>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function setCatalogTab(tabName) {
+      const showWzory = tabName === "wzory";
+      btnWzory.classList.toggle("active", showWzory);
+      btnRealizacje.classList.toggle("active", !showWzory);
+
+      filtersEl.style.display = showWzory ? "" : "none";
+      gridEl.style.display = showWzory ? "" : "none";
+      panelEl.style.display = showWzory ? "none" : "block";
+
+      if (!showWzory) {
+        renderCatalogOrders();
+      }
+    }
+
+    btnWzory.addEventListener("click", () => setCatalogTab("wzory"));
+    btnRealizacje.addEventListener("click", () => setCatalogTab("realizacje"));
+    searchInput.addEventListener("input", renderCatalogOrders);
+    statusSelect.addEventListener("change", renderCatalogOrders);
   })();
 </script>
   
