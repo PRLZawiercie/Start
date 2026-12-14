@@ -1771,6 +1771,312 @@
 </script>
 </body>
 </html>
-  
+
+<script>
+(() => {
+  // 1. WKLEJ TUTAJ SWÓJ LINK DO WDRAŻENIA WEB APP Z APPS SCRIPT dodawanie nowych wspolnikow :
+  const PARTNERS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbynh1evnAu3CGiZbew-DLRfIjOowjl88jwkZgm6R4qk-TU-gZB7JF36NWypCj6y_mOGoQ/exec';
+  const DEFAULT_WORKSHOP_CODE = 'PRL2026';
+  const SESSION_STORAGE_KEY = 'prl_partner_session_v1';
+
+  const state = {
+    partner: null, // { id, name, role }
+    pin: '',
+    orders: []
+  };
+
+  // Pomocniczy wywoływacz Apps Script (bez preflight CORS, kompatybilny z ContentService)
+  async function callPartnerApi(payload) {
+    if (!PARTNERS_SCRIPT_URL || PARTNERS_SCRIPT_URL.startsWith('WKLEJ_TUTAJ')) {
+      throw new Error('Najpierw wklej link Web App z Apps Script w stałej PARTNERS_SCRIPT_URL.');
+    }
+
+    const response = await fetch(PARTNERS_SCRIPT_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const text = await response.text();
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch (_) {
+      throw new Error('Niepoprawna odpowiedź z Apps Script: ' + text.slice(0, 120));
+    }
+
+    if (!data.ok) {
+      throw new Error(data.error || 'Wystąpił błąd po stronie serwera.');
+    }
+
+    return data;
+  }
+
+  function saveSession(partner, pin) {
+    try {
+      sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({ partner, pin }));
+    } catch (_) {}
+  }
+
+  function loadSession() {
+    try {
+      const raw = sessionStorage.getItem(SESSION_STORAGE_KEY);
+      if (!raw) return null;
+      return JSON.parse(raw);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function clearSession() {
+    try {
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+    } catch (_) {}
+  }
+
+  function setStatusMessage(msg, isError = false) {
+    const el = document.getElementById('partnerStatusMsg');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.style.color = isError ? '#dc2626' : '#15803d';
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // Pobranie listy dostępnych kont wspólników do selecta logowania
+  async function refreshPartnersSelect() {
+    const select = document.getElementById('partnerLoginSelect');
+    if (!select) return;
+
+    try {
+      const data = await callPartnerApi({
+        action: 'listPartners',
+        workshopCode: DEFAULT_WORKSHOP_CODE
+      });
+
+      const list = Array.isArray(data.partners) ? data.partners : [];
+      if (list.length === 0) {
+        select.innerHTML = '<option value="">Brak zarejestrowanych wspólników</option>';
+        return;
+      }
+
+      select.innerHTML = list
+        .map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (${escapeHtml(p.id)})</option>`)
+        .join('');
+    } catch (err) {
+      select.innerHTML = '<option value="">Błąd ładowania wspólników</option>';
+      setStatusMessage(err.message, true);
+    }
+  }
+
+  // Rejestracja nowego wspólnika (kod PRL2026 + własny PIN min. 4 znaki)
+  async function handlePartnerRegister(e) {
+    if (e) e.preventDefault();
+
+    const workshopCode = (document.getElementById('partnerWorkshopCode')?.value || DEFAULT_WORKSHOP_CODE).trim();
+    const name = (document.getElementById('partnerRegName')?.value || '').trim();
+    const pin = (document.getElementById('partnerRegPin')?.value || '').trim();
+
+    try {
+      setStatusMessage('Rejestrowanie wspólnika...');
+      const data = await callPartnerApi({
+        action: 'registerPartner',
+        workshopCode,
+        name,
+        pin
+      });
+
+      setStatusMessage(`Zarejestrowano: ${data.partner.name} (${data.partner.id}). Możesz się zalogować.`);
+      document.getElementById('partnerRegName').value = '';
+      document.getElementById('partnerRegPin').value = '';
+
+      await refreshPartnersSelect();
+      const select = document.getElementById('partnerLoginSelect');
+      if (select && data.partner?.id) {
+        select.value = data.partner.id;
+      }
+    } catch (err) {
+      setStatusMessage(err.message, true);
+    }
+  }
+
+  // Logowanie wspólnika po ID + PIN
+  async function handlePartnerLogin(e) {
+    if (e) e.preventDefault();
+
+    const partnerId = (document.getElementById('partnerLoginSelect')?.value || '').trim();
+    const pin = (document.getElementById('partnerLoginPin')?.value || '').trim();
+
+    try {
+      setStatusMessage('Logowanie...');
+      const data = await callPartnerApi({
+        action: 'loginPartner',
+        partnerId,
+        pin
+      });
+
+      state.partner = data.partner;
+      state.pin = pin;
+      saveSession(state.partner, state.pin);
+
+      document.getElementById('partnerLoginPin').value = '';
+      setStatusMessage(`Zalogowano jako ${state.partner.name}.`);
+      updatePanelVisibility();
+      await loadPartnerOrders();
+    } catch (err) {
+      setStatusMessage(err.message, true);
+    }
+  }
+
+  function handlePartnerLogout() {
+    state.partner = null;
+    state.pin = '';
+    state.orders = [];
+    clearSession();
+    updatePanelVisibility();
+    setStatusMessage('Wylogowano z panelu wspólnika.');
+  }
+
+  // Pobranie zamówień z arkusza i wyrenderowanie listy
+  async function loadPartnerOrders() {
+    if (!state.partner || !state.pin) return;
+
+    const container = document.getElementById('partnerOrdersList');
+    if (!container) return;
+
+    try {
+      container.innerHTML = '<p>Ładowanie zamówień...</p>';
+      const data = await callPartnerApi({
+        action: 'getOrdersForPartner',
+        partnerId: state.partner.id,
+        pin: state.pin
+      });
+
+      state.orders = Array.isArray(data.orders) ? data.orders : [];
+      renderOrders();
+    } catch (err) {
+      container.innerHTML = `<p style="color:#dc2626;">${escapeHtml(err.message)}</p>`;
+    }
+  }
+
+  // Zmiana statusu zamówienia z poziomu panelu wspólnika
+  async function changeOrderStatus(orderId, newStatus) {
+    if (!state.partner || !state.pin) return;
+
+    try {
+      setStatusMessage(`Zapisywanie statusu dla ${orderId}...`);
+      await callPartnerApi({
+        action: 'updateOrderStatus',
+        partnerId: state.partner.id,
+        pin: state.pin,
+        orderId,
+        status: newStatus
+      });
+
+      setStatusMessage(`Zmieniono status zamówienia ${orderId} na: ${newStatus}`);
+      await loadPartnerOrders();
+    } catch (err) {
+      setStatusMessage(err.message, true);
+    }
+  }
+
+  function renderOrders() {
+    const container = document.getElementById('partnerOrdersList');
+    if (!container) return;
+
+    if (!state.orders.length) {
+      container.innerHTML = '<p>Brak zamówień w arkuszu.</p>';
+      return;
+    }
+
+    const statuses = [
+      'Nowe',
+      'W trakcie realizacji',
+      'Wypalanie / Obróbka',
+      'Gotowe do odbioru / Wysyłki',
+      'Zakończone',
+      'Anulowane'
+    ];
+
+    container.innerHTML = state.orders.map(order => {
+      const optionsHtml = statuses.map(st => {
+        const selected = String(order.status || '') === st ? ' selected' : '';
+        return `<option value="${escapeHtml(st)}"${selected}>${escapeHtml(st)}</option>`;
+      }).join('');
+
+      return `
+        <div class="partner-order-card" style="border:1px solid #d1d5db;border-radius:8px;padding:12px;margin-bottom:10px;">
+          <div><strong>Nr zamówienia:</strong> ${escapeHtml(order.orderId)}</div>
+          <div><strong>Klient:</strong> ${escapeHtml(order.customerName || '-')} ${order.phone ? '(' + escapeHtml(order.phone) + ')' : ''}</div>
+          <div><strong>Produkt / opis:</strong> ${escapeHtml(order.item || '')} ${order.details ? '— ' + escapeHtml(order.details) : ''}</div>
+          <div><strong>Cena:</strong> ${escapeHtml(order.price || '-')} | <strong>Aktualny status:</strong> <span>${escapeHtml(order.status || 'Nowe')}</span></div>
+          <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select data-order-status="${escapeHtml(order.orderId)}">${optionsHtml}</select>
+            <button type="button" data-save-order="${escapeHtml(order.orderId)}">Zapisz status</button>
+          </div>
+          <small style="color:#6b7280;">Ostatnia zmiana: ${escapeHtml(order.updatedBy || '-')} (${escapeHtml(order.updatedAt || '-')})</small>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function updatePanelVisibility() {
+    const authBox = document.getElementById('partnerAuthBox');
+    const dashBox = document.getElementById('partnerDashboardBox');
+    const badge = document.getElementById('partnerActiveBadge');
+
+    if (state.partner) {
+      if (authBox) authBox.style.display = 'none';
+      if (dashBox) dashBox.style.display = 'block';
+      if (badge) badge.textContent = `${state.partner.name} (${state.partner.id})`;
+    } else {
+      if (authBox) authBox.style.display = 'block';
+      if (dashBox) dashBox.style.display = 'none';
+      if (badge) badge.textContent = '';
+    }
+  }
+
+  function bindEvents() {
+    document.getElementById('partnerRegisterForm')?.addEventListener('submit', handlePartnerRegister);
+    document.getElementById('partnerLoginForm')?.addEventListener('submit', handlePartnerLogin);
+    document.getElementById('partnerLogoutBtn')?.addEventListener('click', handlePartnerLogout);
+    document.getElementById('partnerRefreshOrdersBtn')?.addEventListener('click', loadPartnerOrders);
+
+    document.getElementById('partnerOrdersList')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-save-order]');
+      if (!btn) return;
+      const orderId = btn.getAttribute('data-save-order');
+      const select = document.querySelector(`select[data-order-status="${orderId}"]`);
+      if (orderId && select) {
+        changeOrderStatus(orderId, select.value);
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    bindEvents();
+    await refreshPartnersSelect();
+
+    const saved = loadSession();
+    if (saved && saved.partner && saved.pin) {
+      state.partner = saved.partner;
+      state.pin = saved.pin;
+      updatePanelVisibility();
+      await loadPartnerOrders();
+    } else {
+      updatePanelVisibility();
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
