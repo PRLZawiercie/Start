@@ -1551,6 +1551,186 @@
 
     // Bonus: jeśli link ma ?order=PRL-101, automatycznie otworzy zakładkę i pok
 </script>
+
+<!-- MODUŁ: REALIZACJE ZAMÓWIEŃ + PANEL 3 WSPÓLNIKÓW (KUBA / MATEUSZ / KUBA) -->
+<script>
+  (function () {
+    const PRL_API_URL = "https://script.google.com/macros/s/AKfycbzjr-sxdZTnx7s3UG23-uCbFlCc2owmFcHvaLHseDfh9bZNNnUJScN5lfIDVLvzmghuag/exec";
+
+    const STAGES = ["Zlecone", "W realizacji", "Gotowy do wysyłki", "Zakończone"];
+
+    const allHeadings = Array.from(document.querySelectorAll("h2"));
+    const wzoryHeading = allHeadings.find((h) => h.textContent.includes("Przykładowe wzory i propozycje"));
+    const wzoryHeadRow = wzoryHeading ? wzoryHeading.closest(".section-head") : null;
+    const filtersEl = document.getElementById("filters");
+    const gridEl = document.getElementById("grid");
+
+    if (!wzoryHeadRow || !filtersEl || !gridEl) return;
+
+    document.getElementById("prlCatalogTopTabs")?.remove();
+    document.getElementById("prlRealizacjeCatalogPanel")?.remove();
+    document.getElementById("prlPartnerAdminPanel")?.remove();
+
+    // 1. Zakładki obok "Przykładowe wzory i propozycje"
+    const tabsWrap = document.createElement("div");
+    tabsWrap.id = "prlCatalogTopTabs";
+    tabsWrap.style.cssText = "display:flex; flex-wrap:wrap; gap:8px; align-items:center;";
+    tabsWrap.innerHTML = `
+      <button type="button" id="prlTabBtnWzory" class="chip active">Przykładowe wzory</button>
+      <button type="button" id="prlTabBtnRealizacje" class="chip">Realizacje zamówień</button>
+      <button type="button" id="prlTabBtnAdmin" class="chip">Panel Wspólnika</button>
+    `;
+    wzoryHeadRow.appendChild(tabsWrap);
+
+    // 2. Panel klienta: sprawdzanie pojedynczego zamówienia
+    const panelClient = document.createElement("section");
+    panelClient.id = "prlRealizacjeCatalogPanel";
+    panelClient.style.cssText =
+      "display:none; background:#1b1613; border:1px solid #c88a4b; border-radius:16px; padding:16px; margin-bottom:16px; color:#f7f1ea;";
+    panelClient.innerHTML = `
+      <p style="font-size:0.86rem; color:#b9a99a; margin-bottom:10px;">
+        Wklej swój numer zamówienia (np. <strong>PRL-8472</strong>), aby sprawdzić aktualny etap realizacji.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <input type="text" id="prlSingleOrderInput" placeholder="Wklej numer zamówienia..." style="flex:1; min-width:200px; background:#241d19; color:#f7f1ea; border:1px solid #362b24; border-radius:10px; padding:10px 12px; font-size:0.92rem; text-transform:uppercase;" />
+        <button type="button" id="prlCheckOrderBtn" class="btn btn-wood">Sprawdź etap</button>
+      </div>
+      <div id="prlSingleOrderResult"></div>
+    `;
+
+    // 3. Panel Admina dla 3 wspólników (Kuba 1, Mateusz, Kuba 2)
+    const panelAdmin = document.createElement("section");
+    panelAdmin.id = "prlPartnerAdminPanel";
+    panelAdmin.style.cssText =
+      "display:none; background:#1b1613; border:1px solid #c88a4b; border-radius:16px; padding:16px; margin-bottom:16px; color:#f7f1ea;";
+    panelAdmin.innerHTML = `
+      <div id="prlAdminAuthBox">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <button type="button" id="prlSubAuthLoginBtn" class="chip active">Logowanie wspólnika</button>
+          <button type="button" id="prlSubAuthRegBtn" class="chip">Pierwsza rejestracja (tylko 3 wspólników)</button>
+        </div>
+
+        <!-- LOGOWANIE -->
+        <div id="prlLoginFormBox" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:8px; align-items:end;">
+          <div>
+            <label style="display:block; font-size:0.78rem; color:#b9a99a; margin-bottom:4px;">Wspólnik</label>
+            <select id="prlLoginSelect" style="width:100%; background:#241d19; color:#f7f1ea; border:1px solid #362b24; border-radius:10px; padding:9px 11px;">
+              <option value="kuba1">Kuba (1)</option>
+              <option value="mateusz">Mateusz</option>
+              <option value="kuba2">Kuba (2)</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block; font-size:0.78rem; color:#b9a99a; margin-bottom:4px;">Twój PIN</label>
+            <input type="password" id="prlLoginPin" placeholder="Wpisz PIN" style="width:100%; background:#241d19; color:#f7f1ea; border:1px solid #362b24; border-radius:10px; padding:9px 11px;" />
+          </div>
+          <button type="button" id="prlDoLoginBtn" class="btn btn-wood">Zaloguj do panelu</button>
+        </div>
+
+        <!-- REJESTRACJA / AKTYWACJA KONTA -->
+        <div id="prlRegFormBox" style="display:none; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:8px; align-items:end;">
+          <div>
+            <label style="display:block; font-size:0.78rem; color:#b9a99a; margin-bottom:4px;">Wybierz swoje konto</label>
+            <select id="prlRegSelect" style="width:100%; background:#241d19; color:#f7f1ea; border:1px solid #362b24; border-radius:10px; padding:9px 11px;">
+              <option value="kuba1">Kuba (1)</option>
+              <option value="mateusz">Mateusz</option>
+              <option value="kuba2">Kuba (2)</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block; font-size:0.78rem; color:#b9a99a; margin-bottom:4px;">Kod pracowni PRL</label>
+            <input type="password" id="prlRegInvite" placeholder="Kod od zespołu" style="width:100%; background:#241d19; color:#f7f1ea; border:1px solid #362b24; border-radius:10px; padding:9px 11px;" />
+          </div>
+          <div>
+            <label style="display:block; font-size:0.78rem; color:#b9a99a; margin-bottom:4px;">Ustaw własny PIN</label>
+            <input type="password" id="prlRegNewPin" placeholder="Min. 4 znaki" style="width:100%; background:#241d19; color:#f7f1ea; border:1px solid #362b24; border-radius:10px; padding:9px 11px;" />
+          </div>
+          <button type="button" id="prlDoRegBtn" class="btn btn-wood">Aktywuj konto</button>
+        </div>
+
+        <div id="prlAuthMsg" style="margin-top:8px; font-size:0.83rem; color:#e3a765;"></div>
+      </div>
+
+      <!-- WIDOK PO ZALOGOWANIU -->
+      <div id="prlAdminDashboard" style="display:none;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #362b24;">
+          <div>Zalogowano jako: <strong id="prlLoggedUserName" style="color:#e3a765;">—</strong></div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" id="prlRefreshAdminBtn" class="btn btn-ghost" style="padding:6px 12px; font-size:0.8rem;">Odśwież listę</button>
+            <button type="button" id="prlLogoutBtn" class="btn btn-ghost" style="padding:6px 12px; font-size:0.8rem;">Wyloguj</button>
+          </div>
+        </div>
+
+        <!-- Ręczne dopisanie zamówienia do bazy -->
+        <div style="background:#241d19; border:1px solid #362b24; border-radius:12px; padding:10px; margin-bottom:12px;">
+          <div style="font-size:0.8rem; font-weight:700; color:#e3a765; margin-bottom:6px;">Dodaj ręcznie nowe zamówienie do śledzenia:</div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:6px;">
+            <input type="text" id="prlNewOrderCode" placeholder="Nr (np. PRL-5512)" style="background:#15110e; color:#f7f1ea; border:1px solid #362b24; border-radius:8px; padding:7px 9px; font-size:0.83rem;" />
+            <input type="text" id="prlNewOrderClient" placeholder="Klient" style="background:#15110e; color:#f7f1ea; border:1px solid #362b24; border-radius:8px; padding:7px 9px; font-size:0.83rem;" />
+            <input type="text" id="prlNewOrderItem" placeholder="Wyrób" style="background:#15110e; color:#f7f1ea; border:1px solid #362b24; border-radius:8px; padding:7px 9px; font-size:0.83rem;" />
+            <button type="button" id="prlAddNewOrderBtn" class="btn btn-wood" style="padding:7px 12px; font-size:0.82rem;">Dodaj (W realizacji)</button>
+          </div>
+        </div>
+
+        <div id="prlAdminOrdersList" style="display:grid; gap:8px;"></div>
+      </div>
+    `;
+
+    gridEl.parentNode.insertBefore(panelClient, gridEl.nextSibling);
+    gridEl.parentNode.insertBefore(panelAdmin, panelClient.nextSibling);
+
+    let sessionAuth = null;
+
+    function setTab(tab) {
+      document.getElementById("prlTabBtnWzory").classList.toggle("active", tab === "wzory");
+      document.getElementById("prlTabBtnRealizacje").classList.toggle("active", tab === "realizacje");
+      document.getElementById("prlTabBtnAdmin").classList.toggle("active", tab === "admin");
+
+      filtersEl.style.display = tab === "wzory" ? "" : "none";
+      gridEl.style.display = tab === "wzory" ? "" : "none";
+      panelClient.style.display = tab === "realizacje" ? "block" : "none";
+      panelAdmin.style.display = tab === "admin" ? "block" : "none";
+    }
+
+    document.getElementById("prlTabBtnWzory").addEventListener("click", () => setTab("wzory"));
+    document.getElementById("prlTabBtnRealizacje").addEventListener("click", () => setTab("realizacje"));
+    document.getElementById("prlTabBtnAdmin").addEventListener("click", () => setTab("admin"));
+
+    document.getElementById("prlSubAuthLoginBtn").addEventListener("click", function () {
+      this.classList.add("active");
+      document.getElementById("prlSubAuthRegBtn").classList.remove("active");
+      document.getElementById("prlLoginFormBox").style.display = "grid";
+      document.getElementById("prlRegFormBox").style.display = "none";
+      document.getElementById("prlAuthMsg").textContent = "";
+    });
+
+    document.getElementById("prlSubAuthRegBtn").addEventListener("click", function () {
+      this.classList.add("active");
+      document.getElementById("prlSubAuthLoginBtn").classList.remove("active");
+      document.getElementById("prlLoginFormBox").style.display = "none";
+      document.getElementById("prlRegFormBox").style.display = "grid";
+      document.getElementById("prlAuthMsg").textContent = "";
+    });
+
+    async function callApi(paramsObj) {
+      if (!PRL_API_URL || PRL_API_URL.startsWith("WKLEJ_")) {
+        return { ok: false, error: "Najpierw wklej adres Google Apps Script w PRL_API_URL." };
+      }
+      const qs = new URLSearchParams(paramsObj).toString();
+      const res = await fetch(`${PRL_API_URL}?${qs}`);
+      return res.json();
+    }
+
+    document.getElementById("prlDoRegBtn").addEventListener("click", async () => {
+      const msgEl = document.getElementById("prlAuthMsg");
+      msgEl.textContent = "Rejestrowanie konta...";
+      const data = await callApi({
+        action: "register",
+        login: document.getElementById("prlRegSelect").value,
+        invite: document.getElementById("prlRegInvite").value,
+        pin: document.getElementById("prlRegNewPin").value
+      });
+      if (data.ok) {
   
 </body>
 </html>
