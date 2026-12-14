@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRL — Pracownia Rękodzieła Lokalnego</title>
+  <style>
+    :root {
+      --bg-dark: #14110f;
+      --bg-card: #1f1a17;
+      --bg-card-alt: #28211d;
+      --gold: #e0b44c;
+      --gold-hover: #f0c762;
+      --text-main: #f4efe6;
+      --text-muted: #b8ae9e;
+      --border: #3c322b;
+      --success: #22c55e;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #241d18 0%, var(--bg-dark) 75%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #251e19, #181411);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--gold);
+      background: #14110f;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      color: var(--gold);
+      letter-spacing: 0.3px;
+    }
+
+    .brand p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .contact-chip {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-copy {
+      background: var(--gold);
+      color: #16120e;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--gold);
+      color: #16120e;
+      border-color: var(--gold);
+    }
+
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      color: var(--gold);
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .product-card h3 {
+      color: var(--gold);
+      font-size: 1rem;
+    }
+
+    .price-tag {
+      font-weight: 700;
+      color: #f6d57e;
+      font-size: 0.95rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      margin-top: 10px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #14110f;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #16120e;
+      border: none;
+      border-radius: 9px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 14px;
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-hover);
+    }
+
+    .btn-secondary {
+      background: #2f2722;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .status-banner {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #16120f;
+      border: 1px solid var(--border);
+      min-height: 40px;
+    }
+
+    .order-item {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .order-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .order-actions select {
+      width: auto;
+      min-width: 210px;
+    }
+
+    .order-actions .btn-primary {
+      margin-top: 0;
+      padding: 9px 14px;
+    }
+
+    canvas {
+      max-width: 100%;
+      background: #d8b589;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-badge">PRL</div>
+        <div>
+          <h1>PRL — Pracownia Rękodzieła Lokalnego</h1>
+          <p>Wyroby z drewna • Wypalanie i personalizacja na żywo • Piechowicz • Radkowski • Leks • Zawiercie</p>
+        </div>
+      </div>
+      <div class="contact-strip">
+        <div class="contact-chip">
+          <span>Tel / SMS 1: <strong>535 468 832</strong></span>
+          <button class="btn-copy" type="button" onclick="copyText('535468832')">Kopiuj</button>
+        </div>
+        <div class="contact-chip">
+          <span>Tel / SMS 2: <strong>791 122 879</strong></span>
+          <button class="btn-copy" type="button" onclick="copyText('791122879')">Kopiuj</button>
+        </div>
+        <div class="contact-chip">
+          <span>E-mail: <strong>prlzawiercie@gmail.com</strong></span>
+          <button class="btn-copy" type="button" onclick="copyText('prlzawiercie@gmail.com')">Kopiuj</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" type="button" data-tab="katalog">Przykładowe wzory i propozycje</button>
+      <button class="tab-btn" type="button" data-tab="kreator">Kreator wypalania AI na żywo</button>
+      <button class="tab-btn" type="button" data-tab="realizacje">Realizacje zamówień</button>
+      <button class="tab-btn" type="button" data-tab="wspolnik">Panel Wspólnika</button>
+    </nav>
+
+    <section id="tab-katalog" class="tab-section active">
+      <div class="card">
+        <h2>Przykładowe wzory i wyroby z drewna</h2>
+        <div class="grid-3">
+          <div class="product-card">
+            <div>
+              <h3>Skrzynka drewniana z grawerem</h3>
+              <p style="color:var(--text-muted);font-size:0.88rem;">Ręcznie opalana i lakierowana skrzynka prezentowa z indywidualną dedykacją lub herbem.</p>
+            </div>
+            <div class="price-tag">od 85 zł</div>
+          </div>
+          <div class="product-card">
+            <div>
+              <h3>Deska kuchenna / okolicznościowa</h3>
+              <p style="color:var(--text-muted);font-size:0.88rem;">Bukowa lub dębowa deska z wypalanym motywem lokalnym, datą lub życzeniami.</p>
+            </div>
+            <div class="price-tag">od 65 zł</div>
+          </div>
+          <div class="product-card">
+            <div>
+              <h3>Pamiątka Zawiercie / Jura</h3>
+              <p style="color:var(--text-muted);font-size:0.88rem;">Tabliczki, breloki i magnesy z motywami Zawiercia, Kromołowa oraz Jury Krakowsko-Częstochowskiej.</p>
+            </div>
+            <div class="price-tag">od 25 zł</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-kreator" class="tab-section">
+      <div class="card">
+        <h2>Podgląd graweru w drewnie na żywo</h2>
+        <div class="grid-2">
+          <div>
+            <label for="engraverFile">Wybierz wzór / zdjęcie do wypalenia:</label>
+            <input type="file" id="engraverFile" accept="image/*" />
+            <label for="engraverText">Dodatkowy napis do wypalenia:</label>
+            <input type="text" id="engraverText" placeholder="np. Zawiercie 2026 • Dla Ciebie" />
+            <button class="btn-primary" type="button" onclick="renderWoodPreview()">Odśwież podgląd wypalania</button>
+          </div>
+          <div>
+            <canvas id="woodCanvas" width="460" height="280"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-realizacje" class="tab-section">
+      <div class="card">
+        <h2>Sprawdź etap realizacji zamówienia</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;">Wpisz numer zamówienia otrzymany od pracowni, aby sprawdzić status.</p>
+        <label for="clientOrderNumber">Numer zamówienia:</label>
+        <input type="text" id="clientOrderNumber" placeholder="np. PRL-101" />
+        <button class="btn-primary" type="button" id="checkClientOrderBtn">Sprawdź status</button>
+        <div id="clientOrderResult" class="status-banner">Wpisz numer zamówienia powyżej.</div>
+      </div>
+    </section>
+
+    <section id="tab-wspolnik" class="tab-section">
+      <div class="card">
+        <h2>Panel Wspólnika PRL</h2>
+
+        <div id="partnerAuthBox" class="grid-2">
+          <form id="partnerLoginForm" class="product-card">
+            <h3>Logowanie wspólnika</h3>
+            <label for="partnerLoginSelect">Wybierz swoje konto:</label>
+            <select id="partnerLoginSelect">
+              <option value="">Ładowanie listy wspólników...</option>
+            </select>
+
+            <label for="partnerLoginPin">Twój PIN:</label>
+            <input type="password" id="partnerLoginPin" inputmode="numeric" minlength="4" placeholder="Wpisz PIN (min. 4 znaki)" required />
+
+            <button class="btn-primary" type="submit">Zaloguj do panelu</button>
+          </form>
+
+          <form id="partnerRegisterForm" class="product-card">
+            <h3>Pierwsza rejestracja (tylko 3 wspólników)</h3>
+            <label for="partnerWorkshopCode">Kod pracowni PRL:</label>
+            <input type="text" id="partnerWorkshopCode" value="PRL2026" required />
+
+            <label for="partnerRegName">Imię wspólnika:</label>
+            <input type="text" id="partnerRegName" placeholder="np. Kuba" required />
+
+            <label for="partnerRegLogin">Login (opcjonalnie):</label>
+            <input type="text" id="partnerRegLogin" placeholder="np. kuba" />
+
+            <label for="partnerRegEmail">E-mail (opcjonalnie):</label>
+            <input type="email" id="partnerRegEmail" placeholder="np. kuba@prl.pl" />
+
+            <label for="partnerRegPin">Ustaw własny PIN (min. 4 znaki):</label>
+            <input type="password" id="partnerRegPin" inputmode="numeric" minlength="4" placeholder="np. 123789" required />
+
+            <button class="btn-primary" type="submit">Aktywuj konto</button>
+          </form>
+        </div>
+
+        <div id="partnerDashboardBox" style="display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <div>Zalogowany wspólnik: <strong id="partnerActiveBadge" style="color:var(--gold);"></strong></div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-secondary" type="button" id="partnerRefreshOrdersBtn">Odśwież zamówienia</button>
+              <button class="btn-secondary" type="button" id="partnerLogoutBtn">Wyloguj</button>
+            </div>
+          </div>
+
+          <div id="partnerOrdersList"></div>
+        </div>
+
+        <div id="partnerStatusMsg" class="status-banner">Gotowy do połączenia z serwerem.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // 1. TUTAJ WKLEJ SWÓJ LINK DO WEB APP Z APPS SCRIPT (kończący się na /exec):
+    const PARTNERS_SCRIPT_URL = 'WKLEJ_TUTAJ_PELNY_LINK_DO_APPS_SCRIPT_EXEC';
+    const ORDERS_SCRIPT_URL = '';
+    const SESSION_KEY = 'prl_partner_session_jsonp_v1';
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        const target = document.getElementById('tab-' + btn.dataset.tab);
+        if (target) target.classList.add('active');
+      });
+    });
+
+    function copyText(text) {
+      navigator.clipboard?.writeText(text);
+    }
+
+    function renderWoodPreview() {
+      const canvas = document.getElementById('woodCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#cfa46e';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const fileInput = document.getElementById('engraverFile');
+      const textVal = (document.getElementById('engraverText')?.value || '').trim();
+
+      const drawCaption = () => {
+        if (!textVal) return;
+        ctx.fillStyle = '#3b210d';
+        ctx.font = 'bold 20px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(textVal, canvas.width / 2, canvas.height - 22);
+      };
+
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            ctx.globalAlpha = 0.82;
+            ctx.filter = 'sepia(100%) contrast(150%) brightness(75%)';
+            ctx.drawImage(img, 40, 20, canvas.width - 80, canvas.height - 70);
+            ctx.filter = 'none';
+            ctx.globalAlpha = 1;
+            drawCaption();
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        drawCaption();
+      }
+    }
+
+    function callAppsScriptJsonp(baseUrl, params) {
+      return new Promise((resolve, reject) => {
+        if (!baseUrl || baseUrl.includes('WKLEJ_TUTAJ_PELNY_LINK')) {
+          reject(new Error('Wklej pełny link Web App z Apps Script w stałej PARTNERS_SCRIPT_URL.'));
+          return;
+        }
+
+        const callbackName = 'prlJsonpCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+        const query = new URLSearchParams({ ...params, callback: callbackName });
+        const script = document.createElement('script');
+        let finished = false;
+
+        const cleanup = () => {
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+        };
+
+        const timer = setTimeout(() => {
+          if (finished) return;
+          finished = true;
+          cleanup();
+          reject(new Error('Przekroczono czas oczekiwania na odpowiedź Apps Script (sprawdź wdrożenie: Kto ma dostęp -> Wszyscy).'));
+        }, 12000);
+
+        window[callbackName] = (data) => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timer);
+          cleanup();
+          if (!data || data.ok === false) {
+            reject(new Error((data && data.error) || 'Błąd zwrócony przez serwer Apps Script.'));
+          } else {
+            resolve(data);
+          }
+        };
+
+        script.onerror = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timer);
+          cleanup();
+          reject(new Error('Nie udało się połączyć z adresem Apps Script (sprawdź URL /exec i uprawnienia wdrożenia).'));
+        };
+
+        script.src = baseUrl + (baseUrl.includes('?') ? '&' : '?') + query.toString();
+        document.body.appendChild(script);
+      });
+    }
+
+    const partnerState = {
+      partner: null,
+      pin: '',
+      orders: []
+    };
+
+    function setPartnerStatus(msg, isError = false) {
+      const box = document.getElementById('partnerStatusMsg');
+      if (!box) return;
+      box.textContent = msg;
+      box.style.color = isError ? '#f87171' : '#4ade80';
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function loadPartnersDropdown() {
+      const select = document.getElementById('partnerLoginSelect');
+      if (!select) return;
+
+      try {
+        const res = await callAppsScriptJsonp(PARTNERS_SCRIPT_URL, {
+          action: 'listPartners',
+          workshopCode: 'PRL2026'
+        });
+        const list = Array.isArray(res.partners) ? res.partners : [];
+        if (list.length === 0) {
+          select.innerHTML = '<option value="">Brak zarejestrowanych kont — zarejestruj obok</option>';
+          return;
+        }
+        select.innerHTML = list.map(p =>
+          `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (${escapeHtml(p.tag || p.id)})</option>`
+        ).join('');
+        setPartnerStatus('Połączono z bazą wspólników.');
+      } catch (err) {
+        select.innerHTML = '<option value="">Błąd ładowania listy</option>';
+        setPartnerStatus(err.message, true);
+      }
+    }
+
+    function syncPartnerView() {
+      const authBox = document.getElementById('partnerAuthBox');
+      const dashBox = document.getElementById('partnerDashboardBox');
+      const badge = document.getElementById('partnerActiveBadge');
+
+      if (partnerState.partner) {
+        authBox.style.display = 'none';
+        dashBox.style.display = 'block';
+        badge.textContent = `${partnerState.partner.name} (${partnerState.partner.tag || partnerState.partner.id})`;
+      } else {
+        authBox.style.display = 'grid';
+        dashBox.style.display = 'none';
+        badge.textContent = '';
+      }
+    }
+
+    async function loadOrdersForPartner() {
+      if (!partnerState.partner || !partnerState.pin) return;
+      const listBox = document.getElementById('partnerOrdersList');
+      listBox.innerHTML = '<p>Pobieranie zamówień z arkusza...</p>';
+
+      try {
+        const res = await callAppsScriptJsonp(PARTNERS_SCRIPT_URL, {
+          action: 'getOrdersForPartner',
+          partnerId: partnerState.partner.id,
+          pin: partnerState.pin
+        });
+        partnerState.orders = Array.isArray(res.orders) ? res.orders : [];
+        renderPartnerOrders();
+      } catch (err) {
+        listBox.innerHTML = `<p style="color:#f87171;">${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    function renderPartnerOrders() {
+      const listBox = document.getElementById('partnerOrdersList');
+      if (!partnerState.orders.length) {
+        listBox.innerHTML = '<p style="color:var(--text-muted);">Brak zamówień w arkuszu.</p>';
+        return;
+      }
+
+      const statuses = [
+        'Nowe',
+        'W trakcie realizacji',
+        'Wypalanie / Obróbka',
+        'Gotowe do odbioru / Wysyłki',
+        'Zakończone',
+        'Anulowane'
+      ];
+
+      listBox.innerHTML = partnerState.orders.map(order => {
+        const opts = statuses.map(s =>
+          `<option value="${escapeHtml(s)}"${String(order.status) === s ? ' selected' : ''}>${escapeHtml(s)}</option>`
+        ).join('');
+
+        return `
+          <div class="order-item">
+            <div><strong>Zamówienie:</strong> ${escapeHtml(order.orderId)} | <strong>Status:</strong> <span style="color:var(--gold);">${escapeHtml(order.status || 'Nowe')}</span></div>
+            <div><strong>Klient:</strong> ${escapeHtml(order.customerName || '-')} ${order.phone ? '(' + escapeHtml(order.phone) + ')' : ''}</div>
+            <div><strong>Przedmiot:</strong> ${escapeHtml(order.item || '')} ${order.details ? '— ' + escapeHtml(order.details) : ''}</div>
+            <div><strong>Cena:</strong> ${escapeHtml(order.price || '-')}</div>
+            <div class="order-actions">
+              <select data-status-select="${escapeHtml(order.orderId)}">${opts}</select>
+              <button class="btn-primary" type="button" data-update-order="${escapeHtml(order.orderId)}">Zapisz status</button>
+            </div>
+            <small style="color:var(--text-muted);">Zmienił: ${escapeHtml(order.updatedBy || '-')} (${escapeHtml(order.updatedAt || '-')})</small>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('partnerRegisterForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const workshopCode = document.getElementById('partnerWorkshopCode').value.trim();
+      const name = document.getElementById('partnerRegName').value.trim();
+      const login = document.getElementById('partnerRegLogin').value.trim();
+      const email = document.getElementById('partnerRegEmail').value.trim();
+      const pin = document.getElementById('partnerRegPin').value.trim();
+
+      try {
+        setPartnerStatus('Rejestrowanie konta wspólnika...');
+        const res = await callAppsScriptJsonp(PARTNERS_SCRIPT_URL, {
+          action: 'registerPartner',
+          workshopCode,
+          name,
+          login,
+          email,
+          pin
+        });
+        setPartnerStatus(`Zarejestrowano konto: ${res.partner.name} (${res.partner.tag}). Możesz się teraz zalogować.`);
+        document.getElementById('partnerRegName').value = '';
+        document.getElementById('partnerRegLogin').value = '';
+        document.getElementById('partnerRegEmail').value = '';
+        document.getElementById('partnerRegPin').value = '';
+        await loadPartnersDropdown();
+        const select = document.getElementById('partnerLoginSelect');
+        if (select && res.partner?.id) select.value = res.partner.id;
+      } catch (err) {
+        setPartnerStatus(err.message, true);
+      }
+    });
+
+    document.getElementById('partnerLoginForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const partnerId = document.getElementById('partnerLoginSelect').value.trim();
+      const pin = document.getElementById('partnerLoginPin').value.trim();
+
+      try {
+        setPartnerStatus('Logowanie...');
+        const res = await callAppsScriptJsonp(PARTNERS_SCRIPT_URL, {
+          action: 'loginPartner',
+          partnerId,
+          pin
+        });
+        partnerState.partner = res.partner;
+        partnerState.pin = pin;
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify({ partner: res.partner, pin }));
+        document.getElementById('partnerLoginPin').value = '';
+        setPartnerStatus(`Zalogowano pomyślnie jako ${res.partner.name}.`);
+        syncPartnerView();
+        await loadOrdersForPartner();
+      } catch (err) {
+        setPartnerStatus(err.message, true);
+      }
+    });
+
+    document.getElementById('partnerLogoutBtn')?.addEventListener('click', () => {
+      partnerState.partner = null;
+      partnerState.pin = '';
+      partnerState.orders = [];
+      sessionStorage.removeItem(SESSION_KEY);
+      syncPartnerView();
+      setPartnerStatus('Wylogowano.');
+    });
+
+    document.getElementById('partnerRefreshOrdersBtn')?.addEventListener('click', loadOrdersForPartner);
+
+    document.getElementById('partnerOrdersList')?.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-update-order]');
+      if (!btn) return;
+      const orderId = btn.dataset.updateOrder;
+      const sel = document.querySelector(`select[data-status-select="${orderId}"]`);
+      if (!orderId || !sel) return;
+
+      try {
+        setPartnerStatus(`Aktualizowanie zamówienia ${orderId}...`);
+        await callAppsScriptJsonp(PARTNERS_SCRIPT_URL, {
+          action: 'updateOrderStatus',
+          partnerId: partnerState.partner.id,
+          pin: partnerState.pin,
+          orderId,
+          status: sel.value
+        });
+        setPartnerStatus(`Zapisano status "${sel.value}" dla ${orderId}.`);
+        await loadOrdersForPartner();
+      } catch (err) {
+        setPartnerStatus(err.message, true);
+      }
+    });
+
+    document.getElementById('checkClientOrderBtn')?.addEventListener('click', async () => {
+      const orderId = document.getElementById('clientOrderNumber').value.trim();
+      const resultBox = document.getElementById('clientOrderResult');
+      if (!orderId) {
+        resultBox.textContent = 'Podaj numer zamówienia.';
+        return;
+      }
+      if (!ORDERS_SCRIPT_URL) {
+        resultBox.textContent = 'Podłącz swój link skryptu zamówień w stałej ORDERS_SCRIPT_URL.';
+        return;
+      }
+      try {
+        resultBox.textContent = 'Sprawdzanie statusu...';
+        const res = await callAppsScriptJsonp(ORDERS_SCRIPT_URL, { action: 'getOrderStatus', orderId });
+        resultBox.textContent = `Zamówienie ${orderId}: ${res.status || 'W trakcie realizacji'}`;
+      } catch (err) {
+        resultBox.textContent = err.message;
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      renderWoodPreview();
+      await loadPartnersDropdown();
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+        if (saved && saved.partner && saved.pin) {
+          partnerState.partner = saved.partner;
+          partnerState.pin = saved.pin;
+          syncPartnerView();
+          await loadOrdersForPartner();
+        }
+      } catch (_) {}
+    });
+  </script>
+</body>
+</html>
