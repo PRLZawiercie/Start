@@ -1261,5 +1261,73 @@
     renderGrid();
     updateOrderPreview();
   </script>
+
+  <!-- MUZYKA W TLE (np. Eye of the Tiger) -->
+<audio id="bgMusic" loop preload="auto">
+  <!-- Wklej tutaj swój plik lokalny (np. eye-of-the-tiger.mp3 wrzucony do repozytorium) lub link do pliku .mp3 -->
+  <source src="eye-of-the-tiger.mp3" type="audio/mpeg" />
+</audio>
+
+<div id="musicWidget" style="position:fixed; bottom:66px; right:14px; z-index:30; display:flex; align-items:center; gap:8px; background:#1b1613; border:1px solid #c88a4b; border-radius:999px; padding:6px 12px; box-shadow:0 4px 14px rgba(0,0,0,0.45);">
+  <button type="button" id="musicToggleBtn" onclick="toggleBgMusic()" style="background:none; border:none; color:#e3a765; font-weight:800; font-size:0.82rem; cursor:pointer; display:flex; align-items:center; gap:6px;">
+    <span id="musicIcon">🔇</span>
+    <span id="musicLabel">Muzyka: WYŁ</span>
+  </button>
+  <input type="range" id="musicVol" min="0" max="1" step="0.05" value="0.25" title="Głośność muzyki" oninput="setBgVolume(this.value)" style="width:65px; accent-color:#c88a4b; cursor:pointer;" />
+</div>
+
+<script>
+  (function () {
+    const audio = document.getElementById("bgMusic");
+    const iconEl = document.getElementById("musicIcon");
+    const labelEl = document.getElementById("musicLabel");
+    const volEl = document.getElementById("musicVol");
+
+    audio.volume = parseFloat(volEl.value) || 0.25;
+    let userPaused = false;
+
+    function updateMusicUi() {
+      const playing = !audio.paused;
+      iconEl.textContent = playing ? "🔊" : "🔇";
+      labelEl.textContent = playing ? "Muzyka: WŁ" : "Muzyka: WYŁ";
+    }
+
+    window.toggleBgMusic = function () {
+      if (audio.paused) {
+        userPaused = false;
+        audio.play().then(updateMusicUi).catch(() => {});
+      } else {
+        userPaused = true;
+        audio.pause();
+        updateMusicUi();
+      }
+    };
+
+    window.setBgVolume = function (val) {
+      audio.volume = parseFloat(val);
+    };
+
+    function tryAutoplay() {
+      if (userPaused || !audio.paused) return;
+      audio.play().then(updateMusicUi).catch(updateMusicUi);
+    }
+
+    // Próba startu od razu po załadowaniu
+    window.addEventListener("DOMContentLoaded", tryAutoplay);
+
+    // Start przy pierwszej interakcji użytkownika (kliknięcie / dotyk / klawisz)
+    ["click", "touchstart", "keydown"].forEach(evt => {
+      document.addEventListener(evt, function onFirstInteract() {
+        tryAutoplay();
+        document.removeEventListener(evt, onFirstInteract);
+      }, { once: true, passive: true });
+    });
+
+    audio.addEventListener("play", updateMusicUi);
+    audio.addEventListener("pause", updateMusicUi);
+  })();
+</script>
+
+  
 </body>
 </html>
