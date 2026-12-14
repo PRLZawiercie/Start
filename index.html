@@ -1382,6 +1382,45 @@
       });
   })();
 </script>
+
+<!-- MODUŁ: AUTOMATYCZNY NR ZAMÓWIENIA + LINK POTWIERDZAJĄCY -->
+<script>
+  (function () {
+    // Wklej tutaj adres URL swojego wdrożonego Google Apps Script (Web App), jeśli chcesz wysyłać potwierdzenia jednym kliknięciem
+    const APPS_SCRIPT_CONFIRM_URL = "WKLEJ_TUTAJ_LINK_GOOGLE_APPS_SCRIPT";
+
+    // Generuje krótki numer zamówienia przy starcie lub kliknięciu
+    function generateOrderCode() {
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      return `PRL-${rand}`; }  let currentOrderCode = generateOrderCode();  // Dodajemy subtelny badge z numerem zamówienia nad podsumowaniem zamówienia, jeśli istnieje #orderSummary const summaryEl = document.getElementById("orderSummary"); let badgeEl = document.getElementById("prlLiveOrderBadge");  if (summaryEl && !badgeEl) { badgeEl = document.createElement("div"); badgeEl.id = "prlLiveOrderBadge"; badgeEl.style.cssText = "display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; padding:8px 12px; background:#241d19; border:1px solid #362b24; border-radius:10px; font-size:0.83rem;"; summaryEl.parentNode.insertBefore(badgeEl, summaryEl); }  function buildConfirmUrl(orderCode, clientRaw, prodVal) { if (!APPS_SCRIPT_CONFIRM_URL \vert{}\vert{} APPS_SCRIPT_CONFIRM_URL.startsWith("WKLEJ_")) { return "(najpierw wklej URL Google Apps Script w APPS_SCRIPT_CONFIRM_URL)"; } // Próba wyciągnięcia e-maila, jeśli klient wpisał go np. w polu klienta const emailMatch = (clientRaw \vert{}\vert{} "").match(/[^\s@]+@[^\s@]+\.[^\s@]+/); const clientEmail = emailMatch ? emailMatch[0] : "";  const params = new URLSearchParams({ order: orderCode, client: clientRaw \vert{}\vert{} "Klient", email: clientEmail, item: prodVal \vert{}\vert{} "" }); return `${APPS_SCRIPT_CONFIRM_URL}?${params.toString()}`; }  const origBuildOrderBody = window.buildOrderBody; const origUpdateOrderPreview = window.updateOrderPreview;  window.buildOrderBody = function () { const base = typeof origBuildOrderBody === "function" ? origBuildOrderBody() : ""; const client = document.getElementById("clientName")?.value.trim() \vert{}\vert{} "(nie podano)"; const prod = document.getElementById("productSelect")?.value \vert{}\vert{} ""; const confirmLink = buildConfirmUrl(currentOrderCode, client, prod);  const cleanBase = base.replace( "ZAMÓWIENIE — PRL (Pracownia Rękodzieła Lokalnego)", `ZAMÓWIENIE [${currentOrderCode}] — PRL (Pracownia Rękodzieła Lokalnego)`
+      );
+
+      return `${cleanBase}\nNumer zamówienia: ${currentOrderCode}\nLink potwierdzenia przyjęcia: ${confirmLink}`;
+    };
+
+    window.updateOrderPreview = function () {
+      if (typeof origUpdateOrderPreview === "function") {
+        origUpdateOrderPreview();
+      }
+      if (badgeEl) {
+        badgeEl.innerHTML = `
+          <div>Numer bieżącego zlecenia: <strong style="color:#e3a765;">${currentOrderCode}</strong></div>
+          <button type="button" id="prlRegenCodeBtn" style="background:#1b1613; color:#f7f1ea; border:1px solid #362b24; border-radius:8px; padding:4px 10px; font-size:0.78rem; cursor:pointer;">Nowy numer</button>
+        `;
+        const regenBtn = document.getElementById("prlRegenCodeBtn");
+        if (regenBtn && !regenBtn.dataset.bound) {
+          regenBtn.dataset.bound = "1";
+          regenBtn.addEventListener("click", function () {
+            currentOrderCode = generateOrderCode();
+            window.updateOrderPreview();
+          });
+        }
+      }
+    };
+
+    window.updateOrderPreview();
+  })();
+</script>
   
 </body>
 </html>
