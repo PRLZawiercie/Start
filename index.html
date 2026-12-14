@@ -1383,180 +1383,10 @@
   })();
 </script>
 
-<!-- MODUŁ: REALIZACJE ZAMÓWIEŃ (SPRAWDZANIE WYŁĄCZNIE PO NUMERZE) -->
-<script>
-  (function () {
-    // Baza zamówień — widoczna w kodzie, ale na ekranie pokazuje się TYLKO zamówienie o wpisanym numerze
-    const PRL_ORDERS_DB = {
-      "PRL-101": {
-        client: "Jakub",
-        item: "Skrzynka na wczepy — wzór na wieczko",
-        status: "W realizacji",
-        note: "Wypalanie grafiki i szlifowanie powierzchni",
-        updated: "14.12.2026"
-      },
-      "PRL-102": {
-        client: "Anna",
-        item: "Deska z dedykacją",
-        status: "Czeka na wysyłkę",
-        note: "Gotowe, spakowane — czeka na nadanie paczki",
-        updated: "14.12.2026"
-      },
-      "PRL-103": {
-        client: "Marek",
-        item: "Komplet zawieszek",
-        status: "Zakończone",
-        note: "Odebrane / dostarczone",
-        updated: "12.12.2026"
-      },
-      "PRL-104": {
-        client: "Kowal88",
-        item: "Tarcza pamiątkowa",
-        status: "Zlecone",
-        note: "Zamówienie przyjęte, czeka w kolejce na warsztat",
-        updated: "14.12.2026"
-      }
-    };
-
-    const STAGES = ["Zlecone", "W realizacji", "Czeka na wysyłkę", "Zakończone"];
-
-    // Szukamy nagłówka "Przykładowe wzory i propozycje"
-    const allHeadings = Array.from(document.querySelectorAll("h2"));
-    const wzoryHeading = allHeadings.find((h) => h.textContent.includes("Przykładowe wzory i propozycje"));
-    const wzoryHeadRow = wzoryHeading ? wzoryHeading.closest(".section-head") : null;
-    const filtersEl = document.getElementById("filters");
-    const gridEl = document.getElementById("grid");
-
-    if (!wzoryHeadRow || !filtersEl || !gridEl) return;
-
-    // Usuwamy ewentualny poprzedni pasek zakładek/panel, jeśli był wklejony
-    document.getElementById("prlCatalogTopTabs")?.remove();
-    document.getElementById("prlRealizacjeCatalogPanel")?.remove();
-
-    // Przyciski zakładek obok nagłówka sekcji
-    const tabsWrap = document.createElement("div");
-    tabsWrap.id = "prlCatalogTopTabs";
-    tabsWrap.style.cssText = "display:flex; flex-wrap:wrap; gap:8px; align-items:center;";
-    tabsWrap.innerHTML = `
-      <button type="button" id="prlTabBtnWzory" class="chip active">Przykładowe wzory</button>
-      <button type="button" id="prlTabBtnRealizacje" class="chip">Realizacje zamówień</button>
-    `;
-    wzoryHeadRow.appendChild(tabsWrap);
-
-    // Panel sprawdzania pojedynczego zamówienia
-    const panelEl = document.createElement("section");
-    panelEl.id = "prlRealizacjeCatalogPanel";
-    panelEl.style.cssText =
-      "display:none; background:#1b1613; border:1px solid #c88a4b; border-radius:16px; padding:16px; margin-bottom:16px; color:#f7f1ea;";
-    panelEl.innerHTML = `
-      <p style="font-size:0.86rem; color:#b9a99a; margin-bottom:10px;">
-        Wklej swój numer zamówienia otrzymany przy zgłoszeniu (np. <strong>PRL-101</strong>), aby zobaczyć aktualny etap realizacji.
-      </p>
-      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-        <input type="text" id="prlSingleOrderInput" placeholder="Wklej numer zamówienia, np. PRL-101" style="flex:1; min-width:200px; background:#241d19; color:#f7f1ea; border:1px solid #362b24; border-radius:10px; padding:10px 12px; font-size:0.92rem; text-transform:uppercase;" />
-        <button type="button" id="prlCheckOrderBtn" class="btn btn-wood">Sprawdź etap</button>
-      </div>
-      <div id="prlSingleOrderResult"></div>
-    `;
-    gridEl.parentNode.insertBefore(panelEl, gridEl.nextSibling);
-
-    const btnWzory = document.getElementById("prlTabBtnWzory");
-    const btnRealizacje = document.getElementById("prlTabBtnRealizacje");
-    const orderInput = document.getElementById("prlSingleOrderInput");
-    const checkBtn = document.getElementById("prlCheckOrderBtn");
-    const resultEl = document.getElementById("prlSingleOrderResult");
-
-    function renderSingleOrder() {
-      const code = (orderInput.value || "").trim().toUpperCase();
-      if (!code) {
-        resultEl.innerHTML = `<div style="font-size:0.83rem; color:#b9a99a;">Wpisz lub wklej swój numer zamówienia powyżej i kliknij <strong>Sprawdź etap</strong>.</div>`;
-        return;
-      }
-
-      const order = PRL_ORDERS_DB[code];
-      if (!order) {
-        resultEl.innerHTML = `
-          <div style="background:rgba(185, 56, 44, 0.16); border:1px solid #c94a3f; color:#ffd3cf; border-radius:10px; padding:12px; font-size:0.85rem;">
-            Nie znaleziono zamówienia o numerze <strong>${code}</strong>. Sprawdź poprawność numeru lub odezwij się do nas (535 468 832 / prlzawiercie@gmail.com).
-          </div>
-        `;
-        return;
-      }
-
-      const activeIdx = STAGES.indexOf(order.status);
-
-      const stepsHtml = STAGES.map((stage, idx) => {
-        const isDone = idx <= activeIdx;
-        const isCurrent = idx === activeIdx;
-        const borderCol = isDone ? "#c88a4b" : "#362b24";
-        const bgCol = isCurrent ? "rgba(200, 138, 75, 0.22)" : isDone ? "#241d19" : "#15110e";
-        const textCol = isCurrent ? "#e3a765" : isDone ? "#f7f1ea" : "#7c6e62";
-        const mark = isDone ? "✓" : (idx + 1);
-
-        return `
-          <div style="background:${bgCol}; border:1px solid ${borderCol}; border-radius:10px; padding:8px 10px; text-align:center;">
-            <div style="font-size:0.75rem; font-weight:800; color:${textCol};">${mark}. ${stage}</div>
-          </div>
-        `;
-      }).join("");
-
-      resultEl.innerHTML = `
-        <div style="background:#241d19; border:1px solid #c88a4b; border-radius:12px; padding:14px;">
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-            <div>
-              <span style="font-size:0.76rem; color:#b9a99a;">Numer zamówienia:</span><br/>
-              <strong style="font-size:1.05rem; color:#e3a765;">${code}</strong> • <span>${order.client}</span>
-            </div>
-            <span style="background:rgba(200,138,75,0.2); border:1px solid #c88a4b; color:#e3a765; border-radius:999px; padding:4px 12px; font-size:0.8rem; font-weight:800;">
-              ${order.status}
-            </span>
-          </div>
-
-          <div style="font-size:0.88rem; color:#eadcc9; margin-bottom:10px;">
-            <strong>Przedmiot:</strong> ${order.item}<br/>
-            <span style="font-size:0.82rem; color:#b9a99a;">${order.note} (aktualizacja: ${order.updated})</span>
-          </div>
-
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:6px;">
-            ${stepsHtml}
-          </div>
-        </div>
-      `;
-    }
-
-    function setCatalogTab(tabName) {
-      const showWzory = tabName === "wzory";
-      btnWzory.classList.toggle("active", showWzory);
-      btnRealizacje.classList.toggle("active", !showWzory);
-
-      filtersEl.style.display = showWzory ? "" : "none";
-      gridEl.style.display = showWzory ? "" : "none";
-      panelEl.style.display = showWzory ? "none" : "block";
-
-      if (!showWzory) {
-        renderSingleOrder();
-        orderInput.focus();
-      }
-    }
-
-    btnWzory.addEventListener("click", () => setCatalogTab("wzory"));
-    btnRealizacje.addEventListener("click", () => setCatalogTab("realizacje"));
-    checkBtn.addEventListener("click", renderSingleOrder);
-    orderInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        renderSingleOrder();
-      }
-    });
-
-    // Bonus: jeśli link ma ?order=PRL-101, automatycznie otworzy zakładkę i pok
-</script>
-
-<!-- MODUŁ: REALIZACJE ZAMÓWIEŃ + PANEL 3 WSPÓLNIKÓW (KUBA / MATEUSZ / KUBA) -->
+<!-- MODUŁ: REALIZACJE ZAMÓWIEŃ + PANEL 3 WSPÓLNIKÓW (KUBA 1 / MATEUSZ / KUBA 2) -->
 <script>
   (function () {
     const PRL_API_URL = "https://script.google.com/macros/s/AKfycbzjr-sxdZTnx7s3UG23-uCbFlCc2owmFcHvaLHseDfh9bZNNnUJScN5lfIDVLvzmghuag/exec";
-
     const STAGES = ["Zlecone", "W realizacji", "Gotowy do wysyłki", "Zakończone"];
 
     const allHeadings = Array.from(document.querySelectorAll("h2"));
@@ -1713,24 +1543,234 @@
     });
 
     async function callApi(paramsObj) {
-      if (!PRL_API_URL || PRL_API_URL.startsWith("WKLEJ_")) {
-        return { ok: false, error: "Najpierw wklej adres Google Apps Script w PRL_API_URL." };
-      }
       const qs = new URLSearchParams(paramsObj).toString();
       const res = await fetch(`${PRL_API_URL}?${qs}`);
       return res.json();
     }
 
+    // --- SPRAWDZANIE ZAMÓWIENIA PRZEZ KLIENTA ---
+    async function checkClientOrder() {
+      const inputEl = document.getElementById("prlSingleOrderInput");
+      const resultEl = document.getElementById("prlSingleOrderResult");
+      const code = (inputEl.value || "").trim().toUpperCase();
+
+      if (!code) {
+        resultEl.innerHTML = `<div style="font-size:0.83rem; color:#b9a99a;">Wpisz swój numer zamówienia i kliknij <strong>Sprawdź etap</strong>.</div>`;
+        return;
+      }
+
+      resultEl.innerHTML = `<div style="font-size:0.84rem; color:#e3a765;">Sprawdzanie statusu zamówienia <strong>${code}</strong>...</div>`;
+
+      try {
+        const data = await callApi({ action: "check", code: code });
+        if (!data.ok || !data.order) {
+          resultEl.innerHTML = `
+            <div style="background:rgba(185, 56, 44, 0.16); border:1px solid #c94a3f; color:#ffd3cf; border-radius:10px; padding:12px; font-size:0.85rem;">
+              Nie znaleziono zamówienia o numerze <strong>${code}</strong>. Upewnij się, że numer jest poprawny.
+            </div>`;
+          return;
+        }
+
+        const order = data.order;
+        const activeIdx = STAGES.indexOf(order.status);
+        const stepsHtml = STAGES.map((stage, idx) => {
+          const isDone = activeIdx !== -1 && idx <= activeIdx;
+          const isCurrent = idx === activeIdx;
+          const borderCol = isDone ? "#c88a4b" : "#362b24";
+          const bgCol = isCurrent ? "rgba(200, 138, 75, 0.22)" : isDone ? "#241d19" : "#15110e";
+          const textCol = isCurrent ? "#e3a765" : isDone ? "#f7f1ea" : "#7c6e62";
+          const mark = isDone ? "✓" : (idx + 1);
+          return `
+            <div style="background:${bgCol}; border:1px solid ${borderCol}; border-radius:10px; padding:8px 10px; text-align:center;">
+              <div style="font-size:0.75rem; font-weight:800; color:${textCol};">${mark}. ${stage}</div>
+            </div>`;
+        }).join("");
+
+        resultEl.innerHTML = `
+          <div style="background:#241d19; border:1px solid #c88a4b; border-radius:12px; padding:14px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <div>
+                <span style="font-size:0.76rem; color:#b9a99a;">Numer zamówienia:</span><br/>
+                <strong style="font-size:1.05rem; color:#e3a765;">${order.code}</strong> • <span>${order.client || "Klient"}</span>
+              </div>
+              <span style="background:rgba(200,138,75,0.2); border:1px solid #c88a4b; color:#e3a765; border-radius:999px; padding:4px 12px; font-size:0.8rem; font-weight:800;">
+                ${order.status}
+              </span>
+            </div>
+            <div style="font-size:0.88rem; color:#eadcc9; margin-bottom:10px;">
+              <strong>Przedmiot:</strong> ${order.item || "Wyrób personalizowany"}<br/>
+              <span style="font-size:0.82rem; color:#b9a99a;">${order.note || ""} ${order.updated ? `(aktualizacja: ${order.updated})` : ""}</span>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:6px;">
+              ${stepsHtml}
+            </div>
+          </div>`;
+      } catch (err) {
+        resultEl.innerHTML = `<div style="color:#ffd3cf; font-size:0.84rem;">Błąd połączenia z bazą zamówień. Spróbuj ponownie za chwilę.</div>`;
+      }
+    }
+
+    document.getElementById("prlCheckOrderBtn").addEventListener("click", checkClientOrder);
+    document.getElementById("prlSingleOrderInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        checkClientOrder();
+      }
+    });
+
+    // --- REJESTRACJA I LOGOWANIE WSPÓLNIKA ---
     document.getElementById("prlDoRegBtn").addEventListener("click", async () => {
       const msgEl = document.getElementById("prlAuthMsg");
       msgEl.textContent = "Rejestrowanie konta...";
-      const data = await callApi({
-        action: "register",
-        login: document.getElementById("prlRegSelect").value,
-        invite: document.getElementById("prlRegInvite").value,
-        pin: document.getElementById("prlRegNewPin").value
+      try {
+        const data = await callApi({
+          action: "register",
+          login: document.getElementById("prlRegSelect").value,
+          invite: document.getElementById("prlRegInvite").value.trim(),
+          pin: document.getElementById("prlRegNewPin").value.trim()
+        });
+        if (data.ok) {
+          msgEl.textContent = "Konto aktywowane! Możesz teraz przejść do zakładki Logowanie wspólnika.";
+          document.getElementById("prlSubAuthLoginBtn").click();
+        } else {
+          msgEl.textContent = data.error || "Nie udało się aktywować konta.";
+        }
+      } catch (e) {
+        msgEl.textContent = "Błąd połączenia z serwerem Google Apps Script.";
+      }
+    });
+
+    document.getElementById("prlDoLoginBtn").addEventListener("click", async () => {
+      const msgEl = document.getElementById("prlAuthMsg");
+      const login = document.getElementById("prlLoginSelect").value;
+      const pin = document.getElementById("prlLoginPin").value.trim();
+      msgEl.textContent = "Logowanie...";
+      try {
+        const data = await callApi({ action: "login", login, pin });
+        if (data.ok) {
+          sessionAuth = { login, pin, name: data.name || login };
+          document.getElementById("prlAdminAuthBox").style.display = "none";
+          document.getElementById("prlAdminDashboard").style.display = "block";
+          document.getElementById("prlLoggedUserName").textContent = sessionAuth.name;
+          loadAdminOrders();
+        } else {
+          msgEl.textContent = data.error || "Błędny PIN lub konto nieaktywne.";
+        }
+      } catch (e) {
+        msgEl.textContent = "Błąd połączenia podczas logowania.";
+      }
+    });
+
+    document.getElementById("prlLogoutBtn").addEventListener("click", () => {
+      sessionAuth = null;
+      document.getElementById("prlLoginPin").value = "";
+      document.getElementById("prlAdminDashboard").style.display = "none";
+      document.getElementById("prlAdminAuthBox").style.display = "block";
+      document.getElementById("prlAuthMsg").textContent = "Wylogowano.";
+    });
+
+    async function loadAdminOrders() {
+      if (!sessionAuth) return;
+      const listEl = document.getElementById("prlAdminOrdersList");
+      listEl.innerHTML = `<div style="font-size:0.84rem; color:#b9a99a;">Ładowanie listy zamówień...</div>`;
+      try {
+        const data = await callApi({
+          action: "list",
+          login: sessionAuth.login,
+          pin: sessionAuth.pin
+        });
+        if (!data.ok || !Array.isArray(data.orders)) {
+          listEl.innerHTML = `<div style="color:#ffd3cf; font-size:0.84rem;">${data.error || "Brak danych."}</div>`;
+          return;
+        }
+        if (data.orders.length === 0) {
+          listEl.innerHTML = `<div style="font-size:0.84rem; color:#b9a99a;">Brak zamówień w arkuszu.</div>`;
+          return;
+        }
+        listEl.innerHTML = data.orders.map((ord) => {
+          const optionsHtml = STAGES.map(
+            (st) => `<option value="${st}" ${ord.status === st ? "selected" : ""}>${st}</option>`
+          ).join("");
+          return `
+            <div style="background:#241d19; border:1px solid #362b24; border-radius:10px; padding:10px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+              <div>
+                <strong style="color:#e3a765;">${ord.code}</strong> • <strong>${ord.client || "Klient"}</strong><br/>
+                <span style="font-size:0.82rem; color:#b9a99a;">${ord.item || ""}</span>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <select data-code="${ord.code}" class="prlAdminStatusSel" style="background:#15110e; color:#f7f1ea; border:1px solid #c88a4b; border-radius:8px; padding:6px 8px; font-size:0.82rem;">
+                  ${optionsHtml}
+                </select>
+                <button type="button" data-code="${ord.code}" class="btn btn-wood prlAdminSaveBtn" style="padding:6px 10px; font-size:0.8rem;">Zapisz</button>
+              </div>
+            </div>`;
+        }).join("");
+
+        listEl.querySelectorAll(".prlAdminSaveBtn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const code = btn.getAttribute("data-code");
+            const sel = listEl.querySelector(`.prlAdminStatusSel[data-code="${code}"]`);
+            btn.disabled = true;
+            btn.textContent = "...";
+            await callApi({
+              action: "update",
+              login: sessionAuth.login,
+              pin: sessionAuth.pin,
+              code: code,
+              status: sel.value
+            });
+            btn.disabled = false;
+            btn.textContent = "Zapisano ✓";
+            setTimeout(() => (btn.textContent = "Zapisz"), 1500);
+          });
+        });
+      } catch (e) {
+        listEl.innerHTML = `<div style="color:#ffd3cf; font-size:0.84rem;">Błąd pobierania zamówień.</div>`;
+      }
+    }
+
+    document.getElementById("prlRefreshAdminBtn").addEventListener("click", loadAdminOrders);
+
+    document.getElementById("prlAddNewOrderBtn").addEventListener("click", async () => {
+      if (!sessionAuth) return;
+      const code = document.getElementById("prlNewOrderCode").value.trim().toUpperCase();
+      const client = document.getElementById("prlNewOrderClient").value.trim();
+      const item = document.getElementById("prlNewOrderItem").value.trim();
+      if (!code) {
+        alert("Wpisz numer zamówienia (np. PRL-5512).");
+        return;
+      }
+      const btn = document.getElementById("prlAddNewOrderBtn");
+      btn.disabled = true;
+      btn.textContent = "Dodawanie...";
+      await callApi({
+        action: "add",
+        login: sessionAuth.login,
+        pin: sessionAuth.pin,
+        code,
+        client,
+        item,
+        status: "W realizacji"
       });
-      if (data.ok) {
+      document.getElementById("prlNewOrderCode").value = "";
+      document.getElementById("prlNewOrderClient").value = "";
+      document.getElementById("prlNewOrderItem").value = "";
+      btn.disabled = false;
+      btn.textContent = "Dodaj (W realizacji)";
+      loadAdminOrders();
+    });
+
+    // Automatyczne otwarcie zakładki, jeśli w linku jest ?order=PRL-XXXX
+    const urlOrder = new URLSearchParams(window.location.search).get("order");
+    if (urlOrder) {
+      setTab("realizacje");
+      document.getElementById("prlSingleOrderInput").value = urlOrder.toUpperCase();
+      checkClientOrder();
+    }
+  })();
+</script>
+</body>
+</html>
   
 </body>
 </html>
