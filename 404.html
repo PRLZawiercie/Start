@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Przekierowanie — PRL Zawiercie</title>
+  <script>
+    (function () {
+      var path = window.location.pathname || "";
+      var search = window.location.search || "";
+      var hash = window.location.hash || "";
+
+      // Jeśli ktoś wpisze /Start, /START itp., przekieruj na małe /start/
+      if (/^\/start(\/|$)/i.test(path)) {
+        var target = path.replace(/^\/start(\/|$)/i, "/start/");
+        window.location.replace(window.location.origin + target + search + hash);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <p>Przekierowywanie na <a href="/start/">/start/</a>...</p>
+</body>
+</html>
