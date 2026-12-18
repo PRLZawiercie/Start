@@ -85,7 +85,7 @@
       z-index: 1;
     }
 
-    /* JEDNORAZOWY MODAL Z ŻARTEM JAKUBA */
+    /* MODAL Z ŻARTEM NA ODŚWIEŻENIE */
     .joke-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -114,8 +114,8 @@
     }
 
     .joke-modal-photo {
-      width: 132px;
-      height: 132px;
+      width: 126px;
+      height: 126px;
       border-radius: 50%;
       border: 3px solid var(--wood);
       overflow: hidden;
@@ -131,7 +131,7 @@
       display: block;
     }
 
-    /* WYPALACZ — PŁYWAJĄCY ASYSTENT Z GRAFIKĄ */
+    /* WYPALACZ — SPINACZ Z REPOZYTORIUM */
     .wypalacz-widget {
       position: fixed;
       right: 14px;
@@ -165,8 +165,8 @@
     }
 
     .wypalacz-avatar {
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       flex-shrink: 0;
       border-radius: 12px;
       background: #120d0a;
@@ -175,6 +175,13 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+    }
+
+    .wypalacz-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .wypalacz-fab {
@@ -200,6 +207,13 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+    }
+
+    .wypalacz-fab-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .topbar {
@@ -1069,60 +1083,44 @@
 <body>
   <div class="toast-banner" id="liveToastBanner"></div>
 
-  <!-- JEDNORAZOWY MODAL Z ŻARTEM JAKUBA -->
+  <!-- ŚMIESZNE POWIADOMIENIE RAZ NA ODŚWIEŻENIE -->
   <div class="joke-modal-backdrop" id="jakubWelcomeJokeModal" role="dialog" aria-modal="true" aria-labelledby="jakubJokeTitle">
     <div class="joke-modal-card">
       <div class="joke-modal-photo">
         <img id="welcomeJokeImg" src="JakubRadkowski.png" alt="Jakub Radkowski" />
       </div>
-      <h3 id="jakubJokeTitle" style="color:var(--wood-bright); font-size:1.1rem;">😂 Żart na dzień dobry od Jakuba!</h3>
+      <h3 id="jakubJokeTitle" style="color:var(--wood-bright); font-size:1.1rem;">😂 Świeża wrzutka po odświeżeniu</h3>
       <p id="welcomeJokeText" style="font-size:0.95rem; color:#f3e8dc; line-height:1.5;"></p>
       <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:4px;">
-        <button type="button" class="btn btn-wood" onclick="closeWelcomeJoke()">Hehe, wchodzę na stronę</button>
+        <button type="button" class="btn btn-wood" onclick="closeWelcomeJoke()">Hehe, lecimy dalej</button>
       </div>
     </div>
   </div>
 
-  <!-- WYPALACZ — ASYSTENT Z GRAFIKĄ -->
+  <!-- WYPALACZ — SPINACZ Z REPOZYTORIUM -->
   <div class="wypalacz-widget" id="wypalaczWidget">
     <div class="wypalacz-bubble" id="wypalaczBubble">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-        <strong style="color:var(--wood-bright);">🔥 Wypalacz</strong>
+        <strong style="color:var(--wood-bright);">📎 Wypalacz</strong>
         <button type="button" onclick="toggleWypalacz(false)" style="background:none; border:0; color:var(--muted); font-weight:800;">✕</button>
       </div>
       <div class="wypalacz-hero-row">
-        <div class="wypalacz-avatar" aria-hidden="true">
-          <svg viewBox="0 0 80 80" width="56" height="56">
-            <rect width="80" height="80" fill="#18120e" />
-            <circle cx="40" cy="44" r="22" fill="#c88a4b" stroke="#e3a765" stroke-width="2" />
-            <path d="M26 28 C28 13, 39 10, 41 4 C47 13, 56 17, 54 31 Z" fill="#ff6a2b" />
-            <path d="M33 27 C34 19, 40 17, 42 13 C46 19, 49 22, 47 29 Z" fill="#ffd166" />
-            <circle cx="33" cy="44" r="4.5" fill="#140f0c" />
-            <circle cx="47" cy="44" r="4.5" fill="#140f0c" />
-            <circle cx="34.5" cy="42.5" r="1.5" fill="#fff" />
-            <circle cx="48.5" cy="42.5" r="1.5" fill="#fff" />
-            <path d="M31 54 Q40 61 49 54" fill="none" stroke="#140f0c" stroke-width="3" stroke-linecap="round" />
-            <line x1="62" y1="24" x2="46" y2="44" stroke="#ff3b1f" stroke-width="2.5" />
-          </svg>
+        <div class="wypalacz-avatar">
+          <img id="wypalaczAvatarImg" src="spinacz.png" alt="Wypalacz" />
         </div>
         <p id="wypalaczText" style="color:#efe4d7; line-height:1.4;">
-          Siema! Jestem Wypalacz. Laser już się grzeje — gdzie Cię przerzucić?
+          Wygląda na to, że robisz prezent. Chcesz wrzucić tekst albo zdjęcie do kreatora?
         </p>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
-        <button type="button" class="btn btn-wood" style="padding:5px 10px; font-size:0.76rem;" onclick="openMainSection('customizer'); toggleWypalacz(false);">✏️ Kreator</button>
-        <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:0.76rem;" onclick="openMainSection('koszyk'); toggleWypalacz(false);">🛒 Koszyk</button>
-        <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:0.76rem;" onclick="nextWypalaczTip();">Losuj tekst</button>
+        <button type="button" class="btn btn-wood" style="padding:5px 10px; font-size:0.76rem;" onclick="openMainSection('customizer'); toggleWypalacz(false);">Kreator</button>
+        <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:0.76rem;" onclick="openMainSection('koszyk'); toggleWypalacz(false);">Koszyk</button>
+        <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:0.76rem;" onclick="nextWypalaczTip();">Inny tekst</button>
       </div>
     </div>
     <button type="button" class="wypalacz-fab" onclick="toggleWypalacz()">
-      <span class="wypalacz-fab-art" aria-hidden="true">
-        <svg viewBox="0 0 40 40" width="32" height="32">
-          <path d="M20 4 C24 12, 32 16, 30 26 C29 32, 24 36, 20 36 C15 36, 10 32, 10 26 C10 19, 15 15, 16 10 C18 13, 19 10, 20 4 Z" fill="#ff7034" />
-          <path d="M20 17 C23 21, 25 24, 24 28 C23 31, 21 32, 20 32 C18 32, 16 30, 16 27 C16 24, 18 21, 20 17 Z" fill="#ffe082" />
-          <circle cx="17" cy="25" r="1.8" fill="#140f0c" />
-          <circle cx="23" cy="25" r="1.8" fill="#140f0c" />
-        </svg>
+      <span class="wypalacz-fab-art">
+        <img id="wypalaczFabImg" src="spinacz.png" alt="" />
       </span>
       Wypalacz
     </button>
@@ -1142,22 +1140,22 @@
           </div>
         </div>
         <div style="font-size:0.8rem; color:var(--muted); text-align:right;">
-          Kontakt bezpośredni:<br />
+          Kontakt:<br />
           <strong style="color:var(--wood-bright);">prlzawiercie@gmail.com</strong>
         </div>
       </div>
 
       <nav class="top-nav-strip" aria-label="Nawigacja główna">
-        <button type="button" class="top-nav-btn" onclick="openMainSection('oferta')">🪵 Oferta</button>
-        <button type="button" class="top-nav-btn highlight" onclick="openMainSection('customizer')">✏️ Kreator graweru</button>
-        <button type="button" class="top-nav-btn" onclick="openWhereSection()">📍 Gdzie nas znajdziesz?</button>
-        <button type="button" class="top-nav-btn" onclick="openGallerySection()">📁 Galeria</button>
-        <button type="button" class="top-nav-btn" onclick="openMainSection('komiks-jakuba')">😂 Komiks Jakuba</button>
-        <button type="button" class="top-nav-btn" onclick="openMainSection('ekipa-historia')">👥 Ekipa i historia</button>
-        <button type="button" class="top-nav-btn" onclick="openMainSection('konto-klienta')">👤 Konto</button>
-        <button type="button" class="top-nav-btn" onclick="openMainSection('aplikacja')">📱 Aplikacja</button>
+        <button type="button" class="top-nav-btn" onclick="openMainSection('oferta')">Oferta</button>
+        <button type="button" class="top-nav-btn highlight" onclick="openMainSection('customizer')">Kreator graweru</button>
+        <button type="button" class="top-nav-btn" onclick="openWhereSection()">Gdzie nas znajdziesz?</button>
+        <button type="button" class="top-nav-btn" onclick="openGallerySection()">Galeria</button>
+        <button type="button" class="top-nav-btn" onclick="openMainSection('komiks-jakuba')">Komiks Jakuba</button>
+        <button type="button" class="top-nav-btn" onclick="openMainSection('ekipa-historia')">Ekipa i historia</button>
+        <button type="button" class="top-nav-btn" onclick="openMainSection('konto-klienta')">Konto</button>
+        <button type="button" class="top-nav-btn" onclick="openMainSection('aplikacja')">Aplikacja</button>
         <button type="button" class="top-nav-btn" onclick="openMainSection('koszyk')">
-          🛒 Koszyk <span class="cart-badge" id="topCartCount">🔒</span>
+          Koszyk <span class="cart-badge" id="topCartCount">0</span>
         </button>
       </nav>
     </header>
@@ -1165,25 +1163,25 @@
     <div class="lead-time-banner">
       <div class="lead-time-item">
         <span>⏱️</span>
-        <div><strong>Czas realizacji: Nie podajemy — Prezes Zabronił :D</strong> (InPost / Kurier / Zawiercie).</div>
+        <div><strong>Czas realizacji:</strong> Nie podajemy — Prezes zabronił.</div>
       </div>
       <div class="lead-time-item">
         <span>📧</span>
-        <div><strong>Zamówienia:</strong> idą na <strong>prlzawiercie@gmail.com</strong> + Panel Wspólników + alert dla ekipy.</div>
+        <div><strong>Zamówienia:</strong> <strong>prlzawiercie@gmail.com</strong> • InPost, Kurier lub Zawiercie.</div>
       </div>
     </div>
 
-    <!-- GDZIE NAS ZNAJDZIESZ? (NA TEJ SAMEJ STRONIE) -->
+    <!-- GDZIE NAS ZNAJDZIESZ? -->
     <section class="reg-section" id="gdzie-nas-znajdziesz">
       <div class="collapsible-panel-head">
         <div>
-          <h2>📍 Gdzie nas znajdziesz?</h2>
-          <small style="color:var(--muted);">Aktualne zapowiedzi, miejsca które już odwiedziliśmy i lokalna baza w Zawierciu</small>
+          <h2>Gdzie nas znajdziesz?</h2>
+          <small style="color:var(--muted);">Nadchodzące wydarzenia, wcześniejsze stoiska i lokalna baza w Zawierciu</small>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="chip active" id="whereTabUpcomingBtn" onclick="switchWhereTab('upcoming')">🗓️ Gdzie będziemy</button>
-          <button type="button" class="chip" id="whereTabPastBtn" onclick="switchWhereTab('past')">✅ Gdzie byliśmy</button>
-          <button type="button" class="chip" id="whereTabBaseBtn" onclick="switchWhereTab('base')">🏠 Baza Zawiercie</button>
+          <button type="button" class="chip active" id="whereTabUpcomingBtn" onclick="switchWhereTab('upcoming')">Gdzie będziemy</button>
+          <button type="button" class="chip" id="whereTabPastBtn" onclick="switchWhereTab('past')">Gdzie byliśmy</button>
+          <button type="button" class="chip" id="whereTabBaseBtn" onclick="switchWhereTab('base')">Zawiercie</button>
         </div>
       </div>
 
@@ -1196,37 +1194,37 @@
         <article class="spot-card">
           <span class="spot-tag">Odbiór • Kromołów</span>
           <h3>Umówiony odbiór osobisty</h3>
-          <p style="font-size:0.83rem; color:var(--muted);">Po potwierdzeniu zamówienia mailowo na <strong>prlzawiercie@gmail.com</strong>.</p>
+          <p style="font-size:0.83rem; color:var(--muted);">Po potwierdzeniu zamówienia na <strong>prlzawiercie@gmail.com</strong>.</p>
         </article>
         <article class="spot-card">
           <span class="spot-tag">Cała Polska</span>
           <h3>Paczkomaty InPost i Kurier</h3>
-          <p style="font-size:0.83rem; color:var(--muted);">Wysyłka bezpiecznie pakowanych wyrobów drewnianych bez opuszczania strony.</p>
+          <p style="font-size:0.83rem; color:var(--muted);">Bezpieczna wysyłka drewnianych wyrobów w całej Polsce.</p>
         </article>
       </div>
 
       <div id="wherePanelPast" class="spot-grid" style="display:none;">
         <article class="spot-card">
-          <span class="spot-tag">Archiwum • Zawiercie</span>
+          <span class="spot-tag">Zawiercie</span>
           <h3>Lokalne testy i pierwsze serie</h3>
-          <p style="font-size:0.83rem; color:var(--muted);">Pierwsze partie tablic, bombek i dedykacji przekazane znajomym i klientom z okolicy.</p>
+          <p style="font-size:0.83rem; color:var(--muted);">Pierwsze partie tablic, bombek i dedykacji dla klientów z okolicy.</p>
         </article>
         <article class="spot-card">
-          <span class="spot-tag">Archiwum • Jura</span>
+          <span class="spot-tag">Jura</span>
           <h3>Wyjazdy i przymiarki</h3>
-          <p style="font-size:0.83rem; color:var(--muted);">Sprawdzanie różnych gatunków drewna, lakierów i kontrastu wypalania zdjęć.</p>
+          <p style="font-size:0.83rem; color:var(--muted);">Dobór gatunków drewna, wykończeń i kontrastu graweru.</p>
         </article>
         <article class="spot-card">
-          <span class="spot-tag">Archiwum • Online</span>
+          <span class="spot-tag">Online</span>
           <h3>Start pracowni PRL</h3>
-          <p style="font-size:0.83rem; color:var(--muted);">Uruchomienie kreatora, katalogu PDF oraz Panelu Wspólników.</p>
+          <p style="font-size:0.83rem; color:var(--muted);">Uruchomienie kreatora projektów oraz katalogu PDF.</p>
         </article>
       </div>
 
       <div id="wherePanelBase" style="display:none; flex-direction:column; gap:10px;">
         <div class="meta-box">
-          <strong>Zawiercie (woj. śląskie) — bez otwierania nowych kart</strong>
-          Podgląd okolicy poniżej ładuje się bezpośrednio na stronie. W razie blokady osadzenia po stronie mapy możesz skopiować współrzędne lub napisać na <strong>prlzawiercie@gmail.com</strong>.
+          <strong>Zawiercie (woj. śląskie)</strong>
+          Podgląd okolicy ładuje się bezpośrednio na stronie. W razie pytań napisz na <strong>prlzawiercie@gmail.com</strong>.
         </div>
         <iframe
           src="https://www.openstreetmap.org/export/embed.html?bbox=19.38%2C50.45%2C19.49%2C50.52&layer=mapnik"
@@ -1240,13 +1238,13 @@
     <section id="oferta">
       <div class="section-head">
         <div>
-          <h2>Oferta pracowni — Katalog produktów</h2>
-          <small>Wybierz wyrób, wrzuć swój napis/zdjęcie w kreatorze albo dodaj do koszyka</small>
+          <h2>Oferta pracowni</h2>
+          <small>Wybierz wyrób, przygotuj projekt w kreatorze lub dodaj do koszyka</small>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
           <button type="button" class="chip active" id="tabOfferCardsBtn" onclick="switchOfferView('cards')">Karty produktów</button>
-          <button type="button" class="chip" id="tabOfferPdfBtn" onclick="switchOfferView('pdf')">📄 Katalog PDF</button>
-          <button type="button" class="chip" onclick="openGallerySection()">📁 Galeria gotowych prac</button>
+          <button type="button" class="chip" id="tabOfferPdfBtn" onclick="switchOfferView('pdf')">Katalog PDF</button>
+          <button type="button" class="chip" onclick="openGallerySection()">Galeria prac</button>
         </div>
       </div>
 
@@ -1258,12 +1256,10 @@
       <div id="offerPdfContainer" style="display:none; background:var(--surface); border:1px solid var(--wood); border-radius:16px; padding:16px; margin-top:10px;">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
           <div>
-            <h3 style="font-size:1rem; color:var(--wood-bright);">Aktualny Katalog wyrobów PRL (Katalog.pdf)</h3>
+            <h3 style="font-size:1rem; color:var(--wood-bright);">Katalog wyrobów PRL</h3>
             <p style="font-size:0.84rem; color:var(--muted);">Podgląd katalogu bezpośrednio na stronie.</p>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a href="Katalog.pdf" download="Katalog.pdf" class="btn btn-wood">Pobierz Katalog.pdf</a>
-          </div>
+          <a href="Katalog.pdf" download="Katalog.pdf" class="btn btn-wood">Pobierz Katalog.pdf</a>
         </div>
         <div style="background:#15110e; border:1px solid var(--line); border-radius:12px; overflow:hidden;">
           <iframe src="Katalog.pdf#view=FitH" title="Katalog wyrobów PRL (PDF)" style="width:100%; height:460px; border:0; display:block;"></iframe>
@@ -1275,20 +1271,20 @@
     <section class="studio-box" id="customizer">
       <div class="collapsible-panel-head">
         <div>
-          <h2>✏️ Kreator graweru i wypalania zdjęć (myszka + suwaki)</h2>
-          <small style="color:var(--muted);">Chwyć tekst lub zdjęcie bezpośrednio na płótnie albo precyzyjnie dostrój suwakami</small>
+          <h2>Kreator graweru i wypalania zdjęć</h2>
+          <small style="color:var(--muted);">Przeciągnij tekst lub zdjęcie na podglądzie albo dopasuj ustawienia poniżej</small>
         </div>
-        <span class="pay-tag">Drag &amp; Drop + Długi tekst</span>
+        <span class="pay-tag">Podgląd PNG</span>
       </div>
 
       <div class="studio-layout">
         <div class="canvas-stage">
           <canvas id="engraverCanvas" width="720" height="480"></canvas>
           <div style="display:flex; flex-wrap:wrap; gap:8px; width:100%; justify-content:space-between; align-items:center;">
-            <small style="color:var(--muted);">Aktywna warstwa: <strong id="activeLayerLabel" style="color:var(--wood-bright);">Tekst</strong></small>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="btn btn-ghost" style="padding:6px 10px; font-size:0.78rem;" onclick="resetLayerTransforms()">↺ Reset pozycji</button>
-              <button type="button" class="btn btn-ghost" style="padding:6px 10px; font-size:0.78rem;" onclick="downloadEngraverPreview()">⬇️ PNG</button>
+            <small style="color:var(--muted);">Warstwa: <strong id="activeLayerLabel" style="color:var(--wood-bright);">Tekst</strong></small>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-ghost" style="padding:6px 10px; font-size:0.78rem;" onclick="resetLayerTransforms()">Reset pozycji</button>
+              <button type="button" class="btn btn-wood" style="padding:6px 12px; font-size:0.78rem;" onclick="downloadEngraverPreview()">Pobierz projekt PNG</button>
             </div>
           </div>
         </div>
@@ -1297,30 +1293,30 @@
           <div class="field">
             <label>1. Baza produktu</label>
             <div class="preset-row" id="shapeButtons">
-              <button type="button" class="preset-btn active" data-shape="tablica" onclick="setShape('tablica', this)">🪵 Tablica</button>
-              <button type="button" class="preset-btn" data-shape="skrzynka" onclick="setShape('skrzynka', this)">📦 Skrzynka</button>
-              <button type="button" class="preset-btn" data-shape="statuetka" onclick="setShape('statuetka', this)">🏆 Statuetka</button>
-              <button type="button" class="preset-btn" data-shape="bombka" onclick="setShape('bombka', this)">🎄 Bombka</button>
-              <button type="button" class="preset-btn" data-shape="ksiazka" onclick="setShape('ksiazka', this)">📖 Książka</button>
+              <button type="button" class="preset-btn active" data-shape="tablica" onclick="setShape('tablica', this)">Tablica</button>
+              <button type="button" class="preset-btn" data-shape="skrzynka" onclick="setShape('skrzynka', this)">Skrzynka</button>
+              <button type="button" class="preset-btn" data-shape="statuetka" onclick="setShape('statuetka', this)">Statuetka</button>
+              <button type="button" class="preset-btn" data-shape="bombka" onclick="setShape('bombka', this)">Bombka</button>
+              <button type="button" class="preset-btn" data-shape="ksiazka" onclick="setShape('ksiazka', this)">Książka</button>
             </div>
           </div>
 
           <div class="field">
-            <label for="engraverTextArea">2. Długi tekst / dedykacja (kilka zdań, Enter działa)</label>
+            <label for="engraverTextArea">2. Tekst lub dedykacja</label>
             <textarea id="engraverTextArea" maxlength="600" oninput="drawEngraver();">Kochanemu Dziadkowi z okazji urodzin — dużo zdrowia, spokoju i zawsze pełnego warsztatu. Ekipa PRL Zawiercie 2026.</textarea>
           </div>
 
           <div class="field">
-            <label for="engraverPhotoInput">3. Zdjęcie do wypalenia laserowego</label>
+            <label for="engraverPhotoInput">3. Zdjęcie do wypalenia</label>
             <input type="file" id="engraverPhotoInput" accept="image/*" onchange="handleEngraverPhoto(event)" />
           </div>
 
           <div class="layer-panel">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-              <strong style="color:var(--wood-bright); font-size:0.84rem;">Pozycjonowanie warstwy</strong>
+              <strong style="color:var(--wood-bright); font-size:0.84rem;">Pozycja i rozmiar</strong>
               <div style="display:flex; gap:6px;">
-                <button type="button" class="preset-btn active" id="layerBtnText" onclick="selectLayer('text')">Aa Tekst</button>
-                <button type="button" class="preset-btn" id="layerBtnPhoto" onclick="selectLayer('photo')">🖼️ Grafika</button>
+                <button type="button" class="preset-btn active" id="layerBtnText" onclick="selectLayer('text')">Tekst</button>
+                <button type="button" class="preset-btn" id="layerBtnPhoto" onclick="selectLayer('photo')">Grafika</button>
               </div>
             </div>
 
@@ -1361,7 +1357,7 @@
 
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-ghost" onclick="clearEngraverPhoto()">Usuń zdjęcie</button>
-            <button type="button" class="btn btn-wood" style="flex:1;" onclick="addCurrentDesignToCart()">🛒 Dodaj ten projekt do koszyka</button>
+            <button type="button" class="btn btn-wood" style="flex:1;" onclick="addCurrentDesignToCart()">Dodaj ten projekt do koszyka</button>
           </div>
         </div>
       </div>
@@ -1371,22 +1367,22 @@
     <section class="reg-section" id="galeria">
       <details class="drive-details" id="driveGalleryDetails">
         <summary>
-          <span>📁 Galeria gotowych prac — Dysk Google (kliknij, aby rozwinąć)</span>
+          <span>Galeria gotowych prac</span>
           <span class="pay-tag">2 foldery</span>
         </summary>
         <div style="margin-top:12px; display:flex; flex-direction:column; gap:10px;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="chip active" id="driveTab1Btn" onclick="switchDriveFolder(0)">📂 Folder 1</button>
-              <button type="button" class="chip" id="driveTab2Btn" onclick="switchDriveFolder(1)">📂 Folder 2</button>
+              <button type="button" class="chip active" id="driveTab1Btn" onclick="switchDriveFolder(0)">Folder 1</button>
+              <button type="button" class="chip" id="driveTab2Btn" onclick="switchDriveFolder(1)">Folder 2</button>
             </div>
-            <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="copyDriveLink()">📋 Kopiuj link do folderu</button>
+            <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="copyDriveLink()">Kopiuj link do folderu</button>
           </div>
           <iframe
             id="driveFolderIframe"
             class="drive-folder-frame"
             src="https://drive.google.com/embeddedfolderview?id=1YlH7fglp8TuKzo2IeKKJqMWlVyVRfTW-&hl=pl#grid"
-            title="Galeria Dysk Google PRL"
+            title="Galeria prac PRL"
             loading="lazy"></iframe>
         </div>
       </details>
@@ -1396,13 +1392,13 @@
     <section class="reg-section" id="komiks-jakuba">
       <div class="collapsible-panel-head">
         <div>
-          <h2>😂 Komiks Jakuba</h2>
-          <small style="color:var(--muted);">Kliknij przycisk, żeby zobaczyć kolejną planszę albo mały wygłup</small>
+          <h2>Komiks Jakuba</h2>
+          <small style="color:var(--muted);">Przełączaj plansze albo sprawdź mały wygłup</small>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-ghost" onclick="prevComicStrip()">⬅️ Poprzedni</button>
-          <button type="button" class="btn btn-wood" onclick="triggerJakubFunnyGag()">🤪 Zrób coś śmiesznego</button>
-          <button type="button" class="btn btn-ghost" onclick="nextComicStrip()">Następny ➡️</button>
+          <button type="button" class="btn btn-ghost" onclick="prevComicStrip()">Poprzedni</button>
+          <button type="button" class="btn btn-wood" onclick="triggerJakubFunnyGag()">Zrób coś śmiesznego</button>
+          <button type="button" class="btn btn-ghost" onclick="nextComicStrip()">Następny</button>
         </div>
       </div>
 
@@ -1415,7 +1411,7 @@
             </div>
             <div>
               <strong style="color:var(--wood-bright);">Jakub obserwuje</strong>
-              <div id="jakubGagStatus" style="font-size:0.8rem; color:var(--muted);">Czekam na ruch myszki…</div>
+              <div id="jakubGagStatus" style="font-size:0.8rem; color:var(--muted);">Czekam na ruch kursora…</div>
             </div>
           </div>
           <span class="pay-tag" id="comicCounterTag">Plansza 1 / 3</span>
@@ -1439,8 +1435,8 @@
     <section class="reg-section" id="ekipa-historia">
       <div class="collapsible-panel-head">
         <div>
-          <h2>👥 Ekipa PRL i nasza historia</h2>
-          <small style="color:var(--muted);">Ludzie, którzy robią dym w Zawierciu</small>
+          <h2>Ekipa PRL i nasza historia</h2>
+          <small style="color:var(--muted);">Twórcy pracowni z Zawiercia</small>
         </div>
       </div>
 
@@ -1452,7 +1448,7 @@
           <div class="team-body">
             <span class="team-role">Prezes • Wspólnik</span>
             <h3>Mateusz Piechowicz</h3>
-            <p style="font-size:0.84rem; color:var(--muted);">Prezes. Decyzje zapadają szybko, jakość musi się zgadzać co do milimetra, a czas realizacji pozostaje tajemnicą służbową — bo Prezes tak kazał.</p>
+            <p style="font-size:0.84rem; color:var(--muted);">Pilnuje jakości, decyzji i tego, żeby każda sztuka trzymała poziom. Czas realizacji zostaje tajemnicą — bo Prezes tak kazał.</p>
           </div>
         </article>
 
@@ -1461,9 +1457,9 @@
             <img id="teamImgRadkowski" src="JakubRadkowski.png" alt="Jakub Radkowski" />
           </div>
           <div class="team-body">
-            <span class="team-role">Wspólnik • Laser &amp; Memy</span>
+            <span class="team-role">Wspólnik • Laser i projekty</span>
             <h3>Jakub Radkowski</h3>
-            <p style="font-size:0.84rem; color:var(--muted);">Naczelny operator lasera, testów i żartów z Panie Areczku. Jak coś dymi, to albo grawer idzie idealnie, albo właśnie wymyślił kolejną „drobnostkę” na stronę.</p>
+            <p style="font-size:0.84rem; color:var(--muted);">Testy wypalania, detale i poczucie humoru na warsztacie. Jak coś ma być ostre jak brzytwa, to najpierw przechodzi przez jego testy.</p>
           </div>
         </article>
 
@@ -1472,9 +1468,9 @@
             <img id="teamImgLeks" src="JakubLeks.png" alt="Jakub Leks" />
           </div>
           <div class="team-body">
-            <span class="team-role">Wspólnik • Spokojna głowa</span>
+            <span class="team-role">Wspólnik • Logistyka i drewno</span>
             <h3>Jakub Leks</h3>
-            <p style="font-size:0.84rem; color:var(--muted);">Logistyka, drewno i opanowanie. Gdy reszta zaczyna kombinować, Jakub spokojnie ogarnia materiał — pół żartem, pół serio, ale zawsze dowozi.</p>
+            <p style="font-size:0.84rem; color:var(--muted);">Materiał, pakowanie i spokój, gdy zamówień przybywa. Dowiezie każdy kawałek drewna w całości.</p>
           </div>
         </article>
       </div>
@@ -1482,25 +1478,25 @@
       <div class="history-timeline">
         <div class="history-item">
           <strong style="color:var(--wood-bright);">1. Start w Zawierciu</strong>
-          <p style="font-size:0.85rem; color:#e6d6c5;">Trzech znajomych — Mateusz Piechowicz, Jakub Radkowski i Jakub Leks — postanowiło zamienić lokalne pomysły i zapach palonego drewna w Pracownię Rękodzieła Lokalnego.</p>
+          <p style="font-size:0.85rem; color:#e6d6c5;">Mateusz Piechowicz, Jakub Radkowski i Jakub Leks założyli pracownię, żeby zamieniać lokalne pomysły w dopracowane wyroby z drewna.</p>
         </div>
         <div class="history-item">
           <strong style="color:var(--wood-bright);">2. Pierwsze tablice, skrzynki i statuetki</strong>
-          <p style="font-size:0.85rem; color:#e6d6c5;">Od prostych testów na sklejce po wypalanie zdjęć, bombek i dedykacji — każdy egzemplarz dostawał własny charakter.</p>
+          <p style="font-size:0.85rem; color:#e6d6c5;">Od prostych prób na sklejce po wypalanie zdjęć, bombek i dedykacji z myślą o konkretnych osobach.</p>
         </div>
         <div class="history-item">
-          <strong style="color:var(--wood-bright);">3. Własny sklep, kreator i Panel Wspólników</strong>
-          <p style="font-size:0.85rem; color:#e6d6c5;">Doszedł kreator na żywo, Wypalacz, galeria na Dysku Google, gra Wood Strike, komiksy Jakuba, czat oraz wideorozmowa Jitsi.</p>
+          <strong style="color:var(--wood-bright);">3. Kreator i zamówienia online</strong>
+          <p style="font-size:0.85rem; color:#e6d6c5;">Możesz samodzielnie ułożyć projekt, pobrać PNG, dodać do koszyka i złożyć zamówienie bez zakładania konta.</p>
         </div>
       </div>
     </section>
 
-    <!-- KONTO KLIENTA I REJESTRACJA -->
+    <!-- KONTO KLIENTA (OPCJONALNE) -->
     <section class="reg-section" id="konto-klienta">
       <div class="collapsible-panel-head">
         <div>
-          <h2>👤 Konto klienta i rejestracja</h2>
-          <small style="color:var(--muted);">Każdy gość ma swój osobny koszyk i historię zamówień po zalogowaniu</small>
+          <h2>Konto klienta (opcjonalne)</h2>
+          <small style="color:var(--muted);">Nie jest wymagane do zakupu — ułatwia zapisanie adresu i historii zamówień</small>
         </div>
         <span class="pay-tag" id="accountStatusBadge">Gość</span>
       </div>
@@ -1508,17 +1504,17 @@
       <div class="brain-notice">
         <span class="brain-icon" aria-hidden="true">🧠</span>
         <div>
-          <strong>Wskazówka z mózgiem:</strong> Założenie konta nie jest konieczne do przejrzenia oferty, ale bardzo ułatwia serfowanie — trzyma Twój osobny koszyk (nie widać go u innych gości), zapisuje adres/Paczkomat i pozwala sprawdzać historię zamówień.
+          <strong>Wskazówka:</strong> Możesz kupić jako gość bez rejestracji. Konto przydaje się, jeśli chcesz mieć pod ręką zapisany Paczkomat, swój koszyk na koncie i listę wcześniejszych zamówień.
         </div>
       </div>
 
       <div class="controls-grid">
         <div class="field">
-          <label for="accName">Imię i nazwisko *</label>
+          <label for="accName">Imię i nazwisko</label>
           <input type="text" id="accName" placeholder="Np. Jan Kowalski" />
         </div>
         <div class="field">
-          <label for="accEmail">E-mail (klucz Twojego konta i koszyka) *</label>
+          <label for="accEmail">E-mail</label>
           <input type="email" id="accEmail" placeholder="Np. jan.kowalski@email.pl" />
         </div>
         <div class="field">
@@ -1526,14 +1522,14 @@
           <input type="text" id="accPhone" placeholder="Np. 500 600 700" />
         </div>
         <div class="field">
-          <label for="accAddress">Domyślny adres / Paczkomat</label>
+          <label for="accAddress">Domyślny adres lub Paczkomat</label>
           <input type="text" id="accAddress" placeholder="Np. Paczkomat ZAW01M" />
         </div>
       </div>
 
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-wood" onclick="saveClientAccount()">💾 Zarejestruj / Zaloguj się</button>
-        <button type="button" class="btn btn-ghost" onclick="fillOrderFromAccount()">⬇️ Wpisz dane do koszyka</button>
+        <button type="button" class="btn btn-wood" onclick="saveClientAccount()">Zapisz konto</button>
+        <button type="button" class="btn btn-ghost" onclick="fillOrderFromAccount()">Przenieś dane do koszyka</button>
         <button type="button" class="btn btn-ghost" onclick="logoutClientAccount()">Wyloguj</button>
       </div>
       <div id="accountStatusMsg" class="reg-status"></div>
@@ -1544,135 +1540,136 @@
     <section class="reg-section" id="aplikacja">
       <div class="collapsible-panel-head">
         <div>
-          <h2>📱 Aplikacja PRL na telefon</h2>
-          <small style="color:var(--muted);">Dodaj stronę do ekranu głównego i korzystaj jak ze zwykłej aplikacji</small>
+          <h2>Aplikacja PRL na telefon</h2>
+          <small style="color:var(--muted);">Dodaj stronę do ekranu głównego, żeby wracać jednym kliknięciem</small>
         </div>
         <span class="pay-tag">Android / iOS</span>
       </div>
       <div class="controls-grid">
         <div class="meta-box">
           <strong>Android (Chrome)</strong>
-          Otwórz menu <code>⋮</code> w prawym górnym rogu przeglądarki i wybierz <em>„Dodaj do ekranu głównego”</em>.
+          Otwórz menu <code>⋮</code> w prawym górnym rogu i wybierz <em>„Dodaj do ekranu głównego”</em>.
         </div>
         <div class="meta-box">
           <strong>iPhone (Safari)</strong>
-          Stuknij ikonę <em>Udostępnij</em> na dole ekranu i wybierz <em>„Do ekranu początkowego”</em>.
+          Stuknij ikonę <em>Udostępnij</em> i wybierz <em>„Do ekranu początkowego”</em>.
         </div>
       </div>
     </section>
 
-    <!-- KOSZYK I ZAMÓWIENIE (OSOBNY DLA KAŻDEGO ZALOGOWANEGO GOŚCIA) -->
+    <!-- KOSZYK I ZAMÓWIENIE (DZIAŁA DLA GOŚCIA I ZALOGOWANEGO) -->
     <section class="studio-box" id="koszyk">
       <div class="collapsible-panel-head">
         <div>
-          <h2>🛒 Koszyk i zamówienie</h2>
-          <small style="color:var(--muted);">Wysyłka na <strong>prlzawiercie@gmail.com</strong> + Panel Wspólników + powiadomienie</small>
+          <h2>Koszyk i zamówienie</h2>
+          <small style="color:var(--muted);">Wyślij na <strong>prlzawiercie@gmail.com</strong> — bez obowiązku rejestracji</small>
         </div>
         <button type="button" class="btn btn-ghost" id="clearCartBtn" style="padding:6px 11px; font-size:0.78rem;" onclick="clearCart()">Wyczyść koszyk</button>
       </div>
 
-      <div id="cartGuestLockBox" class="brain-notice">
-        <span class="brain-icon" aria-hidden="true">🧠</span>
-        <div style="display:flex; flex-direction:column; gap:8px;">
-          <div>
-            <strong>Koszyk jest prywatny — widoczny tylko po zalogowaniu.</strong> Nie chcemy, żeby wszyscy goście widzieli cudzy koszyk. Założenie konta nie jest konieczne do przeglądania strony, ale ułatwia serfowanie, trzymanie własnego koszyka i sprawdzanie historii zamówień.
-          </div>
-          <div>
-            <button type="button" class="btn btn-wood" style="padding:7px 13px; font-size:0.82rem;" onclick="openMainSection('konto-klienta')">👤 Załóż konto / Zaloguj się</button>
-          </div>
+      <div id="discountBanner" class="discount-banner">
+        Aktywny rabat <strong>-10%</strong> z gry <strong>Wood Strike</strong> (kod: <code>PRL-WOOD10</code>).
+      </div>
+
+      <div id="cartItemsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label for="orderShippingSelect">Dostawa</label>
+          <select id="orderShippingSelect" onchange="renderCartAndTotals();">
+            <option value="Paczkomat InPost (17 zł)" data-ship="17">Paczkomat InPost (17 zł)</option>
+            <option value="Kurier (20 zł)" data-ship="20">Kurier (20 zł)</option>
+            <option value="Odbiór osobisty Zawiercie (0 zł)" data-ship="0">Odbiór osobisty Zawiercie (0 zł)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="clientName">Imię i nazwisko *</label>
+          <input type="text" id="clientName" placeholder="Np. Jan Kowalski" oninput="renderCartAndTotals();" />
+        </div>
+        <div class="field">
+          <label for="clientPhone">Telefon *</label>
+          <input type="text" id="clientPhone" placeholder="Np. 500 600 700" />
+        </div>
+        <div class="field">
+          <label for="clientEmail">Twój e-mail (do potwierdzenia)</label>
+          <input type="email" id="clientEmail" placeholder="Np. jan.kowalski@email.pl" />
+        </div>
+        <div class="field">
+          <label for="clientAddress">Adres dostawy lub kod Paczkomatu</label>
+          <input type="text" id="clientAddress" placeholder="Np. Paczkomat ZAW01M lub ulica i miasto" />
+        </div>
+        <div class="field">
+          <label for="orderNotes">Uwagi do zamówienia</label>
+          <input type="text" id="orderNotes" placeholder="Np. grawer na odwrocie, dedykacja..." />
         </div>
       </div>
 
-      <div id="cartLoggedInBody" style="display:none; flex-direction:column; gap:14px;">
-        <div id="discountBanner" class="discount-banner">
-          🎉 Aktywny rabat <strong>-10%</strong> za misję w grze <strong>Wood Strike</strong> (kod: <code>PRL-WOOD10</code>).
+      <div class="meta-box" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <strong>Projekt PNG do zamówienia</strong>
+          <span id="designAttachmentStatus" style="color:var(--muted);">Możesz dołączyć wygenerowany PNG z kreatora albo pobrać go na dysk.</span>
         </div>
-
-        <div id="cartItemsList" style="display:flex; flex-direction:column; gap:8px;"></div>
-
-        <div class="controls-grid">
-          <div class="field">
-            <label for="orderShippingSelect">Dostawa</label>
-            <select id="orderShippingSelect" onchange="renderCartAndTotals();">
-              <option value="Paczkomat InPost (17 zł)" data-ship="17">Paczkomat InPost (17 zł)</option>
-              <option value="Kurier (20 zł)" data-ship="20">Kurier (20 zł)</option>
-              <option value="Odbiór osobisty Zawiercie (0 zł)" data-ship="0">Odbiór osobisty Zawiercie (0 zł)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="clientName">Imię i nazwisko *</label>
-            <input type="text" id="clientName" placeholder="Np. Jan Kowalski" oninput="renderCartAndTotals();" />
-          </div>
-          <div class="field">
-            <label for="clientPhone">Telefon *</label>
-            <input type="text" id="clientPhone" placeholder="Np. 500 600 700" />
-          </div>
-          <div class="field">
-            <label for="clientEmail">E-mail</label>
-            <input type="email" id="clientEmail" placeholder="Np. jan.kowalski@email.pl" />
-          </div>
-          <div class="field">
-            <label for="clientAddress">Adres dostawy / kod paczkomatu</label>
-            <input type="text" id="clientAddress" placeholder="Np. Paczkomat ZAW01M lub ulica i miasto" />
-          </div>
-          <div class="field">
-            <label for="orderNotes">Uwagi do zamówienia</label>
-            <input type="text" id="orderNotes" placeholder="Np. grawer na odwrocie, termin odbioru..." />
-          </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost" style="padding:6px 11px; font-size:0.78rem;" onclick="downloadEngraverPreview()">Pobierz PNG</button>
+          <label class="btn btn-ghost" style="padding:6px 11px; font-size:0.78rem;">
+            Wgraj inny plik PNG
+            <input type="file" id="orderCustomFile" accept="image/*" style="display:none;" onchange="handleOrderCustomFile(event)" />
+          </label>
         </div>
-
-        <div class="payment-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <strong style="color:var(--wood-bright); font-size:0.95rem;">💳 Płatność (tryb testowy)</strong>
-            <span class="pay-tag">Przelew / BLIK / Odbiór</span>
-          </div>
-          <div class="payment-row">
-            <div><strong>Nr konta (test):</strong> <code style="color:var(--wood-bright);">00 0000 0000 0000 0000 0000 0000</code></div>
-            <button type="button" class="btn-copy" onclick="copyTextValue('00000000000000000000000000', this)">Kopiuj</button>
-          </div>
-          <div class="payment-row">
-            <div><strong>BLIK na telefon (test):</strong> <code style="color:var(--wood-bright);">000 000 000</code></div>
-            <button type="button" class="btn-copy" onclick="copyTextValue('000000000', this)">Kopiuj</button>
-          </div>
-          <div class="payment-row">
-            <div><strong>Tytuł przelewu:</strong> <span id="transferTitleText">Zamówienie PRL — uzupełnij imię i nazwisko</span></div>
-          </div>
-        </div>
-
-        <div class="legal-return-notice">
-          <strong>ℹ️ Zwroty i aktywacja e-maila:</strong> Wyroby personalizowane nie podlegają zwrotowi bez podania przyczyny (art. 38 pkt 3). Przy pierwszym użyciu FormSubmit kliknij link aktywacyjny wysłany na <strong>prlzawiercie@gmail.com</strong> (sprawdź też SPAM).
-        </div>
-
-        <div id="cartSummaryBox" class="payment-row" style="font-size:0.95rem;"></div>
-        <div id="orderSubmitStatus" class="reg-status"></div>
-
-        <button type="button" class="btn primary-checkout-btn" onclick="submitCartOrder()">
-          ✅ Złóż zamówienie i wyślij na prlzawiercie@gmail.com (<span id="cartTotalBtn">0 zł</span>)
-        </button>
-
-        <form id="nativeFallbackForm" action="https://formsubmit.co/prlzawiercie@gmail.com" method="POST" target="_blank" style="display:none;">
-          <input type="hidden" name="_subject" id="nfSubject" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" name="Zamowienie" id="nfBody" />
-        </form>
       </div>
+
+      <div class="payment-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="color:var(--wood-bright); font-size:0.95rem;">Dane do płatności</strong>
+          <span class="pay-tag">Przelew / BLIK / Odbiór</span>
+        </div>
+        <div class="payment-row">
+          <div><strong>Nr konta:</strong> <code style="color:var(--wood-bright);">00 0000 0000 0000 0000 0000 0000</code></div>
+          <button type="button" class="btn-copy" onclick="copyTextValue('00000000000000000000000000', this)">Kopiuj</button>
+        </div>
+        <div class="payment-row">
+          <div><strong>BLIK na telefon:</strong> <code style="color:var(--wood-bright);">000 000 000</code></div>
+          <button type="button" class="btn-copy" onclick="copyTextValue('000000000', this)">Kopiuj</button>
+        </div>
+        <div class="payment-row">
+          <div><strong>Tytuł przelewu:</strong> <span id="transferTitleText">Zamówienie PRL — uzupełnij imię i nazwisko</span></div>
+        </div>
+      </div>
+
+      <div class="legal-return-notice">
+        <strong>Zwroty:</strong> Wyroby personalizowane nie podlegają zwrotowi bez podania przyczyny (art. 38 pkt 3). Przy pierwszym użyciu formularza na <strong>prlzawiercie@gmail.com</strong> należy jednorazowo potwierdzić skrzynkę w mailu aktywacyjnym (sprawdź też SPAM).
+      </div>
+
+      <div id="cartSummaryBox" class="payment-row" style="font-size:0.95rem;"></div>
+      <div id="orderSubmitStatus" class="reg-status"></div>
+
+      <button type="button" class="btn primary-checkout-btn" onclick="submitCartOrder()">
+        Wyślij zamówienie na prlzawiercie@gmail.com (<span id="cartTotalBtn">0 zł</span>)
+      </button>
+
+      <form id="nativeMultipartForm" action="https://formsubmit.co/prlzawiercie@gmail.com" method="POST" enctype="multipart/form-data" target="_blank" style="display:none;">
+        <input type="hidden" name="_subject" id="nfSubject" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="Zamowienie" id="nfBody" />
+        <input type="file" name="projekt_png" id="nfFile" />
+      </form>
     </section>
 
     <!-- WOOD STRIKE -->
     <section class="reg-section" id="gra">
       <div class="collapsible-panel-head">
         <div>
-          <h2>🎮 Wood Strike — Misja na 10% zniżki</h2>
-          <small style="color:var(--muted);">Ukończ misję, aby odblokować kod <strong>PRL-WOOD10</strong> (-10% w koszyku)</small>
+          <h2>Wood Strike — 10% zniżki</h2>
+          <small style="color:var(--muted);">Ukończ misję, aby odblokować kod <strong>PRL-WOOD10</strong> w koszyku</small>
         </div>
         <span class="pay-tag" id="woodStrikeStatusPill">Wynik: 0 / 200</span>
       </div>
 
       <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="chip active" id="modeCatchBtn" onclick="setGameMode('catch')">🪵 Łapanie desek</button>
-          <button type="button" class="chip" id="modeTargetBtn" onclick="setGameMode('target')">🎯 Laser Target</button>
+          <button type="button" class="chip active" id="modeCatchBtn" onclick="setGameMode('catch')">Łapanie desek</button>
+          <button type="button" class="chip" id="modeTargetBtn" onclick="setGameMode('target')">Laser Target</button>
         </div>
         <select id="gameDifficulty" onchange="resetGameState();" style="background:var(--surface-2); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:6px 10px;">
           <option value="easy">Łatwy (120 pkt)</option>
@@ -1684,49 +1681,49 @@
       <div class="game-wrap">
         <canvas id="prlGameCanvas" width="640" height="320"></canvas>
         <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
-          <button type="button" class="btn btn-wood" onclick="startWoodStrike()">▶️ Start / Restart</button>
-          <button type="button" class="btn btn-ghost" onmousedown="gameMove(-1)" onmouseup="gameMove(0)" ontouchstart="gameMove(-1)" ontouchend="gameMove(0)">⬅️ Lewo</button>
-          <button type="button" class="btn btn-ghost" onmousedown="gameMove(1)" onmouseup="gameMove(0)" ontouchstart="gameMove(1)" ontouchend="gameMove(0)">Prawo ➡️</button>
+          <button type="button" class="btn btn-wood" onclick="startWoodStrike()">Start / Restart</button>
+          <button type="button" class="btn btn-ghost" onmousedown="gameMove(-1)" onmouseup="gameMove(0)" ontouchstart="gameMove(-1)" ontouchend="gameMove(0)">Lewo</button>
+          <button type="button" class="btn btn-ghost" onmousedown="gameMove(1)" onmouseup="gameMove(0)" ontouchstart="gameMove(1)" ontouchend="gameMove(0)">Prawo</button>
         </div>
         <div id="woodStrikeRewardBox" style="font-size:0.84rem; color:var(--muted); text-align:center;">
-          W <strong>Łapaniu desek</strong> łap 🪵 (+15) i ⭐ (+30), unikaj 🔥. W <strong>Laser Target</strong> klikaj cele 🎯.
+          Łap deski i gwiazdki, omijaj ogień — albo klikaj cele w trybie Laser Target.
         </div>
       </div>
     </section>
 
-    <!-- PANEL WSPÓLNIKÓW — NA SAMYM KOŃCU STRONY -->
+    <!-- PANEL WSPÓLNIKÓW -->
     <section class="reg-section" id="panel-wspolnikow" style="border-color:var(--wood-bright);">
       <div class="collapsible-panel-head">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <h2>🔐 Panel Wspólników PRL</h2>
-          <span class="pay-tag">Zamówienia • Jitsi • Czat • Alert</span>
+          <h2>Panel Wspólników PRL</h2>
+          <span class="pay-tag">Zamówienia • Jitsi • Czat</span>
           <span id="partnerNavUnreadBadge" class="partner-unread-badge" style="display:none;">0</span>
         </div>
-        <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleExtraSection('panel-wspolnikow', false)">Zwiń ✕</button>
+        <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleExtraSection('panel-wspolnikow', false)">Zwiń</button>
       </div>
 
       <div id="partnerLoginGate" style="background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:10px;">
         <p style="font-size:0.86rem; color:#eadcc9;">
-          Strefa wyłącznie dla wspólników PRL. Wpisz kod dostępu, aby wejść do zamówień, wideorozmowy Jitsi i czatu firmowego.
+          Strefa wyłącznie dla wspólników PRL. Wpisz kod dostępu.
         </p>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <input type="password" id="partnerPinInput" placeholder="Kod wspólników..." onkeydown="if(event.key==='Enter'){event.preventDefault();unlockPartnerPanel();}" style="flex:1; min-width:190px; background:#120e0b; color:var(--ink); border:1px solid var(--wood); border-radius:10px; padding:10px 12px;" />
-          <button type="button" class="btn btn-wood" onclick="unlockPartnerPanel()">🔓 Zaloguj się</button>
+          <button type="button" class="btn btn-wood" onclick="unlockPartnerPanel()">Zaloguj się</button>
         </div>
         <div id="partnerPinError" class="reg-status error" style="display:none;">Nieprawidłowy kod wspólników.</div>
       </div>
 
       <div id="partnerPanelContent" style="display:none; flex-direction:column; gap:12px;">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; background:rgba(46, 139, 87, 0.16); border:1px solid var(--ok); border-radius:10px; padding:9px 12px; font-size:0.84rem; color:#d7f7e4;">
-          <span>✅ Zalogowano do <strong>Panelu Wspólników PRL</strong>.</span>
+          <span>Zalogowano do <strong>Panelu Wspólników PRL</strong>.</span>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="chip active" id="partnerTabOrdersBtn" onclick="switchPartnerTab('orders')">📦 Zamówienia</button>
-            <button type="button" class="chip" id="partnerTabVideoBtn" onclick="switchPartnerTab('video')">📹 Wideorozmowa Jitsi</button>
+            <button type="button" class="chip active" id="partnerTabOrdersBtn" onclick="switchPartnerTab('orders')">Zamówienia</button>
+            <button type="button" class="chip" id="partnerTabVideoBtn" onclick="switchPartnerTab('video')">Jitsi</button>
             <button type="button" class="chip" id="partnerTabChatBtn" onclick="switchPartnerTab('chat')">
-              💬 Czat firmowy <span id="partnerChatUnreadBadge" class="partner-unread-badge" style="display:none;">0</span>
+              Czat <span id="partnerChatUnreadBadge" class="partner-unread-badge" style="display:none;">0</span>
             </button>
-            <button type="button" class="btn btn-ghost" style="padding:4px 10px; font-size:0.78rem;" onclick="enableBrowserNotifications()">🔔 Powiadomienia</button>
-            <button type="button" class="btn btn-ghost" style="padding:4px 10px; font-size:0.78rem;" onclick="lockPartnerPanel()">🔒 Wyloguj</button>
+            <button type="button" class="btn btn-ghost" style="padding:4px 10px; font-size:0.78rem;" onclick="enableBrowserNotifications()">Powiadomienia</button>
+            <button type="button" class="btn btn-ghost" style="padding:4px 10px; font-size:0.78rem;" onclick="lockPartnerPanel()">Wyloguj</button>
           </div>
         </div>
 
@@ -1736,11 +1733,11 @@
 
         <div id="partnerTabVideo" style="display:none; flex-direction:column; gap:10px;">
           <div class="meta-box">
-            <strong>Wideorozmowa firmowa Jitsi (pokój dla Waszej 3)</strong>
-            Pokój chroniony kodem <code>9997</code> — po wejściu do Jitsi możecie dodatkowo ustawić hasło pokoju w prawym dolnym rogu (ikona tarczy).
+            <strong>Wideorozmowa firmowa Jitsi</strong>
+            Pokój dla wspólników — w razie potrzeby ustaw hasło w ustawieniach pokoju.
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-wood" onclick="loadJitsiMeeting()">📹 Uruchom rozmowę tutaj</button>
+            <button type="button" class="btn btn-wood" onclick="loadJitsiMeeting()">Uruchom rozmowę</button>
           </div>
           <iframe
             id="jitsiMeetingFrame"
@@ -1751,14 +1748,14 @@
         <div id="partnerTabChat" style="display:none; flex-direction:column; gap:10px;">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:10px 12px;">
             <label style="font-size:0.82rem; color:var(--wood-bright); font-weight:700; display:flex; align-items:center; gap:6px;">
-              👤 Konto:
+              Konto:
               <select id="partnerCurrentUser" onchange="onPartnerUserChange()" style="background:#120e0b; color:var(--ink); border:1px solid var(--wood); border-radius:8px; padding:5px 9px;">
                 <option value="Jakub Radkowski">Jakub Radkowski</option>
                 <option value="Jakub Leks">Jakub Leks</option>
                 <option value="Mateusz Piechowicz">Mateusz Piechowicz</option>
               </select>
             </label>
-            <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:0.78rem;" onclick="markAllPartnerMessagesRead()">✅ Oznacz jako przeczytane</button>
+            <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:0.78rem;" onclick="markAllPartnerMessagesRead()">Oznacz jako przeczytane</button>
           </div>
 
           <div class="partner-chat-shell">
@@ -1774,28 +1771,28 @@
 
             <div style="display:flex; flex-wrap:wrap; gap:8px; border-top:1px solid var(--line); padding-top:10px;">
               <select id="partnerChatRecipient" style="background:#120e0b; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:6px 10px;">
-                <option value="Wszyscy">👥 Wszyscy</option>
+                <option value="Wszyscy">Wszyscy</option>
                 <option value="Jakub Radkowski">Jakub Radkowski</option>
                 <option value="Jakub Leks">Jakub Leks</option>
                 <option value="Mateusz Piechowicz">Mateusz Piechowicz</option>
               </select>
-              <input type="text" id="partnerChatInput" placeholder="Napisz wiadomość do ekipy..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendPartnerChatMessage();}" style="flex:1; min-width:190px; background:#120e0b; color:var(--ink); border:1px solid var(--wood); border-radius:10px; padding:9px 12px;" />
-              <button type="button" class="btn btn-wood" onclick="sendPartnerChatMessage()">Wyślij ↗</button>
+              <input type="text" id="partnerChatInput" placeholder="Napisz wiadomość..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendPartnerChatMessage();}" style="flex:1; min-width:190px; background:#120e0b; color:var(--ink); border:1px solid var(--wood); border-radius:10px; padding:9px 12px;" />
+              <button type="button" class="btn btn-wood" onclick="sendPartnerChatMessage()">Wyślij</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- REGULAMIN & REKLAMACJE (ROZWIJANE Z STOPKI) -->
+    <!-- REGULAMIN & REKLAMACJE -->
     <section class="reg-section" id="regulamin" style="display:none;">
       <div class="collapsible-panel-head">
-        <h2>📜 Regulamin pracowni PRL</h2>
-        <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleExtraSection('regulamin', false)">Zwiń ✕</button>
+        <h2>Regulamin pracowni PRL</h2>
+        <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleExtraSection('regulamin', false)">Zwiń</button>
       </div>
       <div style="font-size:0.86rem; color:#e6d6c5; display:grid; gap:8px;">
-        <p><strong>1.</strong> Pracownia Rękodzieła Lokalnego (Zawiercie) realizuje wyroby z drewna z grawerem laserowym i wypalaniem zdjęć na indywidualne zamówienie.</p>
-        <p><strong>2.</strong> Czas realizacji ustalany jest indywidualnie po potwierdzeniu zamówienia mailowo na <strong>prlzawiercie@gmail.com</strong>.</p>
+        <p><strong>1.</strong> Pracownia Rękodzieła Lokalnego (Zawiercie) realizuje wyroby z drewna z grawerem laserowym i wypalaniem zdjęć na zamówienie.</p>
+        <p><strong>2.</strong> Czas realizacji ustalany jest indywidualnie po potwierdzeniu zamówienia na <strong>prlzawiercie@gmail.com</strong>.</p>
         <p><strong>3.</strong> Zgodnie z art. 38 pkt 3 ustawy o prawach konsumenta produkty personalizowane nie podlegają zwrotowi bez podania przyczyny.</p>
         <p><strong>4.</strong> Dane podane w formularzu służą wyłącznie do kontaktu i realizacji zamówienia.</p>
       </div>
@@ -1803,29 +1800,28 @@
 
     <section class="reg-section" id="reklamacje" style="display:none;">
       <div class="collapsible-panel-head">
-        <h2>🛠️ Reklamacje i zwroty</h2>
-        <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleExtraSection('reklamacje', false)">Zwiń ✕</button>
+        <h2>Reklamacje i zwroty</h2>
+        <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleExtraSection('reklamacje', false)">Zwiń</button>
       </div>
       <div style="font-size:0.86rem; color:#e6d6c5; display:grid; gap:8px;">
-        <p>Jeśli przesyłka dotarła uszkodzona lub grawer nie zgadza się z zatwierdzonym projektem, napisz na <strong>prlzawiercie@gmail.com</strong> z numerem zamówienia oraz zdjęciem wady.</p>
-        <p>Na reklamację odpowiadamy zazwyczaj w ciągu kilku dni roboczych — w przypadku naszej pomyłki poprawiamy wyrób lub wykonujemy nowy egzemplarz.</p>
+        <p>Jeśli przesyłka dotarła uszkodzona lub grawer odbiega od projektu, napisz na <strong>prlzawiercie@gmail.com</strong> i dołącz zdjęcie.</p>
         <div>
-          <a href="mailto:prlzawiercie@gmail.com?subject=Reklamacja%20zam%C3%B3wienia%20PRL" class="btn btn-mail">📧 Zgłoś reklamację mailowo</a>
+          <a href="mailto:prlzawiercie@gmail.com?subject=Reklamacja%20zam%C3%B3wienia%20PRL" class="btn btn-mail">Zgłoś reklamację</a>
         </div>
       </div>
     </section>
 
-    <!-- STOPKA NA SAMYM DOLE NA ŚRODKU -->
+    <!-- STOPKA -->
     <footer class="legal-footer">
       <div class="footer-links">
-        <button type="button" class="footer-link-btn" onclick="toggleExtraSection('regulamin', true)">📜 Regulamin</button>
-        <button type="button" class="footer-link-btn" onclick="toggleExtraSection('reklamacje', true)">🛠️ Reklamacje i zwroty</button>
-        <a href="Katalog.pdf" download="Katalog.pdf" class="footer-link-btn">📄 Katalog PDF</a>
-        <button type="button" class="footer-link-btn" onclick="openMainSection('konto-klienta')">👤 Konto</button>
-        <button type="button" class="footer-link-btn" onclick="openMainSection('aplikacja')">📱 Aplikacja</button>
+        <button type="button" class="footer-link-btn" onclick="toggleExtraSection('regulamin', true)">Regulamin</button>
+        <button type="button" class="footer-link-btn" onclick="toggleExtraSection('reklamacje', true)">Reklamacje i zwroty</button>
+        <a href="Katalog.pdf" download="Katalog.pdf" class="footer-link-btn">Katalog PDF</a>
+        <button type="button" class="footer-link-btn" onclick="openMainSection('konto-klienta')">Konto</button>
+        <button type="button" class="footer-link-btn" onclick="openMainSection('aplikacja')">Aplikacja</button>
       </div>
       <div class="view-counter-pill">
-        👁️ Wyświetlenia strony: <span id="pageViewCounter">1</span>
+        Wyświetlenia strony: <span id="pageViewCounter">1</span>
       </div>
       <div style="font-size:0.78rem; color:var(--muted);">
         © 2026 PRL — Pracownia Rękodzieła Lokalnego • Zawiercie • prlzawiercie@gmail.com
@@ -1835,11 +1831,11 @@
 
   <div class="sticky-bar">
     <div class="sticky-info">
-      Czas realizacji: Nie podajemy — Prezes Zabronił :D
+      Czas realizacji: Nie podajemy — Prezes zabronił
       <strong>prlzawiercie@gmail.com</strong>
     </div>
     <div class="sticky-btns">
-      <button type="button" class="btn btn-wood" onclick="openMainSection('koszyk')">🛒 Koszyk (<span id="stickyCartCount">🔒</span>)</button>
+      <button type="button" class="btn btn-wood" onclick="openMainSection('koszyk')">Koszyk (<span id="stickyCartCount">0</span>)</button>
       <a class="btn btn-mail" href="mailto:prlzawiercie@gmail.com">E-mail</a>
     </div>
   </div>
@@ -1848,6 +1844,7 @@
     const EMAIL = "prlzawiercie@gmail.com";
     const ACC_KEY = "prl_client_account_v1";
     const teamBus = ("BroadcastChannel" in window) ? new BroadcastChannel("prl_team_alerts_v1") : null;
+    let customOrderFile = null;
 
     function safeReadJSON(key, fallback) {
       try {
@@ -1871,7 +1868,7 @@
     }
 
     function cartStorageKeyForAccount(acc) {
-      if (!acc || !acc.email) return null;
+      if (!acc || !acc.email) return "prl_cart_v1_guest";
       return "prl_cart_v1_" + String(acc.email).trim().toLowerCase();
     }
 
@@ -1884,7 +1881,7 @@
       window.__toastTimer = setTimeout(() => { toast.style.display = "none"; }, 5000);
     }
 
-    // GDZIE NAS ZNAJDZIESZ? (BEZ NOWYCH KART)
+    // GDZIE NAS ZNAJDZIESZ?
     window.switchWhereTab = function (tab) {
       document.getElementById("whereTabUpcomingBtn").classList.toggle("active", tab === "upcoming");
       document.getElementById("whereTabPastBtn").classList.toggle("active", tab === "past");
@@ -1913,12 +1910,12 @@
       el.textContent = String(count);
     }
 
-    // WYPALACZ
+    // WYPALACZ — SPINACZ Z REPOZYTORIUM
     const WYPALACZ_TIPS = [
-      "Siema! Jestem Wypalacz. Laser już się grzeje — gdzie Cię przerzucić?",
-      "W kreatorze możesz wrzucić długi tekst na kilka zdań albo własne zdjęcie.",
-      "W grze Wood Strike możesz zgarnąć 10% zniżki na kod PRL-WOOD10.",
-      "Prezes patrzy, więc nic nie mówię o czasie realizacji :D"
+      "Wygląda na to, że robisz prezent. Chcesz wrzucić tekst albo zdjęcie do kreatora?",
+      "W kreatorze możesz pobrać gotowy PNG i od razu dołączyć go do zamówienia.",
+      "Nie musisz zakładać konta — koszyk gościa działa od razu.",
+      "W Wood Strike można ugrać 10% rabatu na kod PRL-WOOD10."
     ];
     let wypalaczIdx = 0;
     window.toggleWypalacz = function (force) {
@@ -1932,24 +1929,34 @@
       document.getElementById("wypalaczText").textContent = WYPALACZ_TIPS[wypalaczIdx];
     };
 
-    // JEDNORAZOWY ŻART JAKUBA NA ZAŁADOWANIE STRONY
-    const WELCOME_JOKES = [
-      "Prezes zabronił podawać czas realizacji, ale jak zapalisz laser, to dym już leci — witamy w PRL Zawiercie!",
-      "Panie Areczku, dla klienta są statuetki ze sklejki, a dla ekipy jest kawa i poprawianie graweru o 23:50.",
-      "Wchodzisz na stronę PRL? Spokojnie, Mateusz trzyma poziom, Leks trzyma pion, a ja tylko kliknąłem 'wrzuć na produkcję'!"
+    // ŚMIESZNE POWIADOMIENIE RAZ NA ODŚWIEŻENIE (F5 / RELOAD)
+    const RELOAD_JOKES = [
+      "Odświeżyłeś stronę — laser już zdążył ostygnąć i znowu się grzeje. Prezes nic nie widział!",
+      "Panie Areczku, klient znowu odświeżył stronę, a my dalej nie podajemy terminu realizacji.",
+      "F5 wciśnięte! Jeśli teraz nie klikniesz 'Zamów', to drewno samo się wypali ze złości.",
+      "Nowe odświeżenie, ten sam skład: Mateusz trzyma fason, Leks trzyma pion, a ja pilnuję wtyczki."
     ];
 
-    function initWelcomeJoke() {
-      try {
-        if (sessionStorage.getItem("prl_welcome_joke_shown") === "1") return;
-        sessionStorage.setItem("prl_welcome_joke_shown", "1");
-      } catch (_) {}
-      const textEl = document.getElementById("welcomeJokeText");
+    function initReloadJoke() {
       const modal = document.getElementById("jakubWelcomeJokeModal");
-      if (textEl && modal) {
-        textEl.textContent = WELCOME_JOKES[Math.floor(Math.random() * WELCOME_JOKES.length)];
-        modal.classList.add("open");
-      }
+      const textEl = document.getElementById("welcomeJokeText");
+      if (!modal || !textEl) return;
+
+      let shouldShow = true;
+      try {
+        const navEntry = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        const stamp = (navEntry && navEntry.startTime != null ? String(navEntry.startTime) : "") + "|" + String(Date.now()).slice(0, 8);
+        const lastStamp = sessionStorage.getItem("prl_last_reload_modal");
+        if (lastStamp && lastStamp === stamp) {
+          shouldShow = false;
+        } else {
+          sessionStorage.setItem("prl_last_reload_modal", stamp);
+        }
+      } catch (_) {}
+
+      if (!shouldShow) return;
+      textEl.textContent = RELOAD_JOKES[Math.floor(Math.random() * RELOAD_JOKES.length)];
+      modal.classList.add("open");
     }
 
     window.closeWelcomeJoke = () => {
@@ -1970,7 +1977,6 @@
 
     function notifyAllPartners(title, body) {
       playAlertBeep();
-      showToast(title, body);
       if (teamBus) teamBus.postMessage({ type: "alert", title, body, ts: Date.now() });
       if ("Notification" in window && Notification.permission === "granted") {
         try { new Notification(title, { body }); } catch (_) {}
@@ -1979,13 +1985,14 @@
 
     window.enableBrowserNotifications = () => {
       if (!("Notification" in window)) return;
-      Notification.requestPermission().then(p => notifyAllPartners("Powiadomienia PRL", p === "granted" ? "Włączone." : "Zablokowane."));
+      Notification.requestPermission().then(p => {
+        showToast("Powiadomienia", p === "granted" ? "Włączone." : "Zablokowane.");
+      });
     };
 
     if (teamBus) {
       teamBus.onmessage = ev => {
         if (ev.data && ev.data.type === "alert") {
-          showToast(ev.data.title, ev.data.body);
           if (typeof window.renderPartnerOrders === "function") window.renderPartnerOrders();
         }
       };
@@ -1993,6 +2000,11 @@
 
     function createPlaceholderSvg(label) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="#1b1613"/><rect x="120" y="75" width="560" height="350" rx="22" fill="#cfa066" stroke="#5c3615" stroke-width="6"/><text x="400" y="258" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="38" fill="#2b1404">${label}</text></svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function createClipFallbackSvg() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" fill="#18120e"/><path d="M52 24 L29 47 A11 11 0 0 0 45 63 L65 43 A17 17 0 0 0 41 19 L19 41" fill="none" stroke="#e3a765" stroke-width="5" stroke-linecap="round"/></svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
@@ -2047,7 +2059,7 @@
     window.copyDriveLink = function () {
       const url = (DRIVE_FOLDERS[currentDriveIdx] || DRIVE_FOLDERS[0]).url;
       if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
-      showToast("Galeria PRL", "Skopiowano link do folderu na Dysku Google.");
+      showToast("Galeria PRL", "Skopiowano link do folderu.");
     };
 
     window.openGallerySection = function () {
@@ -2063,17 +2075,13 @@
     const layers = { text: { x: 50, y: 65, scale: 85, rot: 0 }, photo: { x: 50, y: 34, scale: 100, rot: 0 } };
 
     function readUserCart() {
-      const acc = getLoggedInAccount();
-      const key = cartStorageKeyForAccount(acc);
-      if (!key) return [];
+      const key = cartStorageKeyForAccount(getLoggedInAccount());
       const data = safeReadJSON(key, []);
       return Array.isArray(data) ? data : [];
     }
 
     function writeUserCart(items) {
-      const acc = getLoggedInAccount();
-      const key = cartStorageKeyForAccount(acc);
-      if (!key) return;
+      const key = cartStorageKeyForAccount(getLoggedInAccount());
       safeWriteJSON(key, items);
       renderCartAndTotals();
     }
@@ -2104,8 +2112,8 @@
             <div class="listing-foot">
               <span class="price">${item.price}</span>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-ghost" style="padding:8px 11px; font-size:0.8rem;" onclick="pickForCustomizer('${item.shape}')">✏️ Graweruj</button>
-                <button type="button" class="btn btn-wood" onclick="addCatalogItemToCart('${item.id}')">🛒 Do koszyka</button>
+                <button type="button" class="btn btn-ghost" style="padding:8px 11px; font-size:0.8rem;" onclick="pickForCustomizer('${item.shape}')">Graweruj</button>
+                <button type="button" class="btn btn-wood" onclick="addCatalogItemToCart('${item.id}')">Do koszyka</button>
               </div>
             </div>
           </div>`;
@@ -2124,9 +2132,14 @@
       resolveRepoImage(document.getElementById("teamImgLeks"), ["JakubLeks.png", "jakubleks.png", "jakub-leks.png", "jakub-leks.jpg"], createPlaceholderSvg("JAKUB LEKS"));
       resolveRepoImage(document.getElementById("comicJakubImg"), ["JakubRadkowski.png", "jakubradkowski.png"], createPlaceholderSvg("JAKUB RADKOWSKI"));
       resolveRepoImage(document.getElementById("welcomeJokeImg"), ["JakubRadkowski.png", "jakubradkowski.png"], createPlaceholderSvg("JAKUB RADKOWSKI"));
+
+      const clipCandidates = ["spinacz.png", "Spinacz.png", "clippy.png", "Clippy.png", "wypalacz.png", "spinacz.jpg"];
+      const clipFallback = createClipFallbackSvg();
+      resolveRepoImage(document.getElementById("wypalaczAvatarImg"), clipCandidates, clipFallback);
+      resolveRepoImage(document.getElementById("wypalaczFabImg"), clipCandidates, clipFallback);
     }
 
-    // KREATOR Z DŁUGIM TEKSTEM
+    // KREATOR
     window.setShape = (shape, btnEl) => { currentShape = shape; document.querySelectorAll("#shapeButtons .preset-btn").forEach(b => b.classList.remove("active")); if (btnEl) btnEl.classList.add("active"); drawEngraver(); };
     window.pickForCustomizer = shape => { setShape(shape, document.querySelector(`#shapeButtons [data-shape="${shape}"]`)); document.getElementById("customizer").scrollIntoView({ behavior: "smooth" }); };
     window.selectLayer = l => { activeLayer = l; document.getElementById("layerBtnText").classList.toggle("active", l === "text"); document.getElementById("layerBtnPhoto").classList.toggle("active", l === "photo"); document.getElementById("activeLayerLabel").textContent = l === "text" ? "Tekst" : "Grafika"; syncSlidersFromLayer(); };
@@ -2206,7 +2219,29 @@
       window.addEventListener("pointermove", e => { if (!drag) return; const p = pos(e); layers[activeLayer].x = p.x; layers[activeLayer].y = p.y; syncSlidersFromLayer(); drawEngraver(); });
       window.addEventListener("pointerup", () => { drag = false; });
     })();
-    window.downloadEngraverPreview = () => { const a = document.createElement("a"); a.href = document.getElementById("engraverCanvas").toDataURL("image/png"); a.download = `prl-${currentShape}.png`; a.click(); };
+
+    function getEngraverBlob(cb) {
+      const canvas = document.getElementById("engraverCanvas");
+      if (!canvas || !canvas.toBlob) return cb(null);
+      canvas.toBlob(blob => cb(blob), "image/png");
+    }
+
+    window.downloadEngraverPreview = () => {
+      const canvas = document.getElementById("engraverCanvas");
+      if (!canvas) return;
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = `projekt-prl-${currentShape}.png`;
+      a.click();
+      document.getElementById("designAttachmentStatus").textContent = `Pobrano projekt-prl-${currentShape}.png — zostanie też załączony do zamówienia.`;
+    };
+
+    window.handleOrderCustomFile = function (ev) {
+      const f = ev.target.files?.[0];
+      if (!f) return;
+      customOrderFile = f;
+      document.getElementById("designAttachmentStatus").textContent = `Wybrano plik: ${f.name}`;
+    };
 
     // KOMIKS JAKUBA
     const COMICS = [
@@ -2226,7 +2261,7 @@
     window.triggerJakubFunnyGag = () => {
       const panel = document.getElementById("comicPanel"), photoBox = document.getElementById("comicJakubPhotoBox");
       const eyeL = document.getElementById("jakubEyeL"), eyeR = document.getElementById("jakubEyeR");
-      const gags = ["🤪 Mrugnięcie + śmieszny taniec zdjęcia Jakuba!", "🔥 Oczy na 200%: „widzę ten błąd w napisie z drugiego końca Zawiercia!”", "🪵 „Prezes nie patrzy — odpalamy dodatkowy żart w komiksie!”"];
+      const gags = ["Mrugnięcie + obrót zdjęcia Jakuba.", "Oczy na 200%: „widzę ten błąd z drugiego końca Zawiercia!”", "„Prezes nie patrzy — dorzucamy jeszcze jeden żart.”"];
       panel.classList.remove("funny-gag"); void panel.offsetWidth; panel.classList.add("funny-gag");
       photoBox.classList.add("funny-spin"); clearTimeout(window.__funnySpinTimer);
       window.__funnySpinTimer = setTimeout(() => photoBox.classList.remove("funny-spin"), 1600);
@@ -2244,7 +2279,7 @@
       });
     });
 
-    // KONTO KLIENTA I REJESTRACJA
+    // KONTO KLIENTA (OPCJONALNE)
     function renderAccountUI() {
       const acc = getLoggedInAccount();
       const badge = document.getElementById("accountStatusBadge");
@@ -2260,7 +2295,7 @@
       const orders = safeReadJSON("prl_orders_local_v1", []);
       const hist = document.getElementById("clientOrdersHistory");
       if (!acc) {
-        hist.innerHTML = '<div class="payment-row" style="color:var(--muted);">🧠 Zaloguj się, aby zobaczyć swoją historię zamówień.</div>';
+        hist.innerHTML = '<div class="payment-row" style="color:var(--muted);">Zapisz konto powyżej, jeśli chcesz przeglądać tu swoje wcześniejsze zamówienia.</div>';
       } else {
         const mine = orders.filter(o => String(o.email || o.client || "").toLowerCase().includes(acc.email.toLowerCase()));
         hist.innerHTML = mine.length ? mine.map(o => `<div class="client-order-card"><div><strong style="color:var(--wood-bright);">${o.code}</strong> — ${o.item}</div><span class="pay-tag">${o.status}</span></div>`).join("") : '<div class="payment-row" style="color:var(--muted);">Brak zapisanych zamówień na tym koncie.</div>';
@@ -2277,7 +2312,7 @@
       document.getElementById("clientEmail").value = email.toLowerCase();
       document.getElementById("clientPhone").value = phone;
       document.getElementById("clientAddress").value = address;
-      msg.className = "reg-status"; msg.style.display = "block"; msg.textContent = `✅ Zalogowano jako ${name} (${email.toLowerCase()}). Twój osobny koszyk jest gotowy.`;
+      msg.className = "reg-status"; msg.style.display = "block"; msg.textContent = `Zapisano konto: ${name} (${email.toLowerCase()}).`;
       renderAccountUI();
     };
     window.fillOrderFromAccount = () => {
@@ -2294,21 +2329,12 @@
       try { localStorage.removeItem(ACC_KEY); } catch (_) {}
       ["accName","accEmail","accPhone","accAddress"].forEach(id => document.getElementById(id).value = "");
       const msg = document.getElementById("accountStatusMsg");
-      msg.className = "reg-status"; msg.style.display = "block"; msg.textContent = "Wylogowano — Twój koszyk został bezpiecznie ukryty przed innymi gośćmi.";
+      msg.className = "reg-status"; msg.style.display = "block"; msg.textContent = "Wylogowano — nadal możesz kupować jako gość.";
       renderAccountUI();
     };
 
-    // KOSZYK — TYLKO DLA ZALOGOWANEGO GOŚCIA
-    function requireAccountForCart() {
-      const acc = getLoggedInAccount();
-      if (acc) return acc;
-      showToast("🧠 Osobny koszyk", "Załóż konto lub zaloguj się, aby dodawać produkty do swojego koszyka.");
-      openMainSection("konto-klienta");
-      return null;
-    }
-
+    // KOSZYK
     window.addCatalogItemToCart = id => {
-      const acc = requireAccountForCart(); if (!acc) return;
       const it = ITEMS.find(x => x.id === id); if (!it) return;
       const cart = readUserCart();
       const ex = cart.find(c => c.id === it.id && !c.custom);
@@ -2317,60 +2343,43 @@
       showToast("Koszyk", `Dodano: ${it.title}`);
     };
     window.addCurrentDesignToCart = () => {
-      const acc = requireAccountForCart(); if (!acc) return;
       const it = ITEMS.find(x => x.shape === currentShape) || ITEMS[0];
       const txt = (document.getElementById("engraverTextArea").value || "").trim().replace(/\s+/g, " ");
       const cart = readUserCart();
       cart.push({ id: it.id+"-"+Date.now(), title: it.title+" (projekt własny)", priceNum: it.priceNum, qty: 1, custom: true, note: `Tekst: "${txt.slice(0, 180)}"` });
       writeUserCart(cart);
+      document.getElementById("designAttachmentStatus").textContent = `Dodano projekt (${currentShape}) — PNG zostanie dołączony do zamówienia.`;
       document.getElementById("koszyk").scrollIntoView({ behavior: "smooth" });
     };
     window.changeCartQty = (i, d) => { const cart = readUserCart(); if (!cart[i]) return; cart[i].qty += d; if (cart[i].qty <= 0) cart.splice(i, 1); writeUserCart(cart); };
     window.removeCartItem = i => { const cart = readUserCart(); cart.splice(i, 1); writeUserCart(cart); };
-    window.clearCart = () => { if (!getLoggedInAccount()) return; writeUserCart([]); };
+    window.clearCart = () => { writeUserCart([]); };
 
     function renderCartAndTotals() {
       const acc = getLoggedInAccount();
-      const lockBox = document.getElementById("cartGuestLockBox");
-      const bodyBox = document.getElementById("cartLoggedInBody");
-      const clearBtn = document.getElementById("clearCartBtn");
-
-      if (!acc) {
-        lockBox.style.display = "flex";
-        bodyBox.style.display = "none";
-        if (clearBtn) clearBtn.style.display = "none";
-        document.getElementById("topCartCount").textContent = "🔒";
-        document.getElementById("stickyCartCount").textContent = "🔒";
-        return;
-      }
-
-      lockBox.style.display = "none";
-      bodyBox.style.display = "flex";
-      if (clearBtn) clearBtn.style.display = "inline-flex";
-
       const cart = readUserCart();
       const list = document.getElementById("cartItemsList");
       const qty = cart.reduce((s, c) => s + c.qty, 0);
       document.getElementById("topCartCount").textContent = String(qty);
       document.getElementById("stickyCartCount").textContent = String(qty);
-      list.innerHTML = cart.length ? cart.map((c, i) => `<div class="cart-item-row"><div><strong style="color:var(--wood-bright);">${c.title}</strong>${c.note?`<div style="font-size:0.78rem;color:var(--muted);">${c.note}</div>`:""}<div style="font-size:0.84rem;">${c.priceNum} zł / szt.</div></div><div class="qty-box"><button type="button" class="qty-btn" onclick="changeCartQty(${i},-1)">-</button><strong style="min-width:22px;text-align:center;">${c.qty}</strong><button type="button" class="qty-btn" onclick="changeCartQty(${i},1)">+</button><button type="button" class="btn btn-ghost" style="padding:4px 9px;font-size:0.76rem;" onclick="removeCartItem(${i})">Usuń</button></div></div>`).join("") : '<div class="payment-row" style="color:var(--muted);">Twój koszyk jest pusty.</div>';
+      list.innerHTML = cart.length ? cart.map((c, i) => `<div class="cart-item-row"><div><strong style="color:var(--wood-bright);">${c.title}</strong>${c.note?`<div style="font-size:0.78rem;color:var(--muted);">${c.note}</div>`:""}<div style="font-size:0.84rem;">${c.priceNum} zł / szt.</div></div><div class="qty-box"><button type="button" class="qty-btn" onclick="changeCartQty(${i},-1)">-</button><strong style="min-width:22px;text-align:center;">${c.qty}</strong><button type="button" class="qty-btn" onclick="changeCartQty(${i},1)">+</button><button type="button" class="btn btn-ghost" style="padding:4px 9px;font-size:0.76rem;" onclick="removeCartItem(${i})">Usuń</button></div></div>`).join("") : '<div class="payment-row" style="color:var(--muted);">Koszyk jest pusty.</div>';
       const sub = cart.reduce((s, c) => s + c.priceNum * c.qty, 0), disc = discountUnlocked ? Math.round(sub * 0.1) : 0;
       const sel = document.getElementById("orderShippingSelect"), ship = Number(sel.options[sel.selectedIndex]?.dataset?.ship || 0), total = sub - disc + ship;
       document.getElementById("discountBanner").style.display = discountUnlocked ? "block" : "none";
       document.getElementById("cartTotalBtn").textContent = `${total} zł`;
       document.getElementById("cartSummaryBox").innerHTML = `<div>Produkty: <strong>${sub} zł</strong>${disc?` • Rabat -10%: <strong style="color:#6ce09d;">-${disc} zł</strong>`:""} • Dostawa: <strong>${ship} zł</strong></div><div style="font-size:1.05rem;color:var(--wood-bright);">Razem: <strong>${total} zł</strong></div>`;
-      const name = document.getElementById("clientName").value.trim() || acc.name || "";
+      const name = document.getElementById("clientName").value.trim() || (acc && acc.name) || "";
       document.getElementById("transferTitleText").textContent = name ? `Zamówienie PRL — ${name}` : "Zamówienie PRL — uzupełnij imię i nazwisko";
     }
 
     window.submitCartOrder = function () {
-      const acc = requireAccountForCart(); if (!acc) return;
+      const acc = getLoggedInAccount();
       const cart = readUserCart();
       const st = document.getElementById("orderSubmitStatus");
-      const name = document.getElementById("clientName").value.trim() || acc.name || "";
-      const phone = document.getElementById("clientPhone").value.trim() || acc.phone || "";
-      const email = (document.getElementById("clientEmail").value.trim() || acc.email || "").toLowerCase();
-      const address = document.getElementById("clientAddress").value.trim() || acc.address || "";
+      const name = document.getElementById("clientName").value.trim() || (acc && acc.name) || "";
+      const phone = document.getElementById("clientPhone").value.trim() || (acc && acc.phone) || "";
+      const email = (document.getElementById("clientEmail").value.trim() || (acc && acc.email) || "").toLowerCase();
+      const address = document.getElementById("clientAddress").value.trim() || (acc && acc.address) || "";
       const notes = document.getElementById("orderNotes").value.trim();
       const ship = document.getElementById("orderShippingSelect").value;
       if (!cart.length || !name || !phone) { st.className = "reg-status error"; st.style.display = "block"; st.textContent = "Dodaj produkt do koszyka oraz wpisz imię, nazwisko i telefon."; return; }
@@ -2385,38 +2394,55 @@
       safeWriteJSON("prl_orders_local_v1", orders.slice(0, 100));
       renderAccountUI();
       if (typeof window.renderPartnerOrders === "function") window.renderPartnerOrders();
-      notifyAllPartners(`Nowe zamówienie ${code}`, `${name} • ${total} zł → ${EMAIL}`);
+      notifyAllPartners(`Nowe zamówienie ${code}`, `${name} • ${total} zł`);
 
       const subj = `Nowe zamówienie ${code} — ${name}`;
       const body = `Kod: ${code}\nKlient: ${name} | Tel: ${phone} | E-mail: ${email||"-"}\nAdres: ${address||"-"}\nDostawa: ${ship}\nRazem: ${total} zł\n\n${itemsText}\n\nUwagi: ${notes||"-"}`;
       const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
 
-      document.getElementById("nfSubject").value = subj;
-      document.getElementById("nfBody").value = body;
+      const sendWithBlob = (blob) => {
+        const fd = new FormData();
+        fd.append("_subject", subj);
+        fd.append("_template", "table");
+        fd.append("_captcha", "false");
+        fd.append("Kod", code);
+        fd.append("Klient", name);
+        fd.append("Telefon", phone);
+        fd.append("Email", email || "-");
+        fd.append("Adres", address || "-");
+        fd.append("Dostawa", ship);
+        fd.append("Razem", `${total} zł`);
+        fd.append("Pozycje", itemsText);
+        fd.append("Uwagi", notes || "-");
+        if (customOrderFile) {
+          fd.append("projekt", customOrderFile, customOrderFile.name);
+        } else if (blob) {
+          fd.append("projekt_png", blob, `projekt-prl-${code}.png`);
+        }
 
-      st.className = "reg-status"; st.style.display = "block";
-      st.innerHTML = `⏳ Wysyłam <strong>${code}</strong> na <strong>${EMAIL}</strong>...`;
+        st.className = "reg-status"; st.style.display = "block";
+        st.innerHTML = `Wysyłanie zamówienia <strong>${code}</strong> na <strong>${EMAIL}</strong>...`;
 
-      fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ _subject: subj, _template: "table", _captcha: "false", Kod: code, Klient: name, Telefon: phone, Email: email||"-", Adres: address||"-", Dostawa: ship, Razem: `${total} zł`, Pozycje: itemsText, Uwagi: notes||"-" })
-      })
-      .then(r => r.ok ? r.json() : Promise.reject())
-      .then(() => {
-        st.innerHTML = `✅ Zamówienie <strong>${code}</strong> wysłane na <strong>${EMAIL}</strong> oraz dodane do Panelu Wspólników. <a href="${mailto}" style="color:#9ed0ff;text-decoration:underline;">Kopia mailto</a>`;
-      })
-      .catch(() => {
-        st.innerHTML = `⚠️ Zapisano <strong>${code}</strong> w Panelu Wspólników. <button type="button" class="btn-copy" onclick="document.getElementById('nativeFallbackForm').submit()">Wyślij przez formularz</button> <a href="${mailto}" style="color:#9ed0ff;text-decoration:underline;">Otwórz mailto</a>`;
-      });
+        fetch(`https://formsubmit.co/ajax/${EMAIL}`, { method: "POST", body: fd })
+          .then(r => r.ok ? r.json() : Promise.reject())
+          .then(() => {
+            st.innerHTML = `Zamówienie <strong>${code}</strong> wysłane na <strong>${EMAIL}</strong> (z projektem PNG, jeśli był załączony). <a href="${mailto}" style="color:#9ed0ff;text-decoration:underline;">Otwórz w poczcie</a>`;
+          })
+          .catch(() => {
+            downloadEngraverPreview();
+            st.innerHTML = `Automatyczne wysłanie nie powiodło się — pobrano projekt PNG na dysk. <a href="${mailto}" style="color:#9ed0ff;text-decoration:underline;">Wyślij mailowo i dołącz PNG</a>.`;
+          });
+      };
+
+      getEngraverBlob(sendWithBlob);
     };
 
-    window.copyTextValue = (val, btn) => { if (navigator.clipboard) navigator.clipboard.writeText(val).catch(()=>{}); if (btn) { const p = btn.textContent; btn.textContent = "Skopiowano ✓"; setTimeout(()=>btn.textContent=p,1500); } };
+    window.copyTextValue = (val, btn) => { if (navigator.clipboard) navigator.clipboard.writeText(val).catch(()=>{}); if (btn) { const p = btn.textContent; btn.textContent = "Skopiowano"; setTimeout(()=>btn.textContent=p,1500); } };
     function openMainSection(id) { document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); }
     function switchOfferView(m) { document.getElementById("tabOfferCardsBtn").classList.toggle("active", m==="cards"); document.getElementById("tabOfferPdfBtn").classList.toggle("active", m==="pdf"); document.getElementById("offerCardsContainer").style.display = m==="cards"?"block":"none"; document.getElementById("offerPdfContainer").style.display = m==="pdf"?"block":"none"; }
     function toggleExtraSection(id, force) { const s = document.getElementById(id); if (!s) return; const n = typeof force==="boolean"?force:s.style.display==="none"; s.style.display = n?"flex":"none"; if (n) s.scrollIntoView({ behavior: "smooth" }); }
 
-    // PANEL WSPÓLNIKÓW + JITSI (9997)
+    // PANEL WSPÓLNIKÓW
     (function initPartnerPanel() {
       const PIN = "9997", MSG_KEY = "prl_firm_chat_messages_v1", USER_KEY = "prl_firm_chat_user_v1";
       const ch = ("BroadcastChannel" in window) ? new BroadcastChannel("prl_firm_chat_channel") : null;
@@ -2426,7 +2452,7 @@
       const readMsgs = () => {
         const d = safeReadJSON(MSG_KEY, []);
         if (Array.isArray(d) && d.length) return d;
-        const seed = [{ id: "s1", from: "Jakub Radkowski", to: "Wszyscy", text: "Czat, zamówienia i wideorozmowa Jitsi gotowe.", ts: new Date().toLocaleString("pl-PL"), readBy: ["Jakub Radkowski"] }];
+        const seed = [{ id: "s1", from: "Jakub Radkowski", to: "Wszyscy", text: "Czat i zamówienia gotowe.", ts: new Date().toLocaleString("pl-PL"), readBy: ["Jakub Radkowski"] }];
         safeWriteJSON(MSG_KEY, seed);
         return seed;
       };
@@ -2450,7 +2476,7 @@
       window.markPartnerMessageRead = id => { const u=curUser(), l=readMsgs(), m=l.find(x=>x.id===id); if(m){m.readBy=Array.from(new Set([...(m.readBy||[]),u]));writeMsgs(l);} refreshBadges(); window.renderPartnerChat(); };
       window.markAllPartnerMessagesRead = () => { const u=curUser(), l=readMsgs(); l.forEach(m=>{if(isUnread(m,u))m.readBy=Array.from(new Set([...(m.readBy||[]),u]));}); writeMsgs(l); refreshBadges(); window.renderPartnerChat(); };
       window.sendPartnerChatMessage = () => { const inp=document.getElementById("partnerChatInput"), text=inp.value.trim(); if(!text)return; const u=curUser(), to=document.getElementById("partnerChatRecipient").value, l=readMsgs(); l.push({id:"m-"+Date.now(),from:u,to,text,ts:new Date().toLocaleString("pl-PL"),readBy:[u]}); writeMsgs(l); inp.value=""; notifyAllPartners(`Czat PRL (${u})`, text); refreshBadges(); window.renderPartnerChat(); };
-      window.renderPartnerChat = () => { const box=document.getElementById("partnerChatMessages"); if(!box)return; const u=curUser(), all=readMsgs(), unread=all.filter(m=>isUnread(m,u)).length; document.getElementById("partnerChatSummary").textContent=`Nieprzeczytane: ${unread} • Razem: ${all.length}`; const shown=filter==="unread"?all.filter(m=>isUnread(m,u)):all; box.innerHTML = shown.length ? shown.map(m=>{const un=isUnread(m,u),mine=m.from===u;return `<div class="chat-msg-card ${un?"unread":(mine?"mine":"")}"><div class="chat-msg-meta"><span><strong style="color:var(--wood-bright);">${esc(m.from)}</strong> → <strong>${esc(m.to)}</strong></span><span>${esc(m.ts)} ${un?'<span class="chat-unread-tag">Nowe</span>':""}</span></div><div>${esc(m.text)}</div>${un?`<div><button type="button" class="btn btn-ghost" style="padding:3px 9px;font-size:0.72rem;" onclick="markPartnerMessageRead('${esc(m.id)}')">Przeczytane ✓</button></div>`:""}</div>`;}).join("") : '<div style="font-size:0.84rem;color:var(--muted);">Brak wiadomości.</div>'; box.scrollTop=box.scrollHeight; };
+      window.renderPartnerChat = () => { const box=document.getElementById("partnerChatMessages"); if(!box)return; const u=curUser(), all=readMsgs(), unread=all.filter(m=>isUnread(m,u)).length; document.getElementById("partnerChatSummary").textContent=`Nieprzeczytane: ${unread} • Razem: ${all.length}`; const shown=filter==="unread"?all.filter(m=>isUnread(m,u)):all; box.innerHTML = shown.length ? shown.map(m=>{const un=isUnread(m,u),mine=m.from===u;return `<div class="chat-msg-card ${un?"unread":(mine?"mine":"")}"><div class="chat-msg-meta"><span><strong style="color:var(--wood-bright);">${esc(m.from)}</strong> → <strong>${esc(m.to)}</strong></span><span>${esc(m.ts)} ${un?'<span class="chat-unread-tag">Nowe</span>':""}</span></div><div>${esc(m.text)}</div>${un?`<div><button type="button" class="btn btn-ghost" style="padding:3px 9px;font-size:0.72rem;" onclick="markPartnerMessageRead('${esc(m.id)}')">Przeczytane</button></div>`:""}</div>`;}).join("") : '<div style="font-size:0.84rem;color:var(--muted);">Brak wiadomości.</div>'; box.scrollTop=box.scrollHeight; };
       if(ch) ch.onmessage = () => { refreshBadges(); window.renderPartnerChat(); };
       try { const su=localStorage.getItem(USER_KEY); if(su&&document.getElementById("partnerCurrentUser"))document.getElementById("partnerCurrentUser").value=su; } catch(_){}
       refreshBadges();
@@ -2463,13 +2489,13 @@
       const DIFF={easy:{goal:120,speed:2.2,spawn:42},medium:{goal:200,speed:3.3,spawn:31},hard:{goal:320,speed:4.8,spawn:21}};
       const cfg=()=>DIFF[document.getElementById("gameDifficulty")?.value||"medium"]||DIFF.medium;
       const hud=()=>{document.getElementById("woodStrikeStatusPill").textContent=`Wynik: ${score} / ${cfg().goal} • Życia: ${lives}`;};
-      function check(){hud();if(score>=cfg().goal&&!discountUnlocked){discountUnlocked=true;try{localStorage.setItem("prl_wood_strike_discount","1");}catch(_){}renderCartAndTotals();document.getElementById("woodStrikeRewardBox").innerHTML=`🎉 <strong>Misja zaliczona!</strong> Rabat <strong>-10%</strong> (<code>PRL-WOOD10</code>) aktywny w koszyku.`;}}
+      function check(){hud();if(score>=cfg().goal&&!discountUnlocked){discountUnlocked=true;try{localStorage.setItem("prl_wood_strike_discount","1");}catch(_){}renderCartAndTotals();document.getElementById("woodStrikeRewardBox").innerHTML=`Misja zaliczona. Rabat <strong>-10%</strong> (<code>PRL-WOOD10</code>) aktywny w koszyku.`;}}
       window.setGameMode=m=>{mode=m;document.getElementById("modeCatchBtn").classList.toggle("active",m==="catch");document.getElementById("modeTargetBtn").classList.toggle("active",m==="target");resetGameState();};
       window.gameMove=d=>{dir=d;};
       window.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")dir=-1;if(e.key==="ArrowRight")dir=1;});
       window.addEventListener("keyup",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight")dir=0;});
       canvas.addEventListener("pointerdown",e=>{if(mode!=="target"||!running)return;const r=canvas.getBoundingClientRect(),x=((e.clientX-r.left)/r.width)*canvas.width,y=((e.clientY-r.top)/r.height)*canvas.height;ents=ents.filter(t=>{const h=Math.hypot(t.x-x,t.y-y)<=t.r+12;if(h){if(t.type==="spark")lives--;else score+=t.type==="gold"?35:20;check();return false;}return true;});});
-      function draw(){ctx.fillStyle="#18120e";ctx.fillRect(0,0,canvas.width,canvas.height);if(mode==="catch"){ctx.fillStyle="#c88a4b";ctx.fillRect(px,canvas.height-28,86,14);ents.forEach(t=>{ctx.font="22px sans-serif";ctx.textAlign="center";ctx.fillText(t.type==="spark"?"🔥":(t.type==="gold"?"⭐":"🪵"),t.x,t.y);});}else{ents.forEach(t=>{ctx.beginPath();ctx.arc(t.x,t.y,t.r,0,Math.PI*2);ctx.fillStyle=t.type==="spark"?"rgba(224,62,45,0.28)":"rgba(200,138,75,0.28)";ctx.fill();ctx.font="20px sans-serif";ctx.textAlign="center";ctx.fillText(t.type==="spark"?"🔥":(t.type==="gold"?"⭐":"🎯"),t.x,t.y+7);});}if(!running){ctx.fillStyle="rgba(18,15,13,0.72)";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#e3a765";ctx.font="bold 22px system-ui";ctx.textAlign="center";ctx.fillText(lives<=0?`Koniec! Wynik: ${score}`:"Kliknij „Start / Restart”",canvas.width/2,canvas.height/2);}}
+      function draw(){ctx.fillStyle="#18120e";ctx.fillRect(0,0,canvas.width,canvas.height);if(mode==="catch"){ctx.fillStyle="#c88a4b";ctx.fillRect(px,canvas.height-28,86,14);ents.forEach(t=>{ctx.font="22px sans-serif";ctx.textAlign="center";ctx.fillText(t.type==="spark"?"🔥":(t.type==="gold"?"⭐":"🪵"),t.x,t.y);});}else{ents.forEach(t=>{ctx.beginPath();ctx.arc(t.x,t.y,t.r,0,Math.PI*2);ctx.fillStyle=t.type==="spark"?"rgba(224,62,45,0.28)":"rgba(200,138,75,0.28)";ctx.fill();ctx.font="20px sans-serif";ctx.textAlign="center";ctx.fillText(t.type==="spark"?"🔥":(t.type==="gold"?"⭐":"🎯"),t.x,t.y+7);});}if(!running){ctx.fillStyle="rgba(18,15,13,0.72)";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#e3a765";ctx.font="bold 22px system-ui";ctx.textAlign="center";ctx.fillText(lives<=0?`Koniec. Wynik: ${score}`:"Kliknij „Start / Restart”",canvas.width/2,canvas.height/2);}}
       function loop(){if(!running)return;const c=cfg();tick++;if(mode==="catch"){px=Math.max(8,Math.min(canvas.width-94,px+dir*7.5));if(tick%c.spawn===0){const r=Math.random();ents.push({x:24+Math.random()*(canvas.width-48),y:12,vy:c.speed+Math.random()*1.4,type:r<0.25?"spark":(r<0.45?"gold":"wood")});}ents.forEach(t=>t.y+=t.vy);ents=ents.filter(t=>{const h=t.x>=px-10&&t.x<=px+96&&t.y>=canvas.height-34&&t.y<=canvas.height-10;if(h){if(t.type==="spark")lives--;else score+=t.type==="gold"?30:15;check();return false;}return t.y<canvas.height+20;});}else{if(tick%Math.max(18,c.spawn+6)===0){const r=Math.random();ents.push({x:40+Math.random()*(canvas.width-80),y:40+Math.random()*(canvas.height-80),r:22,ttl:Math.max(45,95-Math.floor(c.speed*10)),type:r<0.22?"spark":(r<0.4?"gold":"target")});}ents.forEach(t=>t.ttl--);ents=ents.filter(t=>t.ttl>0);}if(lives<=0)running=false;draw();if(running)raf=requestAnimationFrame(loop);}
       window.resetGameState=()=>{if(raf)cancelAnimationFrame(raf);running=false;score=0;lives=3;ents=[];tick=0;hud();draw();};
       window.startWoodStrike=()=>{resetGameState();running=true;loop();};
@@ -2484,7 +2510,7 @@
     drawEngraver();
     renderAccountUI();
     initViewCounter();
-    initWelcomeJoke();
+    initReloadJoke();
   </script>
 </body>
 </html>
