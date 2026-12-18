@@ -91,9 +91,7 @@
       z-index: 500;
     }
 
-    .joke-modal-backdrop.open {
-      display: flex;
-    }
+    .joke-modal-backdrop.open { display: flex; }
 
     .joke-modal-card {
       background: #1d1713;
@@ -123,7 +121,50 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 15%;
       display: block;
+    }
+
+    /* WYPALACZ — PŁYWAJĄCY ASYSTENT */
+    .wypalacz-widget {
+      position: fixed;
+      right: 14px;
+      bottom: 78px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .wypalacz-bubble {
+      background: #1d1713;
+      border: 2px solid var(--wood-bright);
+      border-radius: 14px;
+      padding: 12px 14px;
+      max-width: 270px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      font-size: 0.83rem;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wypalacz-bubble.open { display: flex; }
+
+    .wypalacz-fab {
+      background: linear-gradient(180deg, #e3a765 0%, #c88a4b 100%);
+      color: #140f0c;
+      border: 2px solid #140f0c;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-weight: 900;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 8px 22px rgba(200, 138, 75, 0.42);
     }
 
     .topbar {
@@ -496,24 +537,36 @@
       box-shadow: 0 8px 22px rgba(200, 138, 75, 0.28);
     }
 
-    /* GALERIA DYSK */
-    .drive-viewer-panel {
+    /* ROZWIJANA GALERIA DYSK */
+    .drive-details {
       background: #14100d;
       border: 1px solid var(--wood);
       border-radius: 14px;
       padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
     }
+
+    .drive-details summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--wood-bright);
+      font-size: 0.95rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drive-details summary::-webkit-details-marker { display: none; }
 
     .drive-folder-frame {
       width: 100%;
-      height: 460px;
+      height: 440px;
       border: 0;
       border-radius: 10px;
       background: #f7f1ea;
       display: block;
+      margin-top: 10px;
     }
 
     /* KOMIKS JAKUBA */
@@ -573,7 +626,7 @@
     }
 
     @media (min-width: 700px) {
-      .comic-grid { grid-template-columns: 220px 1fr; }
+      .comic-grid { grid-template-columns: 230px 1fr; }
     }
 
     .comic-jakub-photo-box {
@@ -588,6 +641,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 15%;
       display: block;
       transition: transform 0.25s ease;
     }
@@ -624,7 +678,7 @@
       margin-bottom: 10px;
     }
 
-    /* EKIPA */
+    /* EKIPA — KADROWANIE ŻEBY OCZY BYŁY WIDOCZNE */
     .team-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -646,7 +700,7 @@
     }
 
     .team-photo-wrap {
-      height: 225px;
+      height: 265px;
       background: #120e0b;
       overflow: hidden;
       position: relative;
@@ -656,6 +710,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 15%;
       display: block;
       transition: transform 0.35s ease, filter 0.35s ease;
     }
@@ -885,6 +940,54 @@
       display: block;
     }
 
+    /* STOPKA NA SAMYM DOLE NA ŚRODKU */
+    .legal-footer {
+      margin-top: 28px;
+      padding: 18px 14px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .footer-link-btn {
+      background: var(--surface-2);
+      color: var(--wood-bright);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .footer-link-btn:hover { border-color: var(--wood); }
+
+    .view-counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #14100d;
+      border: 1px solid var(--wood);
+      color: var(--wood-bright);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
     .sticky-bar {
       position: fixed;
       bottom: 0;
@@ -922,6 +1025,25 @@
     </div>
   </div>
 
+  <!-- WYPALACZ — ASYSTENT -->
+  <div class="wypalacz-widget" id="wypalaczWidget">
+    <div class="wypalacz-bubble" id="wypalaczBubble">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+        <strong style="color:var(--wood-bright);">🔥 Wypalacz</strong>
+        <button type="button" onclick="toggleWypalacz(false)" style="background:none; border:0; color:var(--muted); cursor:pointer; font-weight:800;">✕</button>
+      </div>
+      <p id="wypalaczText" style="color:#efe4d7; line-height:1.45;">
+        Siema! Jestem Wypalacz. Laser już się grzeje — gdzie Cię przerzucić?
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        <button type="button" class="btn btn-wood" style="padding:5px 10px; font-size:0.76rem;" onclick="openMainSection('customizer'); toggleWypalacz(false);">✏️ Kreator</button>
+        <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:0.76rem;" onclick="openMainSection('koszyk'); toggleWypalacz(false);">🛒 Koszyk</button>
+        <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:0.76rem;" onclick="nextWypalaczTip();">Losuj tekst</button>
+      </div>
+    </div>
+    <button type="button" class="wypalacz-fab" onclick="toggleWypalacz()">🔥 Wypalacz</button>
+  </div>
+
   <div class="page-container" id="start">
     <header class="topbar">
       <div class="brand-row">
@@ -944,9 +1066,10 @@
       <nav class="top-nav-strip" aria-label="Nawigacja główna">
         <button type="button" class="top-nav-btn" onclick="openMainSection('oferta')">🪵 Oferta</button>
         <button type="button" class="top-nav-btn highlight" onclick="openMainSection('customizer')">✏️ Kreator graweru</button>
-        <button type="button" class="top-nav-btn" onclick="openMainSection('galeria')">📁 Galeria Dysk</button>
+        <button type="button" class="top-nav-btn" onclick="openMainSection('galeria')">📁 Galeria</button>
         <button type="button" class="top-nav-btn" onclick="openMainSection('komiks-jakuba')">😂 Komiks Jakuba</button>
         <button type="button" class="top-nav-btn" onclick="openMainSection('ekipa-historia')">👥 Ekipa i historia</button>
+        <button type="button" class="top-nav-btn" onclick="openMainSection('aplikacja')">📱 Aplikacja</button>
         <button type="button" class="top-nav-btn" onclick="openMainSection('koszyk')">
           🛒 Koszyk <span class="cart-badge" id="topCartCount">0</span>
         </button>
@@ -1103,39 +1226,37 @@
       </div>
     </section>
 
-    <!-- GALERIA DYSK GOOGLE (DWA NOWE FOLDERY BEZ NOWYCH KART) -->
+    <!-- ROZWIJANA GALERIA Z DYSKU GOOGLE -->
     <section class="reg-section" id="galeria">
-      <div class="collapsible-panel-head">
-        <div>
-          <h2>📁 Galeria Dysk Google</h2>
-          <small style="color:var(--muted);">Przełączaj oba foldery i przeglądaj zdjęcia bezpośrednio na stronie</small>
+      <details class="drive-details">
+        <summary>
+          <span>📁 Galeria zdjęć z Dysku Google (kliknij, aby rozwinąć)</span>
+          <span class="pay-tag">2 foldery</span>
+        </summary>
+        <div style="margin-top:12px; display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="chip active" id="driveTab1Btn" onclick="switchDriveFolder(0)">📂 Folder 1</button>
+              <button type="button" class="chip" id="driveTab2Btn" onclick="switchDriveFolder(1)">📂 Folder 2</button>
+            </div>
+            <a id="driveFolderExternal" href="https://drive.google.com/drive/folders/1YlH7fglp8TuKzo2IeKKJqMWlVyVRfTW-?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;">Otwórz w Dysku Google ↗</a>
+          </div>
+          <iframe
+            id="driveFolderIframe"
+            class="drive-folder-frame"
+            src="https://drive.google.com/embeddedfolderview?id=1YlH7fglp8TuKzo2IeKKJqMWlVyVRfTW-&hl=pl#grid"
+            title="Galeria Dysk Google PRL"
+            loading="lazy"></iframe>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="chip active" id="driveTab1Btn" onclick="switchDriveFolder(0)">📂 Galeria — Folder 1</button>
-          <button type="button" class="chip" id="driveTab2Btn" onclick="switchDriveFolder(1)">📂 Galeria — Folder 2</button>
-        </div>
-      </div>
-
-      <div class="drive-viewer-panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <strong id="driveFolderTitle" style="color:var(--wood-bright); font-size:0.9rem;">Galeria — Folder 1</strong>
-          <a id="driveFolderExternal" href="https://drive.google.com/drive/folders/1YlH7fglp8TuKzo2IeKKJqMWlVyVRfTW-?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;">Otwórz w Dysku Google ↗</a>
-        </div>
-        <iframe
-          id="driveFolderIframe"
-          class="drive-folder-frame"
-          src="https://drive.google.com/embeddedfolderview?id=1YlH7fglp8TuKzo2IeKKJqMWlVyVRfTW-&hl=pl#grid"
-          title="Galeria Dysk Google PRL"
-          loading="lazy"></iframe>
-      </div>
+      </details>
     </section>
 
     <!-- KOMIKS JAKUBA -->
     <section class="reg-section" id="komiks-jakuba">
       <div class="collapsible-panel-head">
         <div>
-          <h2>😂 Komiks Jakuba (żywe oczy + zdjęcie + żart)</h2>
-          <small style="color:var(--muted);">Oczy śledzą kursor/dotyk — kliknij „Zrób coś śmiesznego”</small>
+          <h2>😂 Komiks Jakuba</h2>
+          <small style="color:var(--muted);">Kliknij przycisk, żeby zobaczyć kolejną planszę albo mały wygłup</small>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button type="button" class="btn btn-ghost" onclick="prevComicStrip()">⬅️ Poprzedni</button>
@@ -1152,8 +1273,8 @@
               <div class="eye-socket" id="jakubEyeR"><div class="eye-pupil" id="jakubPupilR"></div></div>
             </div>
             <div>
-              <strong style="color:var(--wood-bright);">Oczy Jakuba na podsłuchu</strong>
-              <div id="jakubGagStatus" style="font-size:0.8rem; color:var(--muted);">Czekam na ruch myszki albo kliknięcie…</div>
+              <strong style="color:var(--wood-bright);">Jakub obserwuje</strong>
+              <div id="jakubGagStatus" style="font-size:0.8rem; color:var(--muted);">Czekam na ruch myszki…</div>
             </div>
           </div>
           <span class="pay-tag" id="comicCounterTag">Plansza 1 / 3</span>
@@ -1161,24 +1282,24 @@
 
         <div class="comic-grid">
           <div class="comic-jakub-photo-box" id="comicJakubPhotoBox">
-            <img id="comicJakubImg" src="JakubRadkowski.png" alt="Jakub Radkowski w komiksie" />
+            <img id="comicJakubImg" src="JakubRadkowski.png" alt="Jakub Radkowski" />
           </div>
           <div class="comic-panel" id="comicPanel">
             <div class="comic-bubble" id="comicBubble">„Prezes mówi: nie podajemy czasu realizacji. A ja mówię: laser i tak wypali, jak się nagrzeje!”</div>
             <div id="comicCaption" style="font-size:0.88rem; color:#3b291d;">
-              <strong>Kadr:</strong> Jakub Radkowski w Zawierciu odpala grawerkę, a na ekranie wpada kolejne zamówienie na <em>Kowalski 14</em>.
+              <strong>Kadr:</strong> Jakub Radkowski w Zawierciu odpala grawerkę, a na ekranie wpada kolejne zamówienie.
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- EKIPA + ANIMACJE HOVER + HISTORIA -->
+    <!-- EKIPA + OPISY -->
     <section class="reg-section" id="ekipa-historia">
       <div class="collapsible-panel-head">
         <div>
           <h2>👥 Ekipa PRL i nasza historia</h2>
-          <small style="color:var(--muted);">Najedź na zdjęcia: Mateusz (poważna), Jakub Radkowski (śmieszna), Jakub Leks (stonowana)</small>
+          <small style="color:var(--muted);">Ludzie, którzy robią dym w Zawierciu</small>
         </div>
       </div>
 
@@ -1188,9 +1309,9 @@
             <img id="teamImgMateusz" src="mateusz.jpg" alt="Mateusz Piechowicz" />
           </div>
           <div class="team-body">
-            <span class="team-role">Wspólnik • Animacja: poważna</span>
+            <span class="team-role">Prezes • Wspólnik</span>
             <h3>Mateusz Piechowicz</h3>
-            <p style="font-size:0.84rem; color:var(--muted);">Pilnuje jakości, detali, szablonów i tego, żeby w warsztacie nie było chaosu.</p>
+            <p style="font-size:0.84rem; color:var(--muted);">Prezes. Decyzje zapadają szybko, jakość musi się zgadzać co do milimetra, a czas realizacji pozostaje tajemnicą służbową — bo Prezes tak kazał.</p>
           </div>
         </article>
 
@@ -1199,9 +1320,9 @@
             <img id="teamImgRadkowski" src="JakubRadkowski.png" alt="Jakub Radkowski" />
           </div>
           <div class="team-body">
-            <span class="team-role">Wspólnik • Animacja: śmieszna</span>
+            <span class="team-role">Wspólnik • Laser &amp; Memy</span>
             <h3>Jakub Radkowski</h3>
-            <p style="font-size:0.84rem; color:var(--muted);">Od testów, kreatora, memów, komiksów i podkręcania mocy na laserze.</p>
+            <p style="font-size:0.84rem; color:var(--muted);">Naczelny operator lasera, testów i żartów z Panie Areczku. Jak coś dymi, to albo grawer idzie idealnie, albo właśnie wymyślił kolejną „drobnostkę” na stronę.</p>
           </div>
         </article>
 
@@ -1210,9 +1331,9 @@
             <img id="teamImgLeks" src="JakubLeks.png" alt="Jakub Leks" />
           </div>
           <div class="team-body">
-            <span class="team-role">Wspólnik • Animacja: stonowana</span>
+            <span class="team-role">Wspólnik • Spokojna głowa</span>
             <h3>Jakub Leks</h3>
-            <p style="font-size:0.84rem; color:var(--muted);">Spokojna głowa, logistyka, przygotowanie materiału i wykończenie bez pośpiechu.</p>
+            <p style="font-size:0.84rem; color:var(--muted);">Logistyka, drewno i opanowanie. Gdy reszta zaczyna kombinować, Jakub spokojnie ogarnia materiał — pół żartem, pół serio, ale zawsze dowozi.</p>
           </div>
         </article>
       </div>
@@ -1228,7 +1349,28 @@
         </div>
         <div class="history-item">
           <strong style="color:var(--wood-bright);">3. Własny sklep, kreator i Panel Wspólników</strong>
-          <p style="font-size:0.85rem; color:#e6d6c5;">Doszedł kreator na żywo, galeria na Dysku Google, gra Wood Strike, komiksy Jakuba, czat oraz wideorozmowa Jitsi.</p>
+          <p style="font-size:0.85rem; color:#e6d6c5;">Doszedł kreator na żywo, Wypalacz, galeria na Dysku Google, gra Wood Strike, komiksy Jakuba, czat oraz wideorozmowa Jitsi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- APLIKACJA NA TELEFON -->
+    <section class="reg-section" id="aplikacja">
+      <div class="collapsible-panel-head">
+        <div>
+          <h2>📱 Aplikacja PRL na telefon</h2>
+          <small style="color:var(--muted);">Dodaj stronę do ekranu głównego i korzystaj jak ze zwykłej aplikacji</small>
+        </div>
+        <span class="pay-tag">Android / iOS</span>
+      </div>
+      <div class="controls-grid">
+        <div class="meta-box">
+          <strong>Android (Chrome)</strong>
+          Otwórz menu <code>⋮</code> w prawym górnym rogu przeglądarki i wybierz <em>„Dodaj do ekranu głównego”</em>.
+        </div>
+        <div class="meta-box">
+          <strong>iPhone (Safari)</strong>
+          Stuknij ikonę <em>Udostępnij</em> na dole ekranu i wybierz <em>„Do ekranu początkowego”</em>.
         </div>
       </div>
     </section>
@@ -1288,6 +1430,10 @@
         <div class="payment-row">
           <div><strong>Nr konta (test):</strong> <code style="color:var(--wood-bright);">00 0000 0000 0000 0000 0000 0000</code></div>
           <button type="button" class="btn-copy" onclick="copyTextValue('00000000000000000000000000', this)">Kopiuj</button>
+        </div>
+        <div class="payment-row">
+          <div><strong>BLIK na telefon (test):</strong> <code style="color:var(--wood-bright);">000 000 000</code></div>
+          <button type="button" class="btn-copy" onclick="copyTextValue('000000000', this)">Kopiuj</button>
         </div>
         <div class="payment-row">
           <div><strong>Tytuł przelewu:</strong> <span id="transferTitleText">Zamówienie PRL — uzupełnij imię i nazwisko</span></div>
@@ -1440,6 +1586,50 @@
         </div>
       </div>
     </section>
+
+    <!-- REGULAMIN & REKLAMACJE (ROZWIJANE Z STOPKI) -->
+    <section class="reg-section" id="regulamin" style="display:none;">
+      <div class="collapsible-panel-head">
+        <h2>📜 Regulamin pracowni PRL</h2>
+        <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleExtraSection('regulamin', false)">Zwiń ✕</button>
+      </div>
+      <div style="font-size:0.86rem; color:#e6d6c5; display:grid; gap:8px;">
+        <p><strong>1.</strong> Pracownia Rękodzieła Lokalnego (Zawiercie) realizuje wyroby z drewna z grawerem laserowym i wypalaniem zdjęć na indywidualne zamówienie.</p>
+        <p><strong>2.</strong> Czas realizacji ustalany jest indywidualnie po potwierdzeniu zamówienia mailowo na <strong>prlzawiercie@gmail.com</strong>.</p>
+        <p><strong>3.</strong> Zgodnie z art. 38 pkt 3 ustawy o prawach konsumenta produkty personalizowane nie podlegają zwrotowi bez podania przyczyny.</p>
+        <p><strong>4.</strong> Dane podane w formularzu służą wyłącznie do kontaktu i realizacji zamówienia.</p>
+      </div>
+    </section>
+
+    <section class="reg-section" id="reklamacje" style="display:none;">
+      <div class="collapsible-panel-head">
+        <h2>🛠️ Reklamacje i zwroty</h2>
+        <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleExtraSection('reklamacje', false)">Zwiń ✕</button>
+      </div>
+      <div style="font-size:0.86rem; color:#e6d6c5; display:grid; gap:8px;">
+        <p>Jeśli przesyłka dotarła uszkodzona lub grawer nie zgadza się z zatwierdzonym projektem, napisz na <strong>prlzawiercie@gmail.com</strong> z numerem zamówienia oraz zdjęciem wady.</p>
+        <p>Na reklamację odpowiadamy zazwyczaj w ciągu kilku dni roboczych — w przypadku naszej pomyłki poprawiamy wyrób lub wykonujemy nowy egzemplarz.</p>
+        <div>
+          <a href="mailto:prlzawiercie@gmail.com?subject=Reklamacja%20zam%C3%B3wienia%20PRL" class="btn btn-mail">📧 Zgłoś reklamację mailowo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STOPKA NA SAMYM DOLE NA ŚRODKU -->
+    <footer class="legal-footer">
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" onclick="toggleExtraSection('regulamin', true)">📜 Regulamin</button>
+        <button type="button" class="footer-link-btn" onclick="toggleExtraSection('reklamacje', true)">🛠️ Reklamacje i zwroty</button>
+        <a href="Katalog.pdf" target="_blank" rel="noopener noreferrer" class="footer-link-btn">📄 Katalog PDF</a>
+        <button type="button" class="footer-link-btn" onclick="openMainSection('aplikacja')">📱 Aplikacja</button>
+      </div>
+      <div class="view-counter-pill">
+        👁️ Wyświetlenia strony: <span id="pageViewCounter">1</span>
+      </div>
+      <div style="font-size:0.78rem; color:var(--muted);">
+        © 2026 PRL — Pracownia Rękodzieła Lokalnego • Zawiercie • prlzawiercie@gmail.com
+      </div>
+    </footer>
   </div>
 
   <div class="sticky-bar">
@@ -1471,6 +1661,41 @@
     function safeWriteJSON(key, value) {
       try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {}
     }
+
+    // LICZNIK WYŚWIETLEŃ
+    function initViewCounter() {
+      const el = document.getElementById("pageViewCounter");
+      if (!el) return;
+      let count = 0;
+      try {
+        count = parseInt(localStorage.getItem("prl_page_views_v1") || "0", 10);
+        if (!Number.isFinite(count) || count < 0) count = 0;
+        count += 1;
+        localStorage.setItem("prl_page_views_v1", String(count));
+      } catch (_) {
+        count = 1;
+      }
+      el.textContent = String(count);
+    }
+
+    // WYPALACZ
+    const WYPALACZ_TIPS = [
+      "Siema! Jestem Wypalacz. Laser już się grzeje — gdzie Cię przerzucić?",
+      "Chcesz wrzucić własne zdjęcie na bombkę albo tablicę? Wbijaj do Kreatora!",
+      "W grze Wood Strike możesz zgarnąć 10% zniżki na kod PRL-WOOD10.",
+      "Prezes patrzy, więc nic nie mówię o czasie realizacji :D"
+    ];
+    let wypalaczIdx = 0;
+    window.toggleWypalacz = function (force) {
+      const b = document.getElementById("wypalaczBubble");
+      if (!b) return;
+      const open = typeof force === "boolean" ? force : !b.classList.contains("open");
+      b.classList.toggle("open", open);
+    };
+    window.nextWypalaczTip = function () {
+      wypalaczIdx = (wypalaczIdx + 1) % WYPALACZ_TIPS.length;
+      document.getElementById("wypalaczText").textContent = WYPALACZ_TIPS[wypalaczIdx];
+    };
 
     // JEDNORAZOWY ŻART JAKUBA NA ZAŁADOWANIE STRONY
     const WELCOME_JOKES = [
@@ -1575,15 +1800,12 @@
       { id: "ksiazka-05", code: "WZÓR #05", category: "Książki", title: "Książka drewniana z grawerem", material: "Drewno naturalne • grawer laserowy", priceNum: 199, price: "199 zł", shape: "ksiazka", desc: "Pamiątkowa książka z dedykacją.", badge: "Książka", photoCandidates: ["Ksiazka.png", "ksiazka.png", "ksiazka.jpg"], fallbackImage: createPlaceholderSvg("KSIĄŻKA") }
     ];
 
-    // DWA FOLDERY DYSKU GOOGLE
     const DRIVE_FOLDERS = [
       {
-        title: "Galeria — Folder 1",
         url: "https://drive.google.com/drive/folders/1YlH7fglp8TuKzo2IeKKJqMWlVyVRfTW-?usp=drive_link",
         embed: "https://drive.google.com/embeddedfolderview?id=1YlH7fglp8TuKzo2IeKKJqMWlVyVRfTW-&hl=pl#grid"
       },
       {
-        title: "Galeria — Folder 2",
         url: "https://drive.google.com/drive/folders/12sD64AIuuVkF-NrPg6Wl2KHC_rzWY4VA?usp=drive_link",
         embed: "https://drive.google.com/embeddedfolderview?id=12sD64AIuuVkF-NrPg6Wl2KHC_rzWY4VA&hl=pl#grid"
       }
@@ -1593,7 +1815,6 @@
       const f = DRIVE_FOLDERS[idx] || DRIVE_FOLDERS[0];
       document.getElementById("driveTab1Btn").classList.toggle("active", idx === 0);
       document.getElementById("driveTab2Btn").classList.toggle("active", idx === 1);
-      document.getElementById("driveFolderTitle").textContent = f.title;
       document.getElementById("driveFolderExternal").href = f.url;
       document.getElementById("driveFolderIframe").src = f.embed;
     };
@@ -1647,7 +1868,6 @@
       });
     }
 
-    // EKIPA — JakubRadkowski.png oraz JakubLeks.png
     function initTeamPhotos() {
       resolveRepoImage(
         document.getElementById("teamImgMateusz"),
@@ -1676,7 +1896,7 @@
       );
     }
 
-    // KREATOR (z zachowaniem proporcji zdjęcia)
+    // KREATOR
     window.setShape = (shape, btnEl) => { currentShape = shape; document.querySelectorAll("#shapeButtons .preset-btn").forEach(b => b.classList.remove("active")); if (btnEl) btnEl.classList.add("active"); drawEngraver(); };
     window.pickForCustomizer = shape => { setShape(shape, document.querySelector(`#shapeButtons [data-shape="${shape}"]`)); document.getElementById("customizer").scrollIntoView({ behavior: "smooth" }); };
     window.selectLayer = l => { activeLayer = l; document.getElementById("layerBtnText").classList.toggle("active", l === "text"); document.getElementById("layerBtnPhoto").classList.toggle("active", l === "photo"); document.getElementById("activeLayerLabel").textContent = l === "text" ? "Tekst" : "Grafika"; syncSlidersFromLayer(); };
@@ -1911,6 +2131,7 @@
     syncSlidersFromLayer();
     drawEngraver();
     renderCartAndTotals();
+    initViewCounter();
     initWelcomeJoke();
   </script>
 </body>
