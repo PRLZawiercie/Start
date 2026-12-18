@@ -1,0 +1,2603 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRL — Pracownia Rękodzieła Lokalnego | Wyroby z drewna i grawer laserowy</title>
+  <script>
+    (function () {
+      try {
+        var path = window.location.pathname || "";
+        var search = window.location.search || "";
+        var hash = window.location.hash || "";
+
+        if (/^\/start(\/|$)/i.test(path)) {
+          var normalized = path.replace(/^\/start(\/|$)/i, "/start/");
+          if (path !== normalized) {
+            window.history.replaceState(null, "", normalized + search + hash);
+          }
+          window.__PRL_START_LINK__ = true;
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #120f0d;
+      --surface: #1b1613;
+      --surface-2: #241d19;
+      --wood: #c88a4b;
+      --wood-bright: #e3a765;
+      --ink: #f7f1ea;
+      --muted: #b9a99a;
+      --line: #362b24;
+      --ok: #2e8b57;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><circle cx='6' cy='6' r='3.5' fill='%23ff3b1f' opacity='0.95'/><circle cx='6' cy='6' r='1.5' fill='%23fff3b0'/><line x1='6' y1='6' x2='16' y2='16' stroke='%23ff4d2e' stroke-width='2.2' stroke-linecap='round'/><polygon points='13,17 17,13 21,17 17,21' fill='%23c88a4b' stroke='%23362b24' stroke-width='1.2'/><rect x='17' y='15' width='12' height='8' rx='2' transform='rotate(45 23 19)' fill='%23241d19' stroke='%23e3a765' stroke-width='1.5'/></svg>") 6 6, auto;
+    }
+
+    a, button, select, input[type='button'], input[type='submit'], input[type='checkbox'], input[type='file'], input[type='range'], label[for], .chip, .preset-btn, .top-nav-btn {
+      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><circle cx='6' cy='6' r='4.5' fill='%23ff2a00' opacity='0.95'/><circle cx='6' cy='6' r='2' fill='%23ffffff'/><line x1='6' y1='6' x2='16' y2='16' stroke='%23ff7b00' stroke-width='2.6' stroke-linecap='round'/><polygon points='13,17 17,13 21,17 17,21' fill='%23e3a765' stroke='%23120f0d' stroke-width='1.2'/><rect x='17' y='15' width='12' height='8' rx='2' transform='rotate(45 23 19)' fill='%23362b24' stroke='%23ff7b00' stroke-width='1.6'/></svg>") 6 6, pointer;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      padding: 14px;
+      padding-bottom: 92px;
+      line-height: 1.45;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Bardzo prześwitujący napis PRL w tle strony */
+    body::before {
+      content: "PRL";
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, serif;
+      font-weight: 900;
+      font-size: clamp(140px, 34vw, 440px);
+      letter-spacing: 0.14em;
+      color: rgba(227, 167, 101, 0.035);
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
+      transform: rotate(-10deg);
+    }
+
+    .page-container {
+      max-width: 980px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar {
+      background: linear-gradient(180deg, rgba(33,26,22,0.96) 0%, rgba(22,18,15,0.96) 100%);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px solid var(--wood);
+      background: #f4ece1;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--wood-bright);
+    }
+
+    .brand-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .brand-creators {
+      font-size: 0.78rem;
+      color: var(--wood);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .top-nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      align-items: center;
+    }
+
+    .top-nav-btn {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .top-nav-btn:hover {
+      border-color: var(--wood);
+      transform: translateY(-1px);
+    }
+
+    .top-nav-btn.highlight {
+      border-color: var(--wood);
+      color: #140f0c;
+      background: linear-gradient(180deg, #e3a765 0%, #c88a4b 100%);
+      font-weight: 800;
+    }
+
+    .lead-time-banner {
+      background: linear-gradient(90deg, rgba(46, 139, 87, 0.18) 0%, rgba(200, 138, 75, 0.16) 100%);
+      border: 1px solid rgba(200, 138, 75, 0.65);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .lead-time-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #f3e8dc;
+    }
+
+    .lead-time-item strong {
+      color: var(--wood-bright);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 18px 0 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: 1.15rem;
+      color: var(--wood-bright);
+    }
+
+    .section-head small {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chip.active {
+      background: var(--wood);
+      color: #14100d;
+      border-color: var(--wood);
+      font-weight: 800;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .listing-card {
+      background: rgba(27, 22, 19, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .listing-card:hover {
+      border-color: var(--wood);
+      transform: translateY(-2px);
+    }
+
+    .listing-media {
+      position: relative;
+      height: 225px;
+      background: #231b16;
+      overflow: hidden;
+    }
+
+    .listing-media img.main-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .auction-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(18,15,13,0.18) 0%, rgba(18,15,13,0.05) 50%, rgba(18,15,13,0.88) 100%);
+      pointer-events: none;
+    }
+
+    .auction-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(200, 138, 75, 0.96);
+      color: #140f0c;
+      font-weight: 800;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .listing-caption-bar {
+      position: absolute;
+      bottom: 9px;
+      left: 11px;
+      right: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #f7f1ea;
+    }
+
+    .listing-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .cat {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--wood);
+      font-weight: 700;
+    }
+
+    .listing-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .listing-desc {
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    .meta-box {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      color: #e6d6c5;
+    }
+
+    .meta-box strong {
+      color: var(--wood-bright);
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .listing-foot {
+      margin-top: auto;
+      padding-top: 11px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .price {
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: var(--wood-bright);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-wood {
+      background: var(--wood);
+      color: #140f0c;
+    }
+
+    .btn-mail {
+      background: #2b5b84;
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .btn-copy {
+      background: rgba(200, 138, 75, 0.2);
+      color: var(--wood-bright);
+      border: 1px solid var(--wood);
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    /* Szybki pasek Kreatora Obrazu AI w katalogu */
+    .catalog-ai-mini {
+      background: linear-gradient(180deg, rgba(39,30,24,0.92) 0%, rgba(25,19,16,0.92) 100%);
+      border: 1px solid rgba(200,138,75,0.6);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .catalog-ai-mini input {
+      flex: 1;
+      min-width: 210px;
+      background: #120e0b;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 0.86rem;
+    }
+
+    .catalog-ai-mini input:focus {
+      outline: none;
+      border-color: var(--wood);
+    }
+
+    .ai-studio {
+      background: rgba(27, 22, 19, 0.96);
+      border: 2px solid var(--wood);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ai-studio-body {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ai-studio.open .ai-studio-body {
+      display: flex;
+    }
+
+    .ai-pill {
+      background: rgba(200, 138, 75, 0.18);
+      border: 1px solid var(--wood);
+      color: var(--wood-bright);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .ai-gen-box {
+      background: linear-gradient(180deg, rgba(36, 29, 25, 0.95) 0%, rgba(18, 14, 11, 0.95) 100%);
+      border: 1px solid var(--wood);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ai-gen-box textarea {
+      width: 100%;
+      background: #120e0b;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.94rem;
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .ai-gen-box textarea:focus {
+      outline: none;
+      border-color: var(--wood-bright);
+    }
+
+    .ai-preview-stage {
+      position: relative;
+      background: #0d0a08;
+      border: 1px solid #4a392d;
+      border-radius: 14px;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 10px;
+    }
+
+    .ai-preview-stage img {
+      max-width: 100%;
+      max-height: 520px;
+      border-radius: 10px;
+      display: block;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7);
+      object-fit: contain;
+    }
+
+    .ai-loading-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(14, 11, 9, 0.86);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      padding: 20px;
+      z-index: 5;
+    }
+
+    .ai-loading-overlay.active {
+      display: flex;
+    }
+
+    .ai-spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid rgba(227, 167, 101, 0.25);
+      border-top-color: var(--wood-bright);
+      border-radius: 50%;
+      animation: prlSpin 0.85s linear infinite;
+    }
+
+    @keyframes prlSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .ai-prompt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .legal-return-notice {
+      background: rgba(217, 107, 39, 0.14);
+      border: 1px solid #d96b27;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.83rem;
+      color: #ffe2c8;
+      line-height: 1.5;
+    }
+
+    .legal-return-notice strong {
+      color: #ffb870;
+    }
+
+    .email-photo-notice {
+      background: rgba(43, 91, 132, 0.18);
+      border: 1px solid #4a82b0;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.84rem;
+      color: #d9ecff;
+      line-height: 1.5;
+    }
+
+    .email-photo-notice strong {
+      color: #9ed0ff;
+    }
+
+    .payment-box {
+      background: #14100d;
+      border: 1px solid var(--wood);
+      border-radius: 12px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .payment-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 0.84rem;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .controls-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--wood-bright);
+    }
+
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="tel"],
+    .field input[type="password"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+    }
+
+    .field input[type="file"] {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px dashed var(--wood);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .preset-btn {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .preset-btn.active {
+      border-color: var(--wood);
+      background: rgba(200, 138, 75, 0.22);
+      color: var(--wood-bright);
+      font-weight: 700;
+    }
+
+    .order-summary {
+      background: #15110e;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.83rem;
+      color: #eadcc9;
+      white-space: pre-line;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #17120f;
+      border-top: 1px solid var(--line);
+      padding: 9px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      z-index: 20;
+    }
+
+    .sticky-info {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .sticky-info strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .sticky-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .reg-section {
+      background: rgba(27, 22, 19, 0.95);
+      border: 1px solid var(--wood);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .reg-status {
+      display: none;
+      background: rgba(46, 139, 87, 0.16);
+      border: 1px solid var(--ok);
+      color: #c8f3da;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+
+    .reg-status.error {
+      background: rgba(185, 56, 44, 0.18);
+      border-color: #c94a3f;
+      color: #ffd3cf;
+    }
+
+    .client-order-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pay-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(200, 138, 75, 0.22);
+      color: var(--wood-bright);
+      border: 1px solid var(--wood);
+    }
+
+    .collapsible-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 0;
+    }
+
+    .primary-checkout-btn {
+      width: 100%;
+      padding: 15px 18px;
+      font-size: 1.06rem;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #e3a765 0%, #c88a4b 100%);
+      color: #140f0c;
+      box-shadow: 0 8px 22px rgba(200, 138, 75, 0.32);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    /* Galeria - albumy */
+    .gallery-albums-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .gallery-albums-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .album-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .album-card:hover {
+      border-color: var(--wood);
+      transform: translateY(-2px);
+    }
+
+    .album-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .album-card-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--wood-bright);
+    }
+
+    .album-meta-list {
+      font-size: 0.8rem;
+      color: #e6d6c5;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      background: #17120e;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .album-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    /* Regulamin i reklamacje */
+    .legal-content {
+      background: #14100d;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.84rem;
+      color: #eadcc9;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      line-height: 1.55;
+    }
+
+    .legal-content h3 {
+      color: var(--wood-bright);
+      font-size: 0.96rem;
+      margin-bottom: 2px;
+    }
+
+    .legal-content ul, .legal-content ol {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Ekipa i historia */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .story-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .crew-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .crew-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--wood);
+      background: linear-gradient(135deg, #c88a4b 0%, #4d321c 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #140f0c;
+      font-size: 1.05rem;
+      overflow: hidden;
+    }
+
+    .crew-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Gra */
+    .game-wrap {
+      background: #100c09;
+      border: 1px solid var(--wood);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    canvas#prlGameCanvas {
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      background: #18120e;
+      border: 1px solid #4a392d;
+      border-radius: 10px;
+      display: block;
+    }
+
+    /* Czat firmowy */
+    .partner-unread-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #e03e2d;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      margin-left: 4px;
+    }
+
+    .partner-chat-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #14100d;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .partner-chat-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 320px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .chat-msg-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.84rem;
+    }
+
+    .chat-msg-card.unread {
+      border-color: #e03e2d;
+      background: rgba(224, 62, 45, 0.12);
+    }
+
+    .chat-msg-card.mine {
+      border-color: var(--wood);
+      background: rgba(200, 138, 75, 0.10);
+    }
+
+    .chat-msg-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .chat-unread-tag {
+      background: #e03e2d;
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    /* Okazjonalny popup z Jakubem Radkowskim */
+    .jakub-popup-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 8, 6, 0.74);
+      backdrop-filter: blur(3px);
+      z-index: 260;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .jakub-popup-backdrop.open {
+      display: flex;
+    }
+
+    .jakub-popup-card {
+      position: relative;
+      background: linear-gradient(180deg, #241d19 0%, #16110e 100%);
+      border: 2px solid var(--wood);
+      border-radius: 18px;
+      max-width: 420px;
+      width: 100%;
+      padding: 20px 18px 18px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.88);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: jakubPopIn 0.25s ease-out;
+    }
+
+    @keyframes jakubPopIn {
+      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .jakub-popup-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .jakub-popup-close:hover {
+      border-color: var(--wood);
+      color: var(--wood-bright);
+    }
+
+    .jakub-popup-avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 3px solid var(--wood-bright);
+      overflow: hidden;
+      background: #231b16;
+    }
+
+    .jakub-popup-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .jakub-popup-quote {
+      background: rgba(200, 138, 75, 0.12);
+      border-left: 3px solid var(--wood-bright);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-style: italic;
+      color: #f7e6d2;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container" id="start">
+    <header class="topbar">
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="logo-box" id="brandLogoBox">
+            <img id="brandLogo" src="logoprl.png" alt="Logo PRL" />
+          </div>
+          <div>
+            <div class="brand-title">PRL — Pracownia Rękodzieła Lokalnego</div>
+            <div class="brand-sub">Wyroby z drewna • Grawerowanie i wypalanie na zamówienie</div>
+            <div class="brand-creators">Piechowicz • Radkowski • Leks • Zawiercie</div>
+          </div>
+        </div>
+        <div style="font-size:0.8rem; color:var(--muted); text-align:right;">
+          Kontakt bezpośredni:<br />
+          <strong style="color:var(--wood-bright);">prlzawiercie@gmail.com</strong>
+        </div>
+      </div>
+
+      <nav class="top-nav-strip" aria-label="Nawigacja główna">
+        <button type="button" class="top-nav-btn" onclick="openMainSection('oferta')">🪵 Oferta (wzory i ceny)</button>
+        <button type="button" class="top-nav-btn highlight" onclick="openMainSection('customizer')">✨ Kreator Obrazu AI</button>
+        <button type="button" class="top-nav-btn" onclick="openMainSection('galeria')">🖼️ Galeria gotowych prac</button>
+        <button type="button" class="top-nav-btn" onclick="toggleExtraSection('regulamin', true)">📜 Regulamin</button>
+        <button type="button" class="top-nav-btn" onclick="toggleExtraSection('reklamacje', true)">⚖️ Reklamacje</button>
+        <button type="button" class="top-nav-btn" onclick="toggleExtraSection('ekipa', true)">👥 Ekipa</button>
+        <button type="button" class="top-nav-btn" onclick="toggleExtraSection('gra', true)">🎮 Gra PRL</button>
+      </nav>
+    </header>
+
+    <div class="lead-time-banner" role="region" aria-label="Czas realizacji i zasady zamówień">
+      <div class="lead-time-item">
+        <span>⏱️</span>
+        <div><strong>Czas realizacji: Nie podajemy — Prezes Zabronił :D</strong> (InPost / Kurier / Zawiercie).</div>
+      </div>
+      <div class="lead-time-item">
+        <span>✨</span>
+        <div><strong>Generator Obrazu AI:</strong> opisz swój pomysł — AI samo wygeneruje gotową wizualizację produktu.</div>
+      </div>
+    </div>
+
+    <section id="oferta">
+      <div class="section-head">
+        <div>
+          <h2>Oferta pracowni — Karty produktów</h2>
+          <small>Kliknij „Stwórz projekt z AI”, aby wygenerować wizualizację wybranego wyrobu</small>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="chip active" id="tabOfferCardsBtn" onclick="switchOfferView('cards')">Karty produktów</button>
+          <button type="button" class="chip" id="tabOfferPdfBtn" onclick="switchOfferView('pdf')">📄 Katalog PDF</button>
+        </div>
+      </div>
+
+      <div id="offerCardsContainer">
+        <div class="catalog-ai-mini" aria-label="Szybki Kreator Obrazu AI w katalogu produktów">
+          <span style="font-size:0.78rem; font-weight:800; color:var(--wood-bright); white-space:nowrap;">✨ Kreator AI:</span>
+          <input type="text" id="catalogAiMiniInput" placeholder="Opisz co ma wygenerować AI, np. Skrzynka ślubna z obrączkami i napisem Ania i Jakub 2026" onkeydown="if(event.key==='Enter'){event.preventDefault();runCatalogMiniAi();}" />
+          <button type="button" class="btn btn-wood" style="padding:7px 12px; font-size:0.8rem;" onclick="runCatalogMiniAi()">Generuj obraz AI</button>
+        </div>
+
+        <div class="filters" id="filters"></div>
+        <main class="grid" id="grid"></main>
+      </div>
+
+      <div id="offerPdfContainer" style="display:none; background:var(--surface); border:1px solid var(--wood); border-radius:16px; padding:16px; margin-top:10px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+          <div>
+            <h3 style="font-size:1rem; color:var(--wood-bright); margin:0 0 4px;">Aktualny Katalog wyrobów PRL (Katalog.pdf)</h3>
+            <p style="font-size:0.84rem; color:var(--muted); margin:0;">Przeglądaj katalog PDF online, otwórz w nowej karcie lub pobierz plik.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="Katalog.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Otwórz w nowej karcie ↗</a>
+            <a href="Katalog.pdf" download="Katalog.pdf" class="btn btn-wood">Pobierz Katalog.pdf</a>
+          </div>
+        </div>
+        <div style="background:#15110e; border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+          <iframe src="Katalog.pdf#view=FitH" title="Katalog wyrobów PRL (PDF)" style="width:100%; height:460px; border:0; display:block;"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- KREATOR OBRAZU AI (BEZ RĘCZNEGO UKŁADANIA TEKSTU) -->
+    <section class="ai-studio open" id="customizer">
+      <div class="collapsible-panel-head">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h2>✨ Kreator Obrazu AI — samo tworzy gotową wizualizację</h2>
+          <span class="ai-pill" id="aiCollapseBadge">Zero suwaków • Full AI</span>
+        </div>
+        <button type="button" class="btn btn-ghost" style="padding:6px 12px; font-size:0.8rem;" id="aiStudioToggleBtn" onclick="toggleAiStudio()">
+          Zwiń ▴
+        </button>
+      </div>
+
+      <div class="ai-studio-body" id="aiStudioBody">
+        <div class="ai-gen-box">
+          <div class="controls-grid">
+            <div class="field">
+              <label>1. Wybierz rodzaj produktu</label>
+              <div class="preset-row" id="woodShapeRow">
+                <button type="button" class="preset-btn active" data-shape="skrzynka" onclick="selectWoodShape('skrzynka', this)">📦 Skrzynka</button>
+                <button type="button" class="preset-btn" data-shape="ksiazka" onclick="selectWoodShape('ksiazka', this)">📖 Książka</button>
+                <button type="button" class="preset-btn" data-shape="statuetka" onclick="selectWoodShape('statuetka', this)">🏆 Statuetka</button>
+                <button type="button" class="preset-btn" data-shape="tablica" onclick="selectWoodShape('tablica', this)">🪵 Tablica</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="woodType">2. Styl / odcień drewna</label>
+              <select id="woodType" onchange="updateOrderPreview();">
+                <option value="jasna-sosna">Jasna sosna / naturalna sklejka</option>
+                <option value="cieply-dab">Ciepły dąb</option>
+                <option value="ciemny-orzech">Ciemny orzech</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="aiPromptInput">3. Opisz swój projekt (AI samo stworzy gotowy obraz z grafiką i układem)</label>
+            <textarea id="aiPromptInput" placeholder="Np. Grawerowana drewniana skrzynka na wino w ciemnym orzechu z motywem obrączek, kwiatów i eleganckim napisem Ania i Jakub 2026, realistyczne zdjęcie studyjne"></textarea>
+          </div>
+
+          <div class="ai-prompt-chips">
+            <button type="button" class="preset-btn" onclick="applyQuickPrompt('Elegancka skrzynka ślubna z obrączkami i gałązką oliwną, napis Ania i Jakub 2026')">💍 Skrzynka ślubna</button>
+            <button type="button" class="preset-btn" onclick="applyQuickPrompt('Drewniana książka pamiątkowa na rocznicę z ornamentem i sercem, napis 25 lat razem')">📖 Książka na rocznicę</button>
+            <button type="button" class="preset-btn" onclick="applyQuickPrompt('Statuetka drewniana dla strażaka z hełmem i napisem Dziękujemy za służbę')">🏆 Statuetka okolicznościowa</button>
+            <button type="button" class="preset-btn" onclick="applyQuickPrompt('Rustykalna tablica powitalna do warsztatu z motywem kół zębatych i napisem PRL Zawiercie')">🪵 Tablica warsztatowa</button>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <button type="button" class="btn primary-checkout-btn" style="flex:1; min-width:220px;" id="generateAiImageBtn" onclick="generateAiProductImage()">
+              ✨ Wygeneruj obraz AI
+            </button>
+            <button type="button" class="btn btn-ghost" onclick="regenerateAiVariation()">🔄 Nowy wariant</button>
+            <a id="downloadAiImageBtn" class="btn btn-ghost" href="#" download="prl-projekt-ai.png" style="display:none;">⬇️ Pobierz obraz</a>
+          </div>
+          <small id="aiGenStatusText" style="color:var(--muted); font-size:0.78rem;">
+            Wpisz opis powyżej — AI wygeneruje realistyczną wizualizację produktu bez ręcznego układania elementów.
+          </small>
+        </div>
+
+        <div class="ai-preview-stage" id="aiPreviewStage">
+          <img id="aiResultImage" src="" alt="Podgląd projektu wygenerowanego przez AI" />
+          <div class="ai-loading-overlay" id="aiLoadingOverlay">
+            <div class="ai-spinner"></div>
+            <div style="color:var(--wood-bright); font-weight:800; font-size:1rem;">AI tworzy obraz Twojego wyrobu...</div>
+            <div style="color:var(--muted); font-size:0.82rem;">To trwa zazwyczaj od kilku do kilkunastu sekund.</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn primary-checkout-btn" id="openOrderDrawerBtn" onclick="toggleOrderDrawer()">
+          🛒 Zamów ten projekt i zobacz dane do przelewu (<span id="checkoutTotalLabel">1016 zł</span>) ▾
+        </button>
+
+        <div id="orderCheckoutDrawer" style="display:none; flex-direction:column; gap:12px; background:#16110e; border:1.5px solid var(--wood); border-radius:14px; padding:14px;">
+          <div class="controls-grid">
+            <div class="field">
+              <label for="orderItemSelect">Wybierz wyrób</label>
+              <select id="orderItemSelect" onchange="updateOrderPreview();">
+                <option value="Skrzynka drewniana z grawerem (999 zł)">Skrzynka drewniana z grawerem — 999 zł</option>
+                <option value="Książka drewniana z grawerem (999 zł)">Książka drewniana z grawerem — 999 zł</option>
+                <option value="Statuetka drewniana z grawerem (999 zł)">Statuetka drewniana z grawerem — 999 zł</option>
+                <option value="Tablica drewniana z grawerem (999 zł)">Tablica drewniana z grawerem — 999 zł</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="orderShippingSelect">Dostawa</label>
+              <select id="orderShippingSelect" onchange="updateOrderPreview();">
+                <option value="Paczkomat InPost (17 zł)">Paczkomat InPost (17 zł)</option>
+                <option value="Kurier (20 zł)">Kurier (20 zł)</option>
+                <option value="Odbiór osobisty Zawiercie (0 zł)">Odbiór osobisty Zawiercie (0 zł)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="clientName">Imię i nazwisko *</label>
+              <input type="text" id="clientName" placeholder="Np. Jan Kowalski" oninput="updateOrderPreview();" />
+            </div>
+            <div class="field">
+              <label for="clientPhone">Telefon *</label>
+              <input type="text" id="clientPhone" placeholder="Np. 500 600 700" oninput="updateOrderPreview();" />
+            </div>
+            <div class="field">
+              <label for="clientEmail">E-mail (do potwierdzenia i pliku)</label>
+              <input type="email" id="clientEmail" placeholder="Np. jan.kowalski@email.pl" oninput="updateOrderPreview();" />
+            </div>
+            <div class="field">
+              <label for="clientAddress">Adres dostawy / kod paczkomatu</label>
+              <input type="text" id="clientAddress" placeholder="Np. Paczkomat ZAW01M lub ulica i miasto" oninput="updateOrderPreview();" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="orderAttachment">📎 Dołącz własne zdjęcie / logo (JPG, PNG, PDF, SVG)</label>
+            <input type="file" id="orderAttachment" accept="image/*,.pdf,.svg" onchange="handleOrderAttachment(event)" />
+            <small id="orderAttachmentInfo" style="color:var(--muted); font-size:0.78rem;">Wybrany plik: brak (możesz też wysłać go e-mailem poniżej)</small>
+          </div>
+
+          <div class="field">
+            <label for="orderNotes">Dodatkowe uwagi dla pracowni</label>
+            <textarea id="orderNotes" rows="2" placeholder="Np. dokładna dedykacja, data, preferencje..." oninput="updateOrderPreview();"></textarea>
+          </div>
+
+          <div class="email-photo-notice">
+            <strong>📧 Wysyłka zdjęcia / wygenerowanego obrazu na e-mail:</strong><br />
+            Ze względów jakościowych prosimy o przesłanie oryginalnego zdjęcia, logo lub pobranego obrazu AI na adres:
+            <strong>prlzawiercie@gmail.com</strong> — w tytule wpisz swoje imię i nazwisko lub numer zamówienia.
+            <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:8px;">
+              <a id="sendPhotoMailBtn" href="mailto:prlzawiercie@gmail.com?subject=Projekt%20AI%20do%20graweru%20PRL" class="btn btn-mail" style="padding:6px 12px; font-size:0.8rem;">📧 Wyślij projekt na prlzawiercie@gmail.com</a>
+              <button type="button" class="btn-copy" onclick="copyTextValue('prlzawiercie@gmail.com', this)">Kopiuj e-mail</button>
+            </div>
+          </div>
+
+          <div class="payment-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <strong style="color:var(--wood-bright); font-size:0.95rem;">💳 Opcje zakupu i dane do płatności</strong>
+              <span class="pay-tag">Tryb testowy</span>
+            </div>
+
+            <div class="field">
+              <label for="paymentMethodSelect">Wybierz formę płatności</label>
+              <select id="paymentMethodSelect" onchange="updateOrderPreview(); updatePaymentBoxVisibility();">
+                <option value="Przelew tradycyjny">Przelew tradycyjny na konto bankowe</option>
+                <option value="BLIK na telefon">BLIK na numer telefonu</option>
+                <option value="Gotówka / przy odbiorze (Zawiercie)">Gotówka przy odbiorze osobistym (Zawiercie)</option>
+              </select>
+            </div>
+
+            <div id="payBankDetails" style="display:flex; flex-direction:column; gap:6px;">
+              <div class="payment-row">
+                <div><strong>Odbiorca:</strong> PRL — Pracownia Rękodzieła Lokalnego, Zawiercie</div>
+              </div>
+              <div class="payment-row">
+                <div><strong>Nr konta (testowy):</strong> <code id="bankAccountText" style="color:var(--wood-bright); font-weight:800;">00 0000 0000 0000 0000 0000 0000</code></div>
+                <button type="button" class="btn-copy" onclick="copyTextValue('00000000000000000000000000', this)">Kopiuj konto</button>
+              </div>
+              <div class="payment-row">
+                <div><strong>BLIK na telefon (testowy):</strong> <code id="blikPhoneText" style="color:var(--wood-bright); font-weight:800;">000 000 000</code></div>
+                <button type="button" class="btn-copy" onclick="copyTextValue('000000000', this)">Kopiuj BLIK</button>
+              </div>
+              <div class="payment-row">
+                <div><strong>Tytuł przelewu:</strong> <span id="transferTitleText" style="color:#f7f1ea;">Zamówienie PRL — uzupełnij imię i nazwisko</span></div>
+              </div>
+              <small style="color:var(--muted); font-size:0.76rem;">
+                * Dane konta i BLIK mają obecnie same zera (0) do celów testowych. Czas realizacji: Nie podajemy — Prezes Zabronił :D
+              </small>
+            </div>
+          </div>
+
+          <div class="legal-return-notice">
+            <strong>ℹ️ Zwroty i regulamin:</strong> Wyroby personalizowane na zamówienie nie podlegają zwrotowi bez podania przyczyny (art. 38 pkt 3 ustawy o prawach konsumenta). Złożenie zamówienia oznacza akceptację
+            <a href="#regulamin" onclick="toggleExtraSection('regulamin', true)" style="color:#ffb870; text-decoration:underline;">Regulaminu</a> oraz zapoznanie się z
+            <a href="#reklamacje" onclick="toggleExtraSection('reklamacje', true)" style="color:#ffb870; text-decoration:underline;">Prawem reklamacji</a>.
+          </div>
+
+          <div class="order-summary" id="emailBurnInfo"></div>
+          <div id="orderSubmitStatus" class="reg-status"></div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn primary-checkout-btn" onclick="submitCustomerOrder()">
+              ✅ Złóż i zapisz zamówienie (<span id="submitOrderBtnTotal">1016 zł</span>)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA GOTOWYCH PRAC Z ALBUMAMI Z GOOGLE DRIVE -->
+    <section class="reg-section" id="galeria" style="display:none;">
+      <div class="collapsible-panel-head">
+        <div>
+          <h2>🖼️ Galeria gotowych prac — nasze albumy</h2>
+          <small style="color:var(--muted); font-size:0.82rem;">Kliknij „Otwórz album” (Google Drive) lub „Podgląd tutaj”, aby zobaczyć zdjęcia realizacji.</small>
+        </div>
+        <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleGaleriaSection(false)">Ukryj ✕</button>
+      </div>
+
+      <div class="gallery-albums-grid">
+        <article class="album-card">
+          <div class="album-card-head">
+            <div class="album-card-title">📦 Skrzynki drewniane</div>
+            <span class="ai-pill">Realizacje 2026</span>
+          </div>
+          <p style="font-size:0.84rem; color:var(--muted);">Personalizowane skrzynki prezentowe, ślubne i okolicznościowe z głębokim grawerem laserowym.</p>
+          <div class="album-meta-list">
+            <div><strong>Co:</strong> Skrzynki na wino, pamiątki, ślub, chrzest</div>
+            <div><strong>Jak zrobione:</strong> Drewno naturalne, szlif ręczny, grawer laserowy CO2</div>
+            <div><strong>Kiedy:</strong> Czas realizacji: Nie podajemy — Prezes Zabronił :D</div>
+          </div>
+          <div class="album-card-actions">
+            <button type="button" class="btn btn-wood" onclick="previewDriveAlbum('1YlH7fglp8TuKzo2IeKKJqMWlVyVRfTW-', 'Skrzynki drewniane')">👁️ Podgląd tutaj</button>
+            <a href="https://drive.google.com/drive/folders/1YlH7fglp8TuKzo2IeKKJqMWlVyVRfTW-?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Otwórz album ↗</a>
+          </div>
+        </article>
+
+        <article class="album-card">
+          <div class="album-card-head">
+            <div class="album-card-title">🏆 Statuetki okolicznościowe</div>
+            <span class="ai-pill">Realizacje 2026</span>
+          </div>
+          <p style="font-size:0.84rem; color:var(--muted);">Drewniane statuetki i podziękowania z dedykacją, idealne na jubileusze, zawody i imprezy firmowe.</p>
+          <div class="album-meta-list">
+            <div><strong>Co:</strong> Statuetki z podstawką i dedykacją na zamówienie</div>
+            <div><strong>Jak zrobione:</strong> Precyzyjne cięcie i grawerowanie laserowe, bejcowanie</div>
+            <div><strong>Kiedy:</strong> Czas realizacji: Nie podajemy — Prezes Zabronił :D</div>
+          </div>
+          <div class="album-card-actions">
+            <button type="button" class="btn btn-wood" onclick="previewDriveAlbum('1EuNpCvF7ivlWCaVNk3lUWNi-3rrM3Swo', 'Statuetki okolicznościowe')">👁️ Podgląd tutaj</button>
+            <a href="https://drive.google.com/drive/folders/1EuNpCvF7ivlWCaVNk3lUWNi-3rrM3Swo?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Otwórz album ↗</a>
+          </div>
+        </article>
+
+        <article class="album-card">
+          <div class="album-card-head">
+            <div class="album-card-title">🪵 Tablice i szyldy</div>
+            <span class="ai-pill">Realizacje 2026</span>
+          </div>
+          <p style="font-size:0.84rem; color:var(--muted);">Tablice pamiątkowe, szyldy warsztatowe, napisy na ścianę i tabliczki informacyjne w drewnie.</p>
+          <div class="album-meta-list">
+            <div><strong>Co:</strong> Tablice z grawerem, logo firmowym lub dedykacją</div>
+            <div><strong>Jak zrobione:</strong> Dobór deski, obróbka krawędzi, wypalanie wzoru</div>
+            <div><strong>Kiedy:</strong> Czas realizacji: Nie podajemy — Prezes Zabronił :D</div>
+          </div>
+          <div class="album-card-actions">
+            <button type="button" class="btn btn-wood" onclick="previewDriveAlbum('1aLJhUNjrPcRP_7pZp-QaJ2fbqKA-j1W_', 'Tablice i szyldy')">👁️ Podgląd tutaj</button>
+            <a href="https://drive.google.com/drive/folders/1aLJhUNjrPcRP_7pZp-QaJ2fbqKA-j1W_?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Otwórz album ↗</a>
+          </div>
+        </article>
+
+        <article class="album-card">
+          <div class="album-card-head">
+            <div class="album-card-title">📖 Książki drewniane</div>
+            <span class="ai-pill">Realizacje 2026</span>
+          </div>
+          <p style="font-size:0.84rem; color:var(--muted);">Efektowne książki pamiątkowe i albumy z drewnianymi okładkami oraz życzeniami grawerowanymi w środku.</p>
+          <div class="album-meta-list">
+            <div><strong>Co:</strong> Książki na ślub, rocznicę, podziękowania i prezenty</div>
+            <div><strong>Jak zrobione:</strong> Sklejka/drewno wyższej klasy, grawer okładki i wnętrza</div>
+            <div><strong>Kiedy:</strong> Czas realizacji: Nie podajemy — Prezes Zabronił :D</div>
+          </div>
+          <div class="album-card-actions">
+            <button type="button" class="btn btn-wood" onclick="previewDriveAlbum('1jrcP2v-WJhTthZrezmCOiOhhwxSJH32K', 'Książki drewniane')">👁️ Podgląd tutaj</button>
+            <a href="https://drive.google.com/drive/folders/1jrcP2v-WJhTthZrezmCOiOhhwxSJH32K?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Otwórz album ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <div style="margin-top:6px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+          <strong id="activeAlbumTitle" style="color:var(--wood-bright); font-size:0.9rem;">Podgląd folderu: Skrzynki drewniane</strong>
+          <a href="https://drive.google.com/drive/folders/1B7jbqDyQFkRT27lEi-FnZ3PgpRPPiMio" target="_blank" rel="noopener noreferrer" class="chip">📁 Główny katalog prac na Dysku Google ↗</a>
+        </div>
+        <div style="background:#15110e; border:1px solid var(--wood); border-radius:14px; overflow:hidden;">
+          <iframe
+            id="galeriaDriveFrame"
+            data-src="https://drive.google.com/embeddedfolderview?id=1YlH7fglp8TuKzo2IeKKJqMWlVyVRfTW-#grid"
+            title="Galeria zrealizowanych projektów PRL"
+            style="width:100%; height:420px; border:0; display:block;"
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGULAMIN PRACOWNI PRL -->
+    <section class="reg-section" id="regulamin" style="display:none;">
+      <div class="collapsible-panel-head">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h2>📜 Regulamin pracowni PRL Zawiercie</h2>
+          <span class="ai-pill">Zasady zamówień</span>
+        </div>
+        <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleExtraSection('regulamin', false)">Zwiń ✕</button>
+      </div>
+      <div class="legal-content">
+        <div>
+          <h3>§1. Postanowienia ogólne</h3>
+          <p>PRL — Pracownia Rękodzieła Lokalnego (Zawiercie, kontakt: <strong>prlzawiercie@gmail.com</strong>) wykonuje wyroby z drewna oraz personalizację metodą grawerowania i wypalania laserowego na indywidualne zamówienie klienta.</p>
+        </div>
+        <div>
+          <h3>§2. Składanie zamówień i przesyłanie plików</h3>
+          <ol>
+            <li>Zamówienie można złożyć poprzez formularz na stronie lub bezpośrednio mailowo na <strong>prlzawiercie@gmail.com</strong>.</li>
+            <li>W przypadku własnego zdjęcia, logo lub grafiki klient przesyła plik w jak najlepszej rozdzielczości (JPG, PNG, PDF lub SVG) w tytule wpisując numer zamówienia lub imię i nazwisko.</li>
+            <li>Drewno jest materiałem naturalnym — układ słojów, odcień i delikatne różnice w głębokości/barwie graweru są naturalną cechą produktu i nie stanowią wady.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>§3. Płatności i realizacja</h3>
+          <ul>
+            <li>Dostępne formy płatności: przelew tradycyjny, BLIK na telefon (obecnie w formularzu podane dane testowe: same zera) lub gotówka przy odbiorze osobistym w Zawierciu.</li>
+            <li>Czas realizacji: <strong>Nie podajemy — Prezes Zabronił :D</strong> (ustalamy indywidualnie po potwierdzeniu projektu).</li>
+            <li>Wysyłka realizowana jest przez Paczkomat InPost (17 zł), kuriera (20 zł) lub odbiór osobisty w Zawierciu (0 zł).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>§4. Brak prawa odstąpienia od umowy (produkty personalizowane)</h3>
+          <p>Zgodnie z art. 38 pkt 3 ustawy z dnia 30 maja 2014 r. o prawach konsumenta, prawo odstąpienia od umowy zawartej na odległość <strong>nie przysługuje</strong> w odniesieniu do umów, w których przedmiotem świadczenia jest rzecz nieprefabrykowana, wyprodukowana według specyfikacji konsumenta lub służąca zaspokojeniu jego zindywidualizowanych potrzeb (np. z własnym napisem, datą, dedykacją lub zdjęciem).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRAWO REKLAMACJI -->
+    <section class="reg-section" id="reklamacje" style="display:none;">
+      <div class="collapsible-panel-head">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h2>⚖️ Prawo reklamacji i gwarancja jakości</h2>
+          <span class="ai-pill">Ochrona kupującego</span>
+        </div>
+        <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleExtraSection('reklamacje', false)">Zwiń ✕</button>
+      </div>
+      <div class="legal-content">
+        <div>
+          <h3>1. Kiedy można złożyć reklamację?</h3>
+          <p>Każdy wyrób opuszcza naszą pracownię po kontroli jakości. Jeśli jednak produkt dotarł uszkodzony w transporcie, jest niezgodny z potwierdzonym projektem lub posiada wadę wykonania (np. literówka po naszej stronie, uszkodzenie mechaniczne) — przysługuje Ci pełne prawo do reklamacji z tytułu niezgodności towaru z umową.</p>
+        </div>
+        <div>
+          <h3>2. Jak zgłosić reklamację?</h3>
+          <ol>
+            <li>Wyślij zgłoszenie na adres <strong>prlzawiercie@gmail.com</strong> z tematem: <em>„Reklamacja — [nr zamówienia]”</em>.</li>
+            <li>Dołącz krótki opis problemu oraz <strong>2–3 zdjęcia</strong> produktu (oraz opakowania, jeśli paczka została uszkodzona w transporcie).</li>
+            <li>Podaj swoje preferowane rozwiązanie (naprawa, wykonanie nowej sztuki lub zwrot środków).</li>
+          </ol>
+        </div>
+        <div>
+          <h3>3. Czas rozpatrzenia</h3>
+          <p>Reklamacje rozpatrujemy niezwłocznie, maksymalnie w ciągu <strong>14 dni kalendarzowych</strong> od daty otrzymania zgłoszenia. Odpowiedź oraz dalsze instrukcje prześlemy na adres e-mail, z którego wysłano reklamację.</p>
+        </div>
+        <div>
+          <h3>4. Czego nie obejmuje reklamacja?</h3>
+          <ul>
+            <li>Naturalnych cech drewna (usłojenie, drobne sęki, delikatne różnice w odcieniu).</li>
+            <li>Błędów w treści/ortografii wynikających z tekstu podanego i zaakceptowanego przez klienta.</li>
+            <li>Uszkodzeń wynikających z niewłaściwego użytkowania lub przechowywania w warunkach dużej wilgoci / pełnego słońca (jeśli produkt nie był przeznaczony na zewnątrz).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EKIPA I HISTORIA -->
+    <section class="reg-section" id="ekipa" style="display:none;">
+      <div class="collapsible-panel-head">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h2>👥 Ekipa i Historia — PRL Zawiercie</h2>
+          <span class="ai-pill">Rękodzieło z charakterem</span>
+        </div>
+        <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleExtraSection('ekipa', false)">Zwiń ✕</button>
+      </div>
+
+      <p style="font-size:0.9rem; color:#eadcc9;">
+        <strong>PRL — Pracownia Rękodzieła Lokalnego</strong> powstała w Zawierciu z inicjatywy trzech kumpli: <strong>Mateusza Piechowicza</strong>, <strong>Jakuba Radkowskiego</strong> i <strong>Jakuba Leksa</strong>. Zaczęło się w przydomowym warsztacie od prostego pytania: „A jakby tak wypalić coś porządnego w drewnie zamiast kupować plastik w markecie?”.
+      </p>
+
+      <div class="story-grid">
+        <div class="crew-card">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="crew-avatar">
+              <img src="Mateusz.png" alt="Mateusz Piechowicz" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='mateusz.png';}else{this.remove();this.parentNode.textContent='MP';}" />
+            </div>
+            <div>
+              <strong style="color:var(--wood-bright);">Mateusz Piechowicz</strong>
+              <div style="font-size:0.78rem; color:var(--muted);">Współzałożyciel • Projekt i wykonanie</div>
+            </div>
+          </div>
+          <p style="font-size:0.83rem; color:var(--muted);">Dba o to, żeby każdy wyrób miał idealny szlif, równy kąt i wyglądał jak z katalogu.</p>
+        </div>
+
+        <div class="crew-card">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="crew-avatar">
+              <img src="JakubRadkowski.png" alt="Jakub Radkowski" onerror="this.remove(); this.parentNode.textContent='JR';" />
+            </div>
+            <div>
+              <strong style="color:var(--wood-bright);">Jakub Radkowski</strong>
+              <div style="font-size:0.78rem; color:var(--muted);">Współzałożyciel • Laser, kable i „zaraz ogarnę”</div>
+            </div>
+          </div>
+          <p style="font-size:0.83rem; color:var(--muted);">Mistrz kalibracji wiązki, elektroniki i stron internetowych. Jak coś nie działa — naprawia w biegu.</p>
+        </div>
+
+        <div class="crew-card">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="crew-avatar">
+              <img src="JakubLeks.png" alt="Jakub Leks" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='jakubleks.png';}else{this.remove();this.parentNode.textContent='JL';}" />
+            </div>
+            <div>
+              <strong style="color:var(--wood-bright);">Jakub Leks</strong>
+              <div style="font-size:0.78rem; color:var(--muted);">Współzałożyciel • Logistyka i realizacje</div>
+            </div>
+          </div>
+          <p style="font-size:0.83rem; color:var(--muted);">Ogarnia materiał, pakowanie, pomysły i pilnuje, żeby każda paczka wyszła na czas.</p>
+        </div>
+      </div>
+
+      <div class="meta-box">
+        <strong>Nasza historia w skrócie</strong>
+        2026: Start pracowni w Zawierciu → pierwsze spersonalizowane skrzynki, książki i statuetki → uruchomienie strony PRL z kreatorem obrazu AI, własną grą i panelem wspólników.
+      </div>
+    </section>
+
+    <!-- GRA PRL -->
+    <section class="reg-section" id="gra" style="display:none;">
+      <div class="collapsible-panel-head">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h2>🎮 Gra PRL: Graweruj i Łap Deski</h2>
+          <span class="ai-pill" id="prlGameScorePill">Wynik: 0 • Rekord: 0</span>
+        </div>
+        <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleExtraSection('gra', false)">Zwiń ✕</button>
+      </div>
+
+      <div class="game-wrap">
+        <canvas id="prlGameCanvas" width="640" height="320"></canvas>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center;">
+          <button type="button" class="btn btn-wood" onclick="startPrlGame()">▶️ Start / Restart</button>
+          <button type="button" class="btn btn-ghost" onmousedown="prlGameInput(-1)" onmouseup="prlGameInput(0)" ontouchstart="prlGameInput(-1)" ontouchend="prlGameInput(0)">⬅️ Lewo</button>
+          <button type="button" class="btn btn-ghost" onmousedown="prlGameInput(1)" onmouseup="prlGameInput(0)" ontouchstart="prlGameInput(1)" ontouchend="prlGameInput(0)">Prawo ➡️</button>
+        </div>
+        <div style="font-size:0.78rem; color:var(--muted); text-align:center;">
+          Steruj strzałkami (← / →) lub przyciskami. Łap 🪵 deski (+10 pkt) i ⭐ złote grawery (+25 pkt). Unikaj 🔥 iskier!
+        </div>
+      </div>
+    </section>
+
+    <section class="reg-section" id="strefa-dodatkow" style="border-color: var(--line);">
+      <div class="collapsible-panel-head">
+        <div>
+          <strong style="color:var(--wood-bright); font-size:0.98rem;">Strefa ekipy i dokumenty</strong>
+          <div style="font-size:0.8rem; color:var(--muted);">Szybki dostęp do Regulaminu, Reklamacji, Katalogu PDF, Galerii oraz Panelu Wspólników z czatem.</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:7px;">
+          <button type="button" class="chip" onclick="toggleExtraSection('regulamin', true)">📜 Regulamin</button>
+          <button type="button" class="chip" onclick="toggleExtraSection('reklamacje', true)">⚖️ Reklamacje</button>
+          <button type="button" class="chip" onclick="openMainSection('oferta'); switchOfferView('pdf');">📄 Katalog PDF</button>
+          <button type="button" class="chip" onclick="toggleGaleriaSection(true)">🖼️ Galeria</button>
+          <button type="button" class="chip" onclick="toggleExtraSection('ekipa', true)">👥 Ekipa</button>
+          <button type="button" class="chip" onclick="toggleExtraSection('gra', true)">🎮 Gra PRL</button>
+          <button type="button" class="chip" onclick="showJakubPopup()">😄 Komunikat Jakuba</button>
+          <button type="button" class="chip" data-extra-btn="panel-wspolnikow" onclick="toggleExtraSection('panel-wspolnikow')" style="border-color: var(--wood-bright); background:rgba(200,138,75,0.18);">
+            🔐 Panel Wspólników <span id="partnerNavUnreadBadge" class="partner-unread-badge" style="display:none;">0</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL WSPÓLNIKÓW -->
+    <section class="reg-section" id="panel-wspolnikow" style="display: none; border-color: var(--wood-bright);">
+      <div class="collapsible-panel-head">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h2>🔐 Panel Wspólników PRL</h2>
+          <span class="ai-pill">Tylko dla ekipy</span>
+        </div>
+        <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleExtraSection('panel-wspolnikow', false)">Zwiń ✕</button>
+      </div>
+
+      <div id="partnerVideoGate" style="background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:12px;">
+        <p style="font-size:0.86rem; color:#eadcc9;">
+          Wpisz kod wspólników (<strong>9997</strong>), aby wejść do <strong>Czatu firmowego</strong> i listy zamówień.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <input type="password" id="partnerPinInput" placeholder="Kod dostępu..." onkeydown="if(event.key==='Enter'){event.preventDefault();unlockPartnerPanel();}" style="flex:1; min-width:190px; background:#120e0b; color:var(--ink); border:1px solid var(--wood); border-radius:10px; padding:10px 12px;" />
+          <button type="button" class="btn btn-wood" onclick="unlockPartnerPanel()">🔓 Zaloguj się</button>
+        </div>
+        <div id="partnerPinError" class="reg-status error" style="display:none;">Nieprawidłowy kod wspólników.</div>
+      </div>
+
+      <div id="partnerPanelContent" style="display:none; flex-direction:column; gap:12px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; background:rgba(46, 139, 87, 0.16); border:1px solid var(--ok); border-radius:10px; padding:9px 12px; font-size:0.84rem; color:#d7f7e4;">
+          <span>✅ Zalogowano do <strong>Panelu Wspólników PRL</strong>.</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="chip active" id="partnerTabChatBtn" onclick="switchPartnerTab('chat')">
+              💬 Czat firmowy <span id="partnerChatUnreadBadge" class="partner-unread-badge" style="display:none;">0</span>
+            </button>
+            <button type="button" class="chip" id="partnerTabOrdersBtn" onclick="switchPartnerTab('orders')">📦 Zamówienia</button>
+            <button type="button" class="btn btn-ghost" style="padding:4px 10px; font-size:0.78rem;" onclick="lockPartnerPanel()">🔒 Wyloguj</button>
+          </div>
+        </div>
+
+        <div id="partnerTabChat" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:10px 12px;">
+            <label style="font-size:0.82rem; color:var(--wood-bright); font-weight:700; display:flex; align-items:center; gap:6px;">
+              👤 Konto:
+              <select id="partnerCurrentUser" onchange="onPartnerUserChange()" style="background:#120e0b; color:var(--ink); border:1px solid var(--wood); border-radius:8px; padding:5px 9px;">
+                <option value="Jakub Radkowski">Jakub Radkowski</option>
+                <option value="Jakub Leks">Jakub Leks</option>
+                <option value="Mateusz Piechowicz">Mateusz Piechowicz</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:0.78rem;" onclick="markAllPartnerMessagesRead()">✅ Oznacz wszystkie jako przeczytane</button>
+          </div>
+
+          <div class="partner-chat-shell">
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between;">
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="preset-btn active" data-chat-filter="all" onclick="setPartnerChatFilter('all', this)">Wszystkie</button>
+                <button type="button" class="preset-btn" data-chat-filter="unread" onclick="setPartnerChatFilter('unread', this)">Nieprzeczytane</button>
+              </div>
+              <small id="partnerChatSummary" style="color:var(--muted); font-size:0.76rem;"></small>
+            </div>
+
+            <div class="partner-chat-messages" id="partnerChatMessages"></div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px; border-top:1px solid var(--line); padding-top:10px;">
+              <select id="partnerChatRecipient" style="background:#120e0b; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:6px 10px;">
+                <option value="Wszyscy">👥 Wszyscy</option>
+                <option value="Jakub Radkowski">Jakub Radkowski</option>
+                <option value="Jakub Leks">Jakub Leks</option>
+                <option value="Mateusz Piechowicz">Mateusz Piechowicz</option>
+              </select>
+              <input type="text" id="partnerChatInput" placeholder="Napisz wiadomość..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendPartnerChatMessage();}" style="flex:1; min-width:190px; background:#120e0b; color:var(--ink); border:1px solid var(--wood); border-radius:10px; padding:9px 12px;" />
+              <button type="button" class="btn btn-wood" onclick="sendPartnerChatMessage()">Wyślij ↗</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="partnerTabOrders" style="display:none; flex-direction:column; gap:8px;">
+          <div id="partnerOrdersList" style="display:grid; gap:8px;"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sticky-bar">
+    <div class="sticky-info">
+      Czas realizacji: Nie podajemy — Prezes Zabronił :D
+      <strong>prlzawiercie@gmail.com</strong>
+    </div>
+    <div class="sticky-btns">
+      <button type="button" class="btn btn-wood" onclick="openMainSection('customizer')">✨ Kreator AI</button>
+      <a class="btn btn-mail" id="quickMail" href="mailto:prlzawiercie@gmail.com">E-mail</a>
+    </div>
+  </div>
+
+  <!-- OKAZJONALNY POPUP Z JAKUBEM RADKOWSKIM -->
+  <div class="jakub-popup-backdrop" id="jakubPopupBackdrop" role="dialog" aria-modal="true" aria-labelledby="jakubPopupTitle">
+    <div class="jakub-popup-card">
+      <button type="button" class="jakub-popup-close" aria-label="Zamknij komunikat" onclick="closeJakubPopup()">×</button>
+      <div class="jakub-popup-avatar">
+        <img id="jakubPopupImg" src="JakubRadkowski.png" alt="Jakub Radkowski" />
+      </div>
+      <div>
+        <span class="ai-pill">Wyskakujący komunikat PRL</span>
+        <h3 id="jakubPopupTitle" style="color:var(--wood-bright); font-size:1.12rem; margin-top:6px;">Jakub Radkowski</h3>
+        <div style="font-size:0.8rem; color:var(--muted);">Wspólnik PRL • Naczelny od kabli, lasera i „zaraz to ogarnę”</div>
+      </div>
+      <div class="jakub-popup-quote" id="jakubPopupQuote"></div>
+      <button type="button" class="btn btn-ghost" style="padding:6px 14px; font-size:0.8rem;" onclick="closeJakubPopup()">Zamknij ×</button>
+    </div>
+  </div>
+
+  <script>
+    const EMAIL = "prlzawiercie@gmail.com";
+    const FALLBACK_LOGO_SRC = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><rect width="160" height="160" rx="80" fill="#f4ece1"/><text x="80" y="92" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="40" fill="#2b1708">PRL</text></svg>`
+    );
+
+    function createWorkshopPhotoSvg(label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="#1b1613"/><rect x="140" y="85" width="520" height="330" rx="22" fill="#cfa066" stroke="#5c3615" stroke-width="6"/><text x="400" y="255" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="34" fill="#2b1404">${label}</text></svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const ITEMS = [
+      {
+        id: "skrzynka-01",
+        code: "WZÓR #01",
+        category: "Skrzynki",
+        title: "Skrzynka drewniana z grawerem",
+        material: "Drewno naturalne • grawer laserowy",
+        price: "999 zł",
+        orderOption: "Skrzynka drewniana z grawerem (999 zł)",
+        shape: "skrzynka",
+        albumUrl: "https://drive.google.com/drive/folders/1YlH7fglp8TuKzo2IeKKJqMWlVyVRfTW-?usp=drive_link",
+        shipping: "InPost 17 zł • Kurier 20 zł • Odbiór 0 zł",
+        desc: "Opisz swój pomysł — AI samo wygeneruje gotowy projekt graficzny skrzynki z grawerem.",
+        badge: "Skrzynka",
+        photoCandidates: ["Skrzynka.png", "skrzynka.png", "skrzynka.jpg"],
+        fallbackImage: createWorkshopPhotoSvg("SKRZYNKA")
+      },
+      {
+        id: "ksiazka-02",
+        code: "WZÓR #02",
+        category: "Książki",
+        title: "Książka drewniana z grawerem",
+        material: "Drewno naturalne • grawer laserowy",
+        price: "999 zł",
+        orderOption: "Książka drewniana z grawerem (999 zł)",
+        shape: "ksiazka",
+        albumUrl: "https://drive.google.com/drive/folders/1jrcP2v-WJhTthZrezmCOiOhhwxSJH32K?usp=drive_link",
+        shipping: "InPost 17 zł • Kurier 20 zł • Odbiór 0 zł",
+        desc: "Personalizowana książka drewniana — podaj opis, a AI stworzy gotową wizualizację.",
+        badge: "Książka",
+        photoCandidates: ["Ksiazka.png", "ksiazka.png", "ksiazka.jpg"],
+        fallbackImage: createWorkshopPhotoSvg("KSIĄŻKA")
+      },
+      {
+        id: "statuetka-03",
+        code: "WZÓR #03",
+        category: "Statuetki",
+        title: "Statuetka drewniana z grawerem",
+        material: "Drewno naturalne • grawer laserowy",
+        price: "999 zł",
+        orderOption: "Statuetka drewniana z grawerem (999 zł)",
+        shape: "statuetka",
+        albumUrl: "https://drive.google.com/drive/folders/1EuNpCvF7ivlWCaVNk3lUWNi-3rrM3Swo?usp=drive_link",
+        shipping: "InPost 17 zł • Kurier 20 zł • Odbiór 0 zł",
+        desc: "Okolicznościowa statuetka — opisz okazję i dedykację, a AI wygeneruje obraz.",
+        badge: "Statuetka",
+        photoCandidates: ["Statuetka.png", "statuetka.png", "statuetka.jpg"],
+        fallbackImage: createWorkshopPhotoSvg("STATUETKA")
+      },
+      {
+        id: "tablica-04",
+        code: "WZÓR #04",
+        category: "Tablice",
+        title: "Tablica drewniana z grawerem",
+        material: "Drewno naturalne • grawer laserowy",
+        price: "999 zł",
+        orderOption: "Tablica drewniana z grawerem (999 zł)",
+        shape: "tablica",
+        albumUrl: "https://drive.google.com/drive/folders/1aLJhUNjrPcRP_7pZp-QaJ2fbqKA-j1W_?usp=drive_link",
+        shipping: "InPost 17 zł • Kurier 20 zł • Odbiór 0 zł",
+        desc: "Tablica z grawerem laserowym — AI samo rozplanuje wzór i wygeneruje gotową grafikę.",
+        badge: "Tablica",
+        photoCandidates: ["Tablica.png", "tablica.png", "tablica.jpg"],
+        fallbackImage: createWorkshopPhotoSvg("TABLICA")
+      }
+    ];
+
+    let activeCat = "Wszystkie";
+    let woodShape = "skrzynka";
+    let orderAttachmentName = "";
+    let lastAiImageUrl = "";
+    let lastAiSeed = Math.floor(Math.random() * 999999);
+
+    const brandLogoEl = document.getElementById("brandLogo");
+    if (brandLogoEl) {
+      brandLogoEl.onerror = () => { brandLogoEl.src = FALLBACK_LOGO_SRC; };
+    }
+
+    function setPreviewToBaseProduct(shape) {
+      const item = ITEMS.find(i => i.shape === shape) || ITEMS[0];
+      const imgEl = document.getElementById("aiResultImage");
+      if (!imgEl) return;
+      loadCardPhotoWithFallback(imgEl, item.photoCandidates, item.fallbackImage);
+    }
+
+    function selectWoodShape(shape, btnEl) {
+      woodShape = shape;
+      document.querySelectorAll("#woodShapeRow .preset-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      const item = ITEMS.find(i => i.shape === shape);
+      if (item && document.getElementById("orderItemSelect")) {
+        document.getElementById("orderItemSelect").value = item.orderOption;
+      }
+      if (!lastAiImageUrl) setPreviewToBaseProduct(shape);
+      updateOrderPreview();
+    }
+
+    window.applyQuickPrompt = function (txt) {
+      const inp = document.getElementById("aiPromptInput");
+      if (inp) inp.value = txt;
+      generateAiProductImage();
+    };
+
+    function buildSmartPrompt(rawPrompt, shape, woodType) {
+      const shapeMap = {
+        skrzynka: "handmade wooden gift box with hinged lid",
+        ksiazka: "wooden commemorative book cover",
+        statuetka: "wooden engraved trophy plaque on a stand",
+        tablica: "rustic wooden engraved wall sign board"
+      };
+      const woodMap = {
+        "jasna-sosna": "light natural pine plywood",
+        "cieply-dab": "warm oak wood grain",
+        "ciemny-orzech": "dark walnut stained wood"
+      };
+      const baseItem = shapeMap[shape] || "wooden gift item";
+      const woodDesc = woodMap[woodType] || "natural wood";
+      return `${baseItem}, made of ${woodDesc}, intricate dark brown laser engraving design, ${rawPrompt}, studio product photography on dark wooden workbench, warm dramatic lighting, photorealistic, high detail, crisp engraving`;
+    }
+
+    window.generateAiProductImage = function (customSeed) {
+      const promptInput = (document.getElementById("aiPromptInput")?.value || "").trim();
+      const statusEl = document.getElementById("aiGenStatusText");
+      const overlay = document.getElementById("aiLoadingOverlay");
+      const imgEl = document.getElementById("aiResultImage");
+      const dlBtn = document.getElementById("downloadAiImageBtn");
+
+      if (!promptInput) {
+        if (statusEl) statusEl.textContent = "Wpisz najpierw krótki opis, co AI ma wygenerować (np. skrzynka ślubna z obrączkami).";
+        document.getElementById("aiPromptInput")?.focus();
+        return;
+      }
+
+      const woodType = document.getElementById("woodType")?.value || "jasna-sosna";
+      lastAiSeed = typeof customSeed === "number" ? customSeed : Math.floor(Math.random() * 999999);
+      const finalPrompt = buildSmartPrompt(promptInput, woodShape, woodType);
+      const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(finalPrompt)}?width=800&height=600&seed=${lastAiSeed}&nologo=true&enhance=true`;
+
+      overlay?.classList.add("active");
+      if (statusEl) statusEl.textContent = "⏳ Wysyłam opis do generatora obrazu AI...";
+
+      const loader = new Image();
+      loader.crossOrigin = "anonymous";
+      loader.onload = () => {
+        imgEl.src = url;
+        lastAiImageUrl = url;
+        if (dlBtn) {
+          dlBtn.href = url;
+          dlBtn.style.display = "inline-flex";
+        }
+        overlay?.classList.remove("active");
+        if (statusEl) statusEl.innerHTML = "✅ <strong>Obraz wygenerowany przez AI!</strong> Możesz go pobrać lub od razu złożyć zamówienie poniżej.";
+        updateOrderPreview();
+      };
+      loader.onerror = () => {
+        overlay?.classList.remove("active");
+        setPreviewToBaseProduct(woodShape);
+        if (statusEl) statusEl.innerHTML = "⚠️ Nie udało się połączyć z zewnętrznym generatorem obrazu AI (spróbuj ponownie za chwilę lub sprawdź połączenie).";
+      };
+      loader.src = url;
+    };
+
+    window.regenerateAiVariation = function () {
+      generateAiProductImage(Math.floor(Math.random() * 999999));
+    };
+
+    window.runCatalogMiniAi = function () {
+      const raw = (document.getElementById("catalogAiMiniInput")?.value || "").trim();
+      if (!raw) return;
+      const lower = raw.toLowerCase();
+      if (lower.includes("książ") || lower.includes("ksiaz")) selectWoodShape("ksiazka", document.querySelector('#woodShapeRow [data-shape="ksiazka"]'));
+      else if (lower.includes("statuet")) selectWoodShape("statuetka", document.querySelector('#woodShapeRow [data-shape="statuetka"]'));
+      else if (lower.includes("tablic")) selectWoodShape("tablica", document.querySelector('#woodShapeRow [data-shape="tablica"]'));
+      else selectWoodShape("skrzynka", document.querySelector('#woodShapeRow [data-shape="skrzynka"]'));
+
+      if (lower.includes("orzech")) document.getElementById("woodType").value = "ciemny-orzech";
+      else if (lower.includes("dąb") || lower.includes("dab")) document.getElementById("woodType").value = "cieply-dab";
+      else document.getElementById("woodType").value = "jasna-sosna";
+
+      document.getElementById("aiPromptInput").value = raw;
+      toggleAiStudio(true, true);
+      generateAiProductImage();
+    };
+
+    function handleOrderAttachment(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      const info = document.getElementById("orderAttachmentInfo");
+      if (!file) {
+        orderAttachmentName = "";
+        if (info) info.textContent = "Wybrany plik: brak (możesz też wysłać go e-mailem poniżej)";
+        updateOrderPreview();
+        return;
+      }
+      orderAttachmentName = file.name;
+      if (info) info.innerHTML = `✅ Wybrany plik: <strong style="color:var(--wood-bright);">${file.name}</strong> — prosimy również o wysłanie go na <strong>prlzawiercie@gmail.com</strong>.`;
+      updateOrderPreview();
+    }
+
+    window.copyTextValue = function (val, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).catch(() => {});
+      }
+      if (btn) {
+        const prev = btn.textContent;
+        btn.textContent = "Skopiowano ✓";
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      }
+    };
+
+    function selectProductForCustomizer(itemId) {
+      const item = ITEMS.find(i => i.id === itemId);
+      if (!item) return;
+      selectWoodShape(item.shape, document.querySelector(`#woodShapeRow [data-shape="${item.shape}"]`));
+      document.getElementById("orderItemSelect").value = item.orderOption;
+      setPreviewToBaseProduct(item.shape);
+      toggleAiStudio(true, true);
+      updateOrderPreview();
+    }
+
+    function openMainSection(target) {
+      if (target === "oferta") { switchOfferView("cards"); document.getElementById("oferta").scrollIntoView({ behavior: "smooth" }); }
+      else if (target === "customizer") toggleAiStudio(true, true);
+      else if (target === "galeria") toggleGaleriaSection(true, true);
+    }
+
+    function switchOfferView(mode) {
+      document.getElementById("tabOfferCardsBtn").classList.toggle("active", mode === "cards");
+      document.getElementById("tabOfferPdfBtn").classList.toggle("active", mode === "pdf");
+      document.getElementById("offerCardsContainer").style.display = mode === "cards" ? "block" : "none";
+      document.getElementById("offerPdfContainer").style.display = mode === "pdf" ? "block" : "none";
+    }
+
+    function toggleAiStudio(forceOpen, shouldScroll = false) {
+      const studio = document.getElementById("customizer");
+      const next = typeof forceOpen === "boolean" ? forceOpen : !studio.classList.contains("open");
+      studio.classList.toggle("open", next);
+      document.getElementById("aiStudioToggleBtn").textContent = next ? "Zwiń ▴" : "Rozwiń ▾";
+      if (next && shouldScroll) studio.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function toggleGaleriaSection(forceState, shouldScroll = true) {
+      const sec = document.getElementById("galeria");
+      const next = typeof forceState === "boolean" ? forceState : sec.style.display === "none";
+      sec.style.display = next ? "flex" : "none";
+      const frame = document.getElementById("galeriaDriveFrame");
+      if (next && frame && !frame.getAttribute("src")) frame.setAttribute("src", frame.getAttribute("data-src"));
+      if (next && shouldScroll) sec.scrollIntoView({ behavior: "smooth" });
+    }
+
+    window.previewDriveAlbum = function (folderId, label) {
+      const frame = document.getElementById("galeriaDriveFrame");
+      const title = document.getElementById("activeAlbumTitle");
+      if (frame) {
+        frame.setAttribute("src", `https://drive.google.com/embeddedfolderview?id=${folderId}#grid`);
+      }
+      if (title) {
+        title.textContent = `Podgląd folderu: ${label}`;
+      }
+      frame?.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    function toggleExtraSection(id, forceState) {
+      const sec = document.getElementById(id);
+      if (!sec) return;
+      const next = typeof forceState === "boolean" ? forceState : sec.style.display === "none";
+      sec.style.display = next ? "flex" : "none";
+      if (next) {
+        if (id === "gra" && typeof window.drawPrlGameFrame === "function") window.drawPrlGameFrame();
+        sec.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function toggleOrderDrawer(forceOpen) {
+      const d = document.getElementById("orderCheckoutDrawer");
+      const next = typeof forceOpen === "boolean" ? forceOpen : d.style.display === "none";
+      d.style.display = next ? "flex" : "none";
+      updateOrderPreview();
+    }
+
+    function updatePaymentBoxVisibility() {
+      const pm = document.getElementById("paymentMethodSelect")?.value || "";
+      const box = document.getElementById("payBankDetails");
+      if (!box) return;
+      box.style.display = pm.includes("Gotówka") ? "none" : "flex";
+    }
+
+    function updateOrderPreview() {
+      const item = document.getElementById("orderItemSelect")?.value || "";
+      const ship = document.getElementById("orderShippingSelect")?.value || "";
+      const pay = document.getElementById("paymentMethodSelect")?.value || "Przelew tradycyjny";
+      const name = (document.getElementById("clientName")?.value || "").trim();
+      const promptVal = (document.getElementById("aiPromptInput")?.value || "").trim();
+      const shipCost = (ship.match(/(\d+)\s*zł/) || [0, 0])[1];
+      const itemCost = (item.match(/(\d+)\s*zł/) || [0, 999])[1];
+      const total = `${Number(itemCost) + Number(shipCost)} zł`;
+
+      document.getElementById("checkoutTotalLabel").textContent = total;
+      document.getElementById("submitOrderBtnTotal").textContent = total;
+
+      const transferTitle = name ? `Zamówienie PRL — ${name}` : "Zamówienie PRL — uzupełnij imię i nazwisko";
+      const transferTitleEl = document.getElementById("transferTitleText");
+      if (transferTitleEl) transferTitleEl.textContent = transferTitle;
+
+      const mailBtn = document.getElementById("sendPhotoMailBtn");
+      if (mailBtn) {
+        const subject = encodeURIComponent(`Projekt AI do graweru PRL${name ? " — " + name : ""}`);
+        const body = encodeURIComponent(`Cześć,\n\nPrzesyłam projekt AI do zamówienia:\n• Wyrób: ${item}\n• Opis AI: ${promptVal || "(brak)"}\n• Link do obrazu AI: ${lastAiImageUrl || "(brak)"}\n• Załącznik: ${orderAttachmentName || "(brak)"}\n\nPozdrawiam,\n${name || ""}`);
+        mailBtn.setAttribute("href", `mailto:${EMAIL}?subject=${subject}&body=${body}`);
+      }
+
+      document.getElementById("emailBurnInfo").textContent =
+        `• Wyrób: ${item}\n• Dostawa: ${ship}\n• Płatność: ${pay}\n• Kształt: ${woodShape}\n• Opis AI: "${promptVal || "(brak)"}"\n• Obraz AI: ${lastAiImageUrl ? "Wygenerowany ✓" : "Brak"}\n• Plik klienta: ${orderAttachmentName || "(brak)"}\n• Razem do zapłaty: ${total}`;
+    }
+
+    function submitCustomerOrder() {
+      const name = (document.getElementById("clientName")?.value || "").trim();
+      const phone = (document.getElementById("clientPhone")?.value || "").trim();
+      const email = (document.getElementById("clientEmail")?.value || "").trim();
+      const address = (document.getElementById("clientAddress")?.value || "").trim();
+      const notes = (document.getElementById("orderNotes")?.value || "").trim();
+      const pay = document.getElementById("paymentMethodSelect")?.value || "Przelew tradycyjny";
+      const promptVal = (document.getElementById("aiPromptInput")?.value || "").trim();
+      const statusEl = document.getElementById("orderSubmitStatus");
+
+      if (!name || !phone) {
+        statusEl.className = "reg-status error";
+        statusEl.style.display = "block";
+        statusEl.textContent = "Uzupełnij imię i nazwisko oraz telefon.";
+        return;
+      }
+
+      const code = "PRL-" + Math.floor(1000 + Math.random() * 9000);
+      const orders = JSON.parse(localStorage.getItem("prl_orders_local_v1") || "[]");
+      orders.unshift({
+        code,
+        client: `${name} (${phone}${email ? ", " + email : ""})`,
+        item: document.getElementById("orderItemSelect").value,
+        note: `Dostawa: ${document.getElementById("orderShippingSelect").value} | Płatność: ${pay} | Adres: ${address || "-"} | Kształt: ${woodShape} | Opis AI: "${promptVal || "-"}" | Obraz AI: ${lastAiImageUrl || "-"} | Plik: ${orderAttachmentName || "-"} | Uwagi: ${notes || "-"}`,
+        status: pay.includes("Gotówka") ? "Odbiór / płatność na miejscu" : "Oczekuje na wpłatę (test)"
+      });
+      localStorage.setItem("prl_orders_local_v1", JSON.stringify(orders.slice(0, 100)));
+
+      const itemVal = document.getElementById("orderItemSelect").value;
+      const shipVal = document.getElementById("orderShippingSelect").value;
+      const mailSubject = `Nowe zamówienie ${code} — ${name}`;
+      const mailBody = [
+        `Numer zamówienia: ${code}`,
+        `Klient: ${name}`,
+        `Telefon: ${phone}`,
+        `E-mail: ${email || "-"}`,
+        `Adres / Paczkomat: ${address || "-"}`,
+        `Wyrób: ${itemVal}`,
+        `Kształt: ${woodShape}`,
+        `Odcień drewna: ${document.getElementById("woodType")?.value || "-"}`,
+        `Opis projektu AI: ${promptVal || "(brak)"}`,
+        `Link do obrazu AI: ${lastAiImageUrl || "(brak)"}`,
+        `Dostawa: ${shipVal}`,
+        `Płatność: ${pay}`,
+        `Plik klienta: ${orderAttachmentName || "(brak)"}`,
+        `Uwagi: ${notes || "-"}`
+      ].join("\n");
+
+      const mailtoHref = `mailto:${EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+
+      statusEl.className = "reg-status";
+      statusEl.style.display = "block";
+      statusEl.innerHTML = `⏳ Zapisano zamówienie <strong>${code}</strong> i wysyłamy je na <strong>${EMAIL}</strong>...`;
+
+      fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          _subject: mailSubject,
+          _template: "table",
+          _captcha: "false",
+          Kod_zamowienia: code,
+          Klient: name,
+          Telefon: phone,
+          Email: email || "-",
+          Wyrob: itemVal,
+          Ksztalt: woodShape,
+          Odcien_drewna: document.getElementById("woodType")?.value || "-",
+          Opis_AI: promptVal || "-",
+          Link_Obraz_AI: lastAiImageUrl || "-",
+          Dostawa: shipVal,
+          Platnosc: pay,
+          Adres_Paczkomat: address || "-",
+          Plik: orderAttachmentName || "-",
+          Uwagi: notes || "-"
+        })
+      })
+      .then((res) => res.json())
+      .then(() => {
+        statusEl.innerHTML = `✅ Zamówienie <strong>${code}</strong> zostało zapisane i <strong>wysłane na ${EMAIL}</strong>!<br/>` +
+          `Jeśli masz zdjęcie/logo, dołącz je w mailu: <a href="${mailtoHref}" style="color:#9ed0ff; text-decoration:underline; font-weight:700;">📧 Otwórz gotowego maila z ${code}</a>.` +
+          (pay.includes("Gotówka") ? "" : " Dane do przelewu/BLIK (testowe: same 0) znajdziesz powyżej.");
+      })
+      .catch(() => {
+        statusEl.innerHTML = `✅ Zapisano zamówienie <strong>${code}</strong> w Panelu Wspólników.<br/>` +
+          `⚠️ Automatyczna wysyłka nie powiodła się. Kliknij tutaj, aby wysłać ręcznie jednym kliknięciem: ` +
+          `<a href="${mailtoHref}" style="color:#9ed0ff; text-decoration:underline; font-weight:700;">📧 Wyślij zamówienie ${code} na ${EMAIL}</a>.`;
+      });
+
+      renderPartnerOrders();
+    }
+
+    function loadCardPhotoWithFallback(imgEl, candidates, fallbackSrc) {
+      let i = 0;
+      const next = () => {
+        if (i >= candidates.length) { imgEl.src = fallbackSrc; return; }
+        const url = candidates[i++];
+        const probe = new Image();
+        probe.onload = () => { imgEl.src = url; };
+        probe.onerror = next;
+        probe.src = url;
+      };
+      next();
+    }
+
+    function renderFilters() {
+      const cats = ["Wszystkie", ...new Set(ITEMS.map(i => i.category))];
+      const el = document.getElementById("filters");
+      el.innerHTML = "";
+      cats.forEach(c => {
+        const b = document.createElement("button");
+        b.className = `chip ${c === activeCat ? "active" : ""}`;
+        b.textContent = c;
+        b.onclick = () => { activeCat = c; renderFilters(); renderGrid(); };
+        el.appendChild(b);
+      });
+    }
+
+    function renderGrid() {
+      const el = document.getElementById("grid");
+      el.innerHTML = "";
+      const list = activeCat === "Wszystkie" ? ITEMS : ITEMS.filter(i => i.category === activeCat);
+      list.forEach(item => {
+        const art = document.createElement("article");
+        art.className = "listing-card";
+        art.innerHTML = `
+          <div class="listing-media">
+            <img class="main-photo" id="photo-${item.id}" src="${item.fallbackImage}" alt="${item.title}" loading="lazy" />
+            <div class="auction-overlay"></div>
+            <span class="auction-badge">${item.badge}</span>
+            <div class="listing-caption-bar"><span>${item.code}</span><strong>${item.price}</strong></div>
+          </div>
+          <div class="listing-body">
+            <span class="cat">${item.category}</span>
+            <h3 class="listing-title">${item.title}</h3>
+            <p class="listing-desc">${item.desc}</p>
+            <div class="meta-box"><strong>Materiał</strong>${item.material}</div>
+            <div class="listing-foot">
+              <span class="price">${item.price}</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <a href="${item.albumUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="padding:8px 11px; font-size:0.8rem;">🖼️ Album</a>
+                <button type="button" class="btn btn-wood" onclick="selectProductForCustomizer('${item.id}')">✨ Stwórz z AI</button>
+              </div>
+            </div>
+          </div>
+        `;
+        el.appendChild(art);
+        loadCardPhotoWithFallback(document.getElementById(`photo-${item.id}`), item.photoCandidates, item.fallbackImage);
+      });
+    }
+
+    // === GRA PRL ===
+    (function initPrlGame() {
+      const gCanvas = document.getElementById("prlGameCanvas");
+      if (!gCanvas) return;
+      const gCtx = gCanvas.getContext("2d");
+      const BEST_KEY = "prl_game_best_score_v1";
+
+      let playerX = 280;
+      let moveDir = 0;
+      let items = [];
+      let score = 0;
+      let lives = 3;
+      let best = parseInt(localStorage.getItem(BEST_KEY) || "0", 10) || 0;
+      let running = false;
+      let rafId = null;
+      let spawnTick = 0;
+
+      function updatePill() {
+        const pill = document.getElementById("prlGameScorePill");
+        if (pill) pill.textContent = `Wynik: ${score} • Rekord: ${best} • Życia: ${lives}`;
+      }
+
+      window.prlGameInput = function (dir) { moveDir = dir; };
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") moveDir = -1;
+        if (e.key === "ArrowRight") moveDir = 1;
+      });
+      window.addEventListener("keyup", (e) => {
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") moveDir = 0;
+      });
+
+      function draw() {
+        gCtx.fillStyle = "#18120e";
+        gCtx.fillRect(0, 0, gCanvas.width, gCanvas.height);
+
+        gCtx.fillStyle = "#c88a4b";
+        gCtx.fillRect(playerX, gCanvas.height - 28, 84, 14);
+        gCtx.fillStyle = "#e3a765";
+        gCtx.font = "bold 11px system-ui";
+        gCtx.textAlign = "center";
+        gCtx.fillText("PRL", playerX + 42, gCanvas.height - 17);
+
+        items.forEach((it) => {
+          gCtx.font = "22px sans-serif";
+          gCtx.textAlign = "center";
+          const icon = it.type === "spark" ? "🔥" : (it.type === "gold" ? "⭐" : "🪵");
+          gCtx.fillText(icon, it.x, it.y);
+        });
+
+        if (!running) {
+          gCtx.fillStyle = "rgba(18,15,13,0.68)";
+          gCtx.fillRect(0, 0, gCanvas.width, gCanvas.height);
+          gCtx.fillStyle = "#e3a765";
+          gCtx.font = "bold 22px system-ui";
+          gCtx.textAlign = "center";
+          gCtx.fillText(lives <= 0 ? `Koniec gry! Wynik: ${score}` : "Kliknij „Start / Restart”", gCanvas.width / 2, gCanvas.height / 2);
+        }
+      }
+
+      window.drawPrlGameFrame = draw;
+
+      function loop() {
+        if (!running) return;
+        playerX = Math.max(8, Math.min(gCanvas.width - 92, playerX + moveDir * 7));
+
+        spawnTick++;
+        if (spawnTick % 34 === 0) {
+          const r = Math.random();
+          const type = r < 0.25 ? "spark" : (r < 0.42 ? "gold" : "wood");
+          items.push({ x: 24 + Math.random() * (gCanvas.width - 48), y: 12, vy: 2.6 + Math.random() * 2.2, type });
+        }
+
+        items.forEach((it) => { it.y += it.vy; });
+        items = items.filter((it) => {
+          const hitX = it.x >= playerX - 10 && it.x <= playerX + 94;
+          const hitY = it.y >= gCanvas.height - 34 && it.y <= gCanvas.height - 10;
+          if (hitX && hitY) {
+            if (it.type === "spark") lives--;
+            else if (it.type === "gold") score += 25;
+            else score += 10;
+            if (score > best) { best = score; localStorage.setItem(BEST_KEY, String(best)); }
+            updatePill();
+            return false;
+          }
+          return it.y < gCanvas.height + 20;
+        });
+
+        if (lives <= 0) running = false;
+        draw();
+        if (running) rafId = requestAnimationFrame(loop);
+      }
+
+      window.startPrlGame = function () {
+        if (rafId) cancelAnimationFrame(rafId);
+        playerX = 280; moveDir = 0; items = []; score = 0; lives = 3; spawnTick = 0; running = true;
+        updatePill(); loop();
+      };
+
+      updatePill();
+      draw();
+    })();
+
+    // === CZAT FIRMOWY ===
+    (function initPartnerChatScript() {
+      const PARTNER_CODE = "9997";
+      const MSG_KEY = "prl_firm_chat_messages_v1";
+      const USER_KEY = "prl_firm_chat_user_v1";
+      const channel = ("BroadcastChannel" in window) ? new BroadcastChannel("prl_firm_chat_channel") : null;
+      let chatFilter = "all";
+
+      function esc(s) {
+        return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function currentUser() {
+        return document.getElementById("partnerCurrentUser")?.value || localStorage.getItem(USER_KEY) || "Jakub Radkowski";
+      }
+
+      function readMessages() {
+        try {
+          const data = JSON.parse(localStorage.getItem(MSG_KEY) || "[]");
+          if (Array.isArray(data) && data.length) return data;
+        } catch (_) {}
+        const seed = [
+          {
+            id: "msg-seed-1",
+            from: "Jakub Radkowski",
+            to: "Jakub Leks",
+            text: "Jakub, zerknij na ten grawer w Skrzynce jak wrócisz do warsztatu.",
+            ts: new Date().toLocaleString("pl-PL"),
+            readBy: ["Jakub Radkowski"]
+          }
+        ];
+        localStorage.setItem(MSG_KEY, JSON.stringify(seed));
+        return seed;
+      }
+
+      function writeMessages(list) {
+        localStorage.setItem(MSG_KEY, JSON.stringify(list.slice(-300)));
+        if (channel) channel.postMessage({ type: "sync" });
+      }
+
+      function isUnreadFor(msg, user) {
+        if (msg.from === user) return false;
+        const forMe = msg.to === "Wszyscy" || msg.to === user;
+        return forMe && !(Array.isArray(msg.readBy) && msg.readBy.includes(user));
+      }
+
+      function refreshBadges() {
+        const user = currentUser();
+        const unread = readMessages().filter(m => isUnreadFor(m, user)).length;
+        ["partnerChatUnreadBadge", "partnerNavUnreadBadge"].forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.textContent = String(unread);
+          el.style.display = unread > 0 ? "inline-flex" : "none";
+        });
+      }
+
+      window.unlockPartnerPanel = function () {
+        const pin = (document.getElementById("partnerPinInput")?.value || "").trim();
+        const err = document.getElementById("partnerPinError");
+        if (pin !== PARTNER_CODE) { err.style.display = "block"; return; }
+        err.style.display = "none";
+        document.getElementById("partnerVideoGate").style.display = "none";
+        document.getElementById("partnerPanelContent").style.display = "flex";
+        window.switchPartnerTab("chat");
+        window.renderPartnerOrders();
+      };
+
+      window.lockPartnerPanel = function () {
+        document.getElementById("partnerPanelContent").style.display = "none";
+        document.getElementById("partnerVideoGate").style.display = "flex";
+        document.getElementById("partnerPinInput").value = "";
+      };
+
+      window.switchPartnerTab = function (tab) {
+        const isChat = tab === "chat";
+        document.getElementById("partnerTabChat").style.display = isChat ? "flex" : "none";
+        document.getElementById("partnerTabOrders").style.display = isChat ? "none" : "flex";
+        document.getElementById("partnerTabChatBtn").classList.toggle("active", isChat);
+        document.getElementById("partnerTabOrdersBtn").classList.toggle("active", !isChat);
+        if (isChat) window.renderPartnerChat();
+      };
+
+      window.onPartnerUserChange = function () {
+        localStorage.setItem(USER_KEY, currentUser());
+        refreshBadges();
+        window.renderPartnerChat();
+      };
+
+      window.setPartnerChatFilter = function (mode, btn) {
+        chatFilter = mode;
+        document.querySelectorAll("[data-chat-filter]").forEach(b => b.classList.remove("active"));
+        if (btn) btn.classList.add("active");
+        window.renderPartnerChat();
+      };
+
+      window.markPartnerMessageRead = function (id) {
+        const user = currentUser();
+        const list = readMessages();
+        const m = list.find(x => x.id === id);
+        if (m) {
+          m.readBy = Array.from(new Set([...(m.readBy || []), user]));
+          writeMessages(list);
+        }
+        refreshBadges();
+        window.renderPartnerChat();
+      };
+
+      window.markAllPartnerMessagesRead = function () {
+        const user = currentUser();
+        const list = readMessages();
+        list.forEach(m => {
+          if (isUnreadFor(m, user)) {
+            m.readBy = Array.from(new Set([...(m.readBy || []), user]));
+          }
+        });
+        writeMessages(list);
+        refreshBadges();
+        window.renderPartnerChat();
+      };
+
+      window.sendPartnerChatMessage = function () {
+        const inp = document.getElementById("partnerChatInput");
+        const text = (inp?.value || "").trim();
+        if (!text) return;
+        const user = currentUser();
+        const to = document.getElementById("partnerChatRecipient")?.value || "Wszyscy";
+        const list = readMessages();
+        list.push({
+          id: "msg-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+          from: user, to, text,
+          ts: new Date().toLocaleString("pl-PL"),
+          readBy: [user]
+        });
+        writeMessages(list);
+        inp.value = "";
+        refreshBadges();
+        window.renderPartnerChat();
+      };
+
+      window.renderPartnerChat = function () {
+        const box = document.getElementById("partnerChatMessages");
+        if (!box) return;
+        const user = currentUser();
+        const all = readMessages();
+        const unreadCount = all.filter(m => isUnreadFor(m, user)).length;
+        document.getElementById("partnerChatSummary").textContent = `Nieprzeczytane dla Ciebie: ${unreadCount} • Razem: ${all.length}`;
+        const shown = chatFilter === "unread" ? all.filter(m => isUnreadFor(m, user)) : all;
+
+        box.innerHTML = shown.length ? shown.map(m => {
+          const unread = isUnreadFor(m, user);
+          const mine = m.from === user;
+          return `
+            <div class="chat-msg-card ${unread ? "unread" : (mine ? "mine" : "")}">
+              <div class="chat-msg-meta">
+                <span><strong style="color:var(--wood-bright);">${esc(m.from)}</strong> → <strong>${esc(m.to)}</strong></span>
+                <span>${esc(m.ts)} ${unread ? '<span class="chat-unread-tag">Nieprzeczytane</span>' : ''}</span>
+              </div>
+              <div>${esc(m.text)}</div>
+              ${unread ? `<div><button type="button" class="btn btn-ghost" style="padding:3px 9px; font-size:0.72rem;" onclick="markPartnerMessageRead('${esc(m.id)}')">Oznacz jako przeczytane ✓</button></div>` : ''}
+            </div>
+          `;
+        }).join("") : '<div style="font-size:0.84rem; color:var(--muted);">Brak wiadomości.</div>';
+        box.scrollTop = box.scrollHeight;
+      };
+
+      window.renderPartnerOrders = function () {
+        const el = document.getElementById("partnerOrdersList");
+        if (!el) return;
+        const orders = JSON.parse(localStorage.getItem("prl_orders_local_v1") || "[]");
+        el.innerHTML = orders.length ? orders.map(o => `
+          <div class="client-order-card">
+            <div style="display:flex; justify-content:space-between; gap:8px;">
+              <strong style="color:var(--wood-bright);">${esc(o.code)} — ${esc(o.item)}</strong>
+              <span class="pay-tag">${esc(o.status)}</span>
+            </div>
+            <div style="font-size:0.8rem; color:var(--muted);">${esc(o.client)} • ${esc(o.note)}</div>
+          </div>
+        `).join("") : '<div style="font-size:0.84rem; color:var(--muted);">Brak lokalnych zamówień.</div>';
+      };
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === MSG_KEY) { refreshBadges(); window.renderPartnerChat(); }
+      });
+      if (channel) channel.onmessage = () => { refreshBadges(); window.renderPartnerChat(); };
+
+      const savedUser = localStorage.getItem(USER_KEY);
+      if (savedUser && document.getElementById("partnerCurrentUser")) {
+        document.getElementById("partnerCurrentUser").value = savedUser;
+      }
+      refreshBadges();
+    })();
+
+    // === OKAZJONALNY POPUP Z JAKUBEM RADKOWSKIM ===
+    (function initJakubPopup() {
+      const QUOTES = [
+        "„Jeśli coś nie działa — wyłącz, włącz i powiedz, że to była kalibracja lasera.”",
+        "„Zaraz to ogarnę! — Jakub, na 20 minut przed końcem zmiany.”",
+        "„W PRL-u nie ma błędów, są tylko partie limitowane z charakterem.”",
+        "„Najważniejsze w firmie: ostra wiązka, dobra deska i pełny kubek kawy.”"
+      ];
+      const backdrop = document.getElementById("jakubPopupBackdrop");
+      const quoteEl = document.getElementById("jakubPopupQuote");
+      const imgEl = document.getElementById("jakubPopupImg");
+
+      if (imgEl) {
+        imgEl.onerror = () => {
+          imgEl.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><rect width="160" height="160" rx="80" fill="#c88a4b"/><text x="80" y="94" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="44" fill="#1b1613">JR</text></svg>`
+          );
+        };
+      }
+
+      window.showJakubPopup = function () {
+        if (!backdrop || !quoteEl) return;
+        quoteEl.textContent = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+        backdrop.classList.add("open");
+      };
+
+      window.closeJakubPopup = function () {
+        backdrop?.classList.remove("open");
+      };
+
+      setTimeout(window.showJakubPopup, 16000);
+      setInterval(() => {
+        if (!backdrop.classList.contains("open") && Math.random() < 0.65) {
+          window.showJakubPopup();
+        }
+      }, 85000);
+    })();
+
+    renderFilters();
+    renderGrid();
+    updatePaymentBoxVisibility();
+    updateOrderPreview();
+    setPreviewToBaseProduct(woodShape);
+  </script>
+</body>
+</html>
