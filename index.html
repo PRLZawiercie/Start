@@ -470,6 +470,38 @@
 
     .reg-section { border-width: 1px; }
 
+    .brain-notice {
+      background: linear-gradient(90deg, rgba(227, 167, 101, 0.16) 0%, rgba(43, 91, 132, 0.18) 100%);
+      border: 1px solid var(--wood-bright);
+      border-radius: 12px;
+      padding: 13px 15px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 0.86rem;
+      color: #f7f1ea;
+    }
+
+    .brain-icon { font-size: 1.5rem; line-height: 1; flex-shrink: 0; }
+
+    .spot-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 680px) { .spot-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .spot-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .spot-tag { font-size: 0.72rem; text-transform: uppercase; font-weight: 800; color: var(--wood-bright); }
+
     .studio-layout { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 820px) { .studio-layout { grid-template-columns: 1.2fr 0.8fr; } }
 
@@ -1037,7 +1069,7 @@
 <body>
   <div class="toast-banner" id="liveToastBanner"></div>
 
-  <!-- JEDNORAZOWY KOMUNIKAT Z ŻARTEM OD JAKUBA -->
+  <!-- JEDNORAZOWY MODAL Z ŻARTEM JAKUBA -->
   <div class="joke-modal-backdrop" id="jakubWelcomeJokeModal" role="dialog" aria-modal="true" aria-labelledby="jakubJokeTitle">
     <div class="joke-modal-card">
       <div class="joke-modal-photo">
@@ -1118,13 +1150,14 @@
       <nav class="top-nav-strip" aria-label="Nawigacja główna">
         <button type="button" class="top-nav-btn" onclick="openMainSection('oferta')">🪵 Oferta</button>
         <button type="button" class="top-nav-btn highlight" onclick="openMainSection('customizer')">✏️ Kreator graweru</button>
+        <button type="button" class="top-nav-btn" onclick="openWhereSection()">📍 Gdzie nas znajdziesz?</button>
         <button type="button" class="top-nav-btn" onclick="openGallerySection()">📁 Galeria</button>
         <button type="button" class="top-nav-btn" onclick="openMainSection('komiks-jakuba')">😂 Komiks Jakuba</button>
         <button type="button" class="top-nav-btn" onclick="openMainSection('ekipa-historia')">👥 Ekipa i historia</button>
         <button type="button" class="top-nav-btn" onclick="openMainSection('konto-klienta')">👤 Konto</button>
         <button type="button" class="top-nav-btn" onclick="openMainSection('aplikacja')">📱 Aplikacja</button>
         <button type="button" class="top-nav-btn" onclick="openMainSection('koszyk')">
-          🛒 Koszyk <span class="cart-badge" id="topCartCount">0</span>
+          🛒 Koszyk <span class="cart-badge" id="topCartCount">🔒</span>
         </button>
       </nav>
     </header>
@@ -1139,6 +1172,69 @@
         <div><strong>Zamówienia:</strong> idą na <strong>prlzawiercie@gmail.com</strong> + Panel Wspólników + alert dla ekipy.</div>
       </div>
     </div>
+
+    <!-- GDZIE NAS ZNAJDZIESZ? (NA TEJ SAMEJ STRONIE) -->
+    <section class="reg-section" id="gdzie-nas-znajdziesz">
+      <div class="collapsible-panel-head">
+        <div>
+          <h2>📍 Gdzie nas znajdziesz?</h2>
+          <small style="color:var(--muted);">Aktualne zapowiedzi, miejsca które już odwiedziliśmy i lokalna baza w Zawierciu</small>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="chip active" id="whereTabUpcomingBtn" onclick="switchWhereTab('upcoming')">🗓️ Gdzie będziemy</button>
+          <button type="button" class="chip" id="whereTabPastBtn" onclick="switchWhereTab('past')">✅ Gdzie byliśmy</button>
+          <button type="button" class="chip" id="whereTabBaseBtn" onclick="switchWhereTab('base')">🏠 Baza Zawiercie</button>
+        </div>
+      </div>
+
+      <div id="wherePanelUpcoming" class="spot-grid">
+        <article class="spot-card">
+          <span class="spot-tag">Wkrótce • Zawiercie</span>
+          <h3>Jarmark i stoisko lokalne</h3>
+          <p style="font-size:0.83rem; color:var(--muted);">Termin i dokładne miejsce wrzucamy na bieżąco — tablice, skrzynki i próbki graweru na żywo.</p>
+        </article>
+        <article class="spot-card">
+          <span class="spot-tag">Odbiór • Kromołów</span>
+          <h3>Umówiony odbiór osobisty</h3>
+          <p style="font-size:0.83rem; color:var(--muted);">Po potwierdzeniu zamówienia mailowo na <strong>prlzawiercie@gmail.com</strong>.</p>
+        </article>
+        <article class="spot-card">
+          <span class="spot-tag">Cała Polska</span>
+          <h3>Paczkomaty InPost i Kurier</h3>
+          <p style="font-size:0.83rem; color:var(--muted);">Wysyłka bezpiecznie pakowanych wyrobów drewnianych bez opuszczania strony.</p>
+        </article>
+      </div>
+
+      <div id="wherePanelPast" class="spot-grid" style="display:none;">
+        <article class="spot-card">
+          <span class="spot-tag">Archiwum • Zawiercie</span>
+          <h3>Lokalne testy i pierwsze serie</h3>
+          <p style="font-size:0.83rem; color:var(--muted);">Pierwsze partie tablic, bombek i dedykacji przekazane znajomym i klientom z okolicy.</p>
+        </article>
+        <article class="spot-card">
+          <span class="spot-tag">Archiwum • Jura</span>
+          <h3>Wyjazdy i przymiarki</h3>
+          <p style="font-size:0.83rem; color:var(--muted);">Sprawdzanie różnych gatunków drewna, lakierów i kontrastu wypalania zdjęć.</p>
+        </article>
+        <article class="spot-card">
+          <span class="spot-tag">Archiwum • Online</span>
+          <h3>Start pracowni PRL</h3>
+          <p style="font-size:0.83rem; color:var(--muted);">Uruchomienie kreatora, katalogu PDF oraz Panelu Wspólników.</p>
+        </article>
+      </div>
+
+      <div id="wherePanelBase" style="display:none; flex-direction:column; gap:10px;">
+        <div class="meta-box">
+          <strong>Zawiercie (woj. śląskie) — bez otwierania nowych kart</strong>
+          Podgląd okolicy poniżej ładuje się bezpośrednio na stronie. W razie blokady osadzenia po stronie mapy możesz skopiować współrzędne lub napisać na <strong>prlzawiercie@gmail.com</strong>.
+        </div>
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=19.38%2C50.45%2C19.49%2C50.52&layer=mapnik"
+          title="Mapa okolicy Zawiercia"
+          style="width:100%; height:300px; border:1px solid var(--line); border-radius:12px; background:#14100d; display:block;"
+          loading="lazy"></iframe>
+      </div>
+    </section>
 
     <!-- KATALOG PRODUKTÓW -->
     <section id="oferta">
@@ -1163,10 +1259,9 @@
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
           <div>
             <h3 style="font-size:1rem; color:var(--wood-bright);">Aktualny Katalog wyrobów PRL (Katalog.pdf)</h3>
-            <p style="font-size:0.84rem; color:var(--muted);">Jeśli podgląd PDF nie wyświetla się na telefonie, skorzystaj z przycisków obok.</p>
+            <p style="font-size:0.84rem; color:var(--muted);">Podgląd katalogu bezpośrednio na stronie.</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a href="Katalog.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Otwórz w nowej karcie ↗</a>
             <a href="Katalog.pdf" download="Katalog.pdf" class="btn btn-wood">Pobierz Katalog.pdf</a>
           </div>
         </div>
@@ -1285,7 +1380,7 @@
               <button type="button" class="chip active" id="driveTab1Btn" onclick="switchDriveFolder(0)">📂 Folder 1</button>
               <button type="button" class="chip" id="driveTab2Btn" onclick="switchDriveFolder(1)">📂 Folder 2</button>
             </div>
-            <a id="driveFolderExternal" href="https://drive.google.com/drive/folders/1YlH7fglp8TuKzo2IeKKJqMWlVyVRfTW-?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;">Otwórz w Dysku Google ↗</a>
+            <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="copyDriveLink()">📋 Kopiuj link do folderu</button>
           </div>
           <iframe
             id="driveFolderIframe"
@@ -1405,9 +1500,16 @@
       <div class="collapsible-panel-head">
         <div>
           <h2>👤 Konto klienta i rejestracja</h2>
-          <small style="color:var(--muted);">Zapisz dane do szybszych zamówień i podglądaj swoje zamówienia w tej przeglądarce</small>
+          <small style="color:var(--muted);">Każdy gość ma swój osobny koszyk i historię zamówień po zalogowaniu</small>
         </div>
         <span class="pay-tag" id="accountStatusBadge">Gość</span>
+      </div>
+
+      <div class="brain-notice">
+        <span class="brain-icon" aria-hidden="true">🧠</span>
+        <div>
+          <strong>Wskazówka z mózgiem:</strong> Założenie konta nie jest konieczne do przejrzenia oferty, ale bardzo ułatwia serfowanie — trzyma Twój osobny koszyk (nie widać go u innych gości), zapisuje adres/Paczkomat i pozwala sprawdzać historię zamówień.
+        </div>
       </div>
 
       <div class="controls-grid">
@@ -1416,7 +1518,7 @@
           <input type="text" id="accName" placeholder="Np. Jan Kowalski" />
         </div>
         <div class="field">
-          <label for="accEmail">E-mail *</label>
+          <label for="accEmail">E-mail (klucz Twojego konta i koszyka) *</label>
           <input type="email" id="accEmail" placeholder="Np. jan.kowalski@email.pl" />
         </div>
         <div class="field">
@@ -1430,7 +1532,7 @@
       </div>
 
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-wood" onclick="saveClientAccount()">💾 Zarejestruj / Zapisz konto</button>
+        <button type="button" class="btn btn-wood" onclick="saveClientAccount()">💾 Zarejestruj / Zaloguj się</button>
         <button type="button" class="btn btn-ghost" onclick="fillOrderFromAccount()">⬇️ Wpisz dane do koszyka</button>
         <button type="button" class="btn btn-ghost" onclick="logoutClientAccount()">Wyloguj</button>
       </div>
@@ -1459,88 +1561,102 @@
       </div>
     </section>
 
-    <!-- KOSZYK I ZAMÓWIENIE -->
+    <!-- KOSZYK I ZAMÓWIENIE (OSOBNY DLA KAŻDEGO ZALOGOWANEGO GOŚCIA) -->
     <section class="studio-box" id="koszyk">
       <div class="collapsible-panel-head">
         <div>
           <h2>🛒 Koszyk i zamówienie</h2>
           <small style="color:var(--muted);">Wysyłka na <strong>prlzawiercie@gmail.com</strong> + Panel Wspólników + powiadomienie</small>
         </div>
-        <button type="button" class="btn btn-ghost" style="padding:6px 11px; font-size:0.78rem;" onclick="clearCart()">Wyczyść koszyk</button>
+        <button type="button" class="btn btn-ghost" id="clearCartBtn" style="padding:6px 11px; font-size:0.78rem;" onclick="clearCart()">Wyczyść koszyk</button>
       </div>
 
-      <div id="discountBanner" class="discount-banner">
-        🎉 Aktywny rabat <strong>-10%</strong> za misję w grze <strong>Wood Strike</strong> (kod: <code>PRL-WOOD10</code>).
-      </div>
-
-      <div id="cartItemsList" style="display:flex; flex-direction:column; gap:8px;"></div>
-
-      <div class="controls-grid">
-        <div class="field">
-          <label for="orderShippingSelect">Dostawa</label>
-          <select id="orderShippingSelect" onchange="renderCartAndTotals();">
-            <option value="Paczkomat InPost (17 zł)" data-ship="17">Paczkomat InPost (17 zł)</option>
-            <option value="Kurier (20 zł)" data-ship="20">Kurier (20 zł)</option>
-            <option value="Odbiór osobisty Zawiercie (0 zł)" data-ship="0">Odbiór osobisty Zawiercie (0 zł)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="clientName">Imię i nazwisko *</label>
-          <input type="text" id="clientName" placeholder="Np. Jan Kowalski" oninput="renderCartAndTotals();" />
-        </div>
-        <div class="field">
-          <label for="clientPhone">Telefon *</label>
-          <input type="text" id="clientPhone" placeholder="Np. 500 600 700" />
-        </div>
-        <div class="field">
-          <label for="clientEmail">E-mail</label>
-          <input type="email" id="clientEmail" placeholder="Np. jan.kowalski@email.pl" />
-        </div>
-        <div class="field">
-          <label for="clientAddress">Adres dostawy / kod paczkomatu</label>
-          <input type="text" id="clientAddress" placeholder="Np. Paczkomat ZAW01M lub ulica i miasto" />
-        </div>
-        <div class="field">
-          <label for="orderNotes">Uwagi do zamówienia</label>
-          <input type="text" id="orderNotes" placeholder="Np. grawer na odwrocie, termin odbioru..." />
+      <div id="cartGuestLockBox" class="brain-notice">
+        <span class="brain-icon" aria-hidden="true">🧠</span>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div>
+            <strong>Koszyk jest prywatny — widoczny tylko po zalogowaniu.</strong> Nie chcemy, żeby wszyscy goście widzieli cudzy koszyk. Założenie konta nie jest konieczne do przeglądania strony, ale ułatwia serfowanie, trzymanie własnego koszyka i sprawdzanie historii zamówień.
+          </div>
+          <div>
+            <button type="button" class="btn btn-wood" style="padding:7px 13px; font-size:0.82rem;" onclick="openMainSection('konto-klienta')">👤 Załóż konto / Zaloguj się</button>
+          </div>
         </div>
       </div>
 
-      <div class="payment-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <strong style="color:var(--wood-bright); font-size:0.95rem;">💳 Płatność (tryb testowy)</strong>
-          <span class="pay-tag">Przelew / BLIK / Odbiór</span>
+      <div id="cartLoggedInBody" style="display:none; flex-direction:column; gap:14px;">
+        <div id="discountBanner" class="discount-banner">
+          🎉 Aktywny rabat <strong>-10%</strong> za misję w grze <strong>Wood Strike</strong> (kod: <code>PRL-WOOD10</code>).
         </div>
-        <div class="payment-row">
-          <div><strong>Nr konta (test):</strong> <code style="color:var(--wood-bright);">00 0000 0000 0000 0000 0000 0000</code></div>
-          <button type="button" class="btn-copy" onclick="copyTextValue('00000000000000000000000000', this)">Kopiuj</button>
+
+        <div id="cartItemsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="orderShippingSelect">Dostawa</label>
+            <select id="orderShippingSelect" onchange="renderCartAndTotals();">
+              <option value="Paczkomat InPost (17 zł)" data-ship="17">Paczkomat InPost (17 zł)</option>
+              <option value="Kurier (20 zł)" data-ship="20">Kurier (20 zł)</option>
+              <option value="Odbiór osobisty Zawiercie (0 zł)" data-ship="0">Odbiór osobisty Zawiercie (0 zł)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="clientName">Imię i nazwisko *</label>
+            <input type="text" id="clientName" placeholder="Np. Jan Kowalski" oninput="renderCartAndTotals();" />
+          </div>
+          <div class="field">
+            <label for="clientPhone">Telefon *</label>
+            <input type="text" id="clientPhone" placeholder="Np. 500 600 700" />
+          </div>
+          <div class="field">
+            <label for="clientEmail">E-mail</label>
+            <input type="email" id="clientEmail" placeholder="Np. jan.kowalski@email.pl" />
+          </div>
+          <div class="field">
+            <label for="clientAddress">Adres dostawy / kod paczkomatu</label>
+            <input type="text" id="clientAddress" placeholder="Np. Paczkomat ZAW01M lub ulica i miasto" />
+          </div>
+          <div class="field">
+            <label for="orderNotes">Uwagi do zamówienia</label>
+            <input type="text" id="orderNotes" placeholder="Np. grawer na odwrocie, termin odbioru..." />
+          </div>
         </div>
-        <div class="payment-row">
-          <div><strong>BLIK na telefon (test):</strong> <code style="color:var(--wood-bright);">000 000 000</code></div>
-          <button type="button" class="btn-copy" onclick="copyTextValue('000000000', this)">Kopiuj</button>
+
+        <div class="payment-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="color:var(--wood-bright); font-size:0.95rem;">💳 Płatność (tryb testowy)</strong>
+            <span class="pay-tag">Przelew / BLIK / Odbiór</span>
+          </div>
+          <div class="payment-row">
+            <div><strong>Nr konta (test):</strong> <code style="color:var(--wood-bright);">00 0000 0000 0000 0000 0000 0000</code></div>
+            <button type="button" class="btn-copy" onclick="copyTextValue('00000000000000000000000000', this)">Kopiuj</button>
+          </div>
+          <div class="payment-row">
+            <div><strong>BLIK na telefon (test):</strong> <code style="color:var(--wood-bright);">000 000 000</code></div>
+            <button type="button" class="btn-copy" onclick="copyTextValue('000000000', this)">Kopiuj</button>
+          </div>
+          <div class="payment-row">
+            <div><strong>Tytuł przelewu:</strong> <span id="transferTitleText">Zamówienie PRL — uzupełnij imię i nazwisko</span></div>
+          </div>
         </div>
-        <div class="payment-row">
-          <div><strong>Tytuł przelewu:</strong> <span id="transferTitleText">Zamówienie PRL — uzupełnij imię i nazwisko</span></div>
+
+        <div class="legal-return-notice">
+          <strong>ℹ️ Zwroty i aktywacja e-maila:</strong> Wyroby personalizowane nie podlegają zwrotowi bez podania przyczyny (art. 38 pkt 3). Przy pierwszym użyciu FormSubmit kliknij link aktywacyjny wysłany na <strong>prlzawiercie@gmail.com</strong> (sprawdź też SPAM).
         </div>
+
+        <div id="cartSummaryBox" class="payment-row" style="font-size:0.95rem;"></div>
+        <div id="orderSubmitStatus" class="reg-status"></div>
+
+        <button type="button" class="btn primary-checkout-btn" onclick="submitCartOrder()">
+          ✅ Złóż zamówienie i wyślij na prlzawiercie@gmail.com (<span id="cartTotalBtn">0 zł</span>)
+        </button>
+
+        <form id="nativeFallbackForm" action="https://formsubmit.co/prlzawiercie@gmail.com" method="POST" target="_blank" style="display:none;">
+          <input type="hidden" name="_subject" id="nfSubject" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="Zamowienie" id="nfBody" />
+        </form>
       </div>
-
-      <div class="legal-return-notice">
-        <strong>ℹ️ Zwroty i aktywacja e-maila:</strong> Wyroby personalizowane nie podlegają zwrotowi bez podania przyczyny (art. 38 pkt 3). Przy pierwszym użyciu FormSubmit kliknij link aktywacyjny wysłany na <strong>prlzawiercie@gmail.com</strong> (sprawdź też SPAM).
-      </div>
-
-      <div id="cartSummaryBox" class="payment-row" style="font-size:0.95rem;"></div>
-      <div id="orderSubmitStatus" class="reg-status"></div>
-
-      <button type="button" class="btn primary-checkout-btn" onclick="submitCartOrder()">
-        ✅ Złóż zamówienie i wyślij na prlzawiercie@gmail.com (<span id="cartTotalBtn">0 zł</span>)
-      </button>
-
-      <form id="nativeFallbackForm" action="https://formsubmit.co/prlzawiercie@gmail.com" method="POST" target="_blank" style="display:none;">
-        <input type="hidden" name="_subject" id="nfSubject" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="Zamowienie" id="nfBody" />
-      </form>
     </section>
 
     <!-- WOOD STRIKE -->
@@ -1625,7 +1741,6 @@
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-wood" onclick="loadJitsiMeeting()">📹 Uruchom rozmowę tutaj</button>
-            <a href="https://meet.jit.si/PRL-Zawiercie-9997" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Otwórz Jitsi w nowej karcie ↗</a>
           </div>
           <iframe
             id="jitsiMeetingFrame"
@@ -1705,7 +1820,7 @@
       <div class="footer-links">
         <button type="button" class="footer-link-btn" onclick="toggleExtraSection('regulamin', true)">📜 Regulamin</button>
         <button type="button" class="footer-link-btn" onclick="toggleExtraSection('reklamacje', true)">🛠️ Reklamacje i zwroty</button>
-        <a href="Katalog.pdf" target="_blank" rel="noopener noreferrer" class="footer-link-btn">📄 Katalog PDF</a>
+        <a href="Katalog.pdf" download="Katalog.pdf" class="footer-link-btn">📄 Katalog PDF</a>
         <button type="button" class="footer-link-btn" onclick="openMainSection('konto-klienta')">👤 Konto</button>
         <button type="button" class="footer-link-btn" onclick="openMainSection('aplikacja')">📱 Aplikacja</button>
       </div>
@@ -1724,13 +1839,14 @@
       <strong>prlzawiercie@gmail.com</strong>
     </div>
     <div class="sticky-btns">
-      <button type="button" class="btn btn-wood" onclick="openMainSection('koszyk')">🛒 Koszyk (<span id="stickyCartCount">0</span>)</button>
+      <button type="button" class="btn btn-wood" onclick="openMainSection('koszyk')">🛒 Koszyk (<span id="stickyCartCount">🔒</span>)</button>
       <a class="btn btn-mail" href="mailto:prlzawiercie@gmail.com">E-mail</a>
     </div>
   </div>
 
   <script>
     const EMAIL = "prlzawiercie@gmail.com";
+    const ACC_KEY = "prl_client_account_v1";
     const teamBus = ("BroadcastChannel" in window) ? new BroadcastChannel("prl_team_alerts_v1") : null;
 
     function safeReadJSON(key, fallback) {
@@ -1747,6 +1863,39 @@
     function safeWriteJSON(key, value) {
       try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {}
     }
+
+    function getLoggedInAccount() {
+      const acc = safeReadJSON(ACC_KEY, null);
+      if (acc && String(acc.email || "").trim()) return acc;
+      return null;
+    }
+
+    function cartStorageKeyForAccount(acc) {
+      if (!acc || !acc.email) return null;
+      return "prl_cart_v1_" + String(acc.email).trim().toLowerCase();
+    }
+
+    function showToast(title, body) {
+      const toast = document.getElementById("liveToastBanner");
+      if (!toast) return;
+      toast.innerHTML = `<strong style="color:var(--wood-bright);">${title}</strong><div style="margin-top:3px;color:var(--muted);">${body}</div>`;
+      toast.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { toast.style.display = "none"; }, 5000);
+    }
+
+    // GDZIE NAS ZNAJDZIESZ? (BEZ NOWYCH KART)
+    window.switchWhereTab = function (tab) {
+      document.getElementById("whereTabUpcomingBtn").classList.toggle("active", tab === "upcoming");
+      document.getElementById("whereTabPastBtn").classList.toggle("active", tab === "past");
+      document.getElementById("whereTabBaseBtn").classList.toggle("active", tab === "base");
+      document.getElementById("wherePanelUpcoming").style.display = tab === "upcoming" ? "grid" : "none";
+      document.getElementById("wherePanelPast").style.display = tab === "past" ? "grid" : "none";
+      document.getElementById("wherePanelBase").style.display = tab === "base" ? "flex" : "none";
+    };
+    window.openWhereSection = function () {
+      document.getElementById("gdzie-nas-znajdziesz")?.scrollIntoView({ behavior: "smooth" });
+    };
 
     // LICZNIK WYŚWIETLEŃ
     function initViewCounter() {
@@ -1821,13 +1970,7 @@
 
     function notifyAllPartners(title, body) {
       playAlertBeep();
-      const toast = document.getElementById("liveToastBanner");
-      if (toast) {
-        toast.innerHTML = `<strong style="color:var(--wood-bright);">${title}</strong><div style="margin-top:3px;color:var(--muted);">${body}</div>`;
-        toast.style.display = "block";
-        clearTimeout(window.__toastTimer);
-        window.__toastTimer = setTimeout(() => { toast.style.display = "none"; }, 5500);
-      }
+      showToast(title, body);
       if (teamBus) teamBus.postMessage({ type: "alert", title, body, ts: Date.now() });
       if ("Notification" in window && Notification.permission === "granted") {
         try { new Notification(title, { body }); } catch (_) {}
@@ -1842,12 +1985,7 @@
     if (teamBus) {
       teamBus.onmessage = ev => {
         if (ev.data && ev.data.type === "alert") {
-          const toast = document.getElementById("liveToastBanner");
-          if (toast) {
-            toast.innerHTML = `<strong style="color:var(--wood-bright);">${ev.data.title}</strong><div style="margin-top:3px;color:var(--muted);">${ev.data.body}</div>`;
-            toast.style.display = "block";
-            setTimeout(() => { toast.style.display = "none"; }, 5500);
-          }
+          showToast(ev.data.title, ev.data.body);
           if (typeof window.renderPartnerOrders === "function") window.renderPartnerOrders();
         }
       };
@@ -1896,13 +2034,20 @@
         embed: "https://drive.google.com/embeddedfolderview?id=12sD64AIuuVkF-NrPg6Wl2KHC_rzWY4VA&hl=pl#grid"
       }
     ];
+    let currentDriveIdx = 0;
 
     window.switchDriveFolder = function (idx) {
-      const f = DRIVE_FOLDERS[idx] || DRIVE_FOLDERS[0];
-      document.getElementById("driveTab1Btn").classList.toggle("active", idx === 0);
-      document.getElementById("driveTab2Btn").classList.toggle("active", idx === 1);
-      document.getElementById("driveFolderExternal").href = f.url;
+      currentDriveIdx = idx === 1 ? 1 : 0;
+      const f = DRIVE_FOLDERS[currentDriveIdx];
+      document.getElementById("driveTab1Btn").classList.toggle("active", currentDriveIdx === 0);
+      document.getElementById("driveTab2Btn").classList.toggle("active", currentDriveIdx === 1);
       document.getElementById("driveFolderIframe").src = f.embed;
+    };
+
+    window.copyDriveLink = function () {
+      const url = (DRIVE_FOLDERS[currentDriveIdx] || DRIVE_FOLDERS[0]).url;
+      if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+      showToast("Galeria PRL", "Skopiowano link do folderu na Dysku Google.");
     };
 
     window.openGallerySection = function () {
@@ -1916,9 +2061,22 @@
     try { discountUnlocked = localStorage.getItem("prl_wood_strike_discount") === "1"; } catch (_) {}
     let activeLayer = "text";
     const layers = { text: { x: 50, y: 65, scale: 85, rot: 0 }, photo: { x: 50, y: 34, scale: 100, rot: 0 } };
-    let cart = safeReadJSON("prl_cart_v1", []);
-    if (!Array.isArray(cart)) cart = [];
-    function saveCart() { safeWriteJSON("prl_cart_v1", cart); renderCartAndTotals(); }
+
+    function readUserCart() {
+      const acc = getLoggedInAccount();
+      const key = cartStorageKeyForAccount(acc);
+      if (!key) return [];
+      const data = safeReadJSON(key, []);
+      return Array.isArray(data) ? data : [];
+    }
+
+    function writeUserCart(items) {
+      const acc = getLoggedInAccount();
+      const key = cartStorageKeyForAccount(acc);
+      if (!key) return;
+      safeWriteJSON(key, items);
+      renderCartAndTotals();
+    }
 
     function renderFilters() {
       const cats = ["Wszystkie", ...new Set(ITEMS.map(i => i.category))];
@@ -2087,11 +2245,10 @@
     });
 
     // KONTO KLIENTA I REJESTRACJA
-    const ACC_KEY = "prl_client_account_v1";
     function renderAccountUI() {
-      const acc = safeReadJSON(ACC_KEY, null);
+      const acc = getLoggedInAccount();
       const badge = document.getElementById("accountStatusBadge");
-      if (acc && acc.email) {
+      if (acc) {
         badge.textContent = acc.name || acc.email;
         document.getElementById("accName").value = acc.name || "";
         document.getElementById("accEmail").value = acc.email || "";
@@ -2102,21 +2259,30 @@
       }
       const orders = safeReadJSON("prl_orders_local_v1", []);
       const hist = document.getElementById("clientOrdersHistory");
-      const mine = acc && acc.email ? orders.filter(o => String(o.client || "").toLowerCase().includes(acc.email.toLowerCase())) : orders.slice(0, 3);
-      hist.innerHTML = mine.length ? mine.map(o => `<div class="client-order-card"><div><strong style="color:var(--wood-bright);">${o.code}</strong> — ${o.item}</div><span class="pay-tag">${o.status}</span></div>`).join("") : '<div class="payment-row" style="color:var(--muted);">Brak zapisanych zamówień na koncie.</div>';
+      if (!acc) {
+        hist.innerHTML = '<div class="payment-row" style="color:var(--muted);">🧠 Zaloguj się, aby zobaczyć swoją historię zamówień.</div>';
+      } else {
+        const mine = orders.filter(o => String(o.email || o.client || "").toLowerCase().includes(acc.email.toLowerCase()));
+        hist.innerHTML = mine.length ? mine.map(o => `<div class="client-order-card"><div><strong style="color:var(--wood-bright);">${o.code}</strong> — ${o.item}</div><span class="pay-tag">${o.status}</span></div>`).join("") : '<div class="payment-row" style="color:var(--muted);">Brak zapisanych zamówień na tym koncie.</div>';
+      }
+      renderCartAndTotals();
     }
     window.saveClientAccount = () => {
       const name = document.getElementById("accName").value.trim(), email = document.getElementById("accEmail").value.trim();
       const phone = document.getElementById("accPhone").value.trim(), address = document.getElementById("accAddress").value.trim();
       const msg = document.getElementById("accountStatusMsg");
       if (!name || !email) { msg.className = "reg-status error"; msg.style.display = "block"; msg.textContent = "Podaj imię, nazwisko oraz e-mail."; return; }
-      safeWriteJSON(ACC_KEY, { name, email, phone, address });
-      msg.className = "reg-status"; msg.style.display = "block"; msg.textContent = `✅ Konto zapisane dla ${name} (${email}).`;
+      safeWriteJSON(ACC_KEY, { name, email: email.toLowerCase(), phone, address });
+      document.getElementById("clientName").value = name;
+      document.getElementById("clientEmail").value = email.toLowerCase();
+      document.getElementById("clientPhone").value = phone;
+      document.getElementById("clientAddress").value = address;
+      msg.className = "reg-status"; msg.style.display = "block"; msg.textContent = `✅ Zalogowano jako ${name} (${email.toLowerCase()}). Twój osobny koszyk jest gotowy.`;
       renderAccountUI();
     };
     window.fillOrderFromAccount = () => {
-      const acc = safeReadJSON(ACC_KEY, null);
-      if (!acc) return;
+      const acc = getLoggedInAccount();
+      if (!acc) { openMainSection("konto-klienta"); return; }
       document.getElementById("clientName").value = acc.name || "";
       document.getElementById("clientEmail").value = acc.email || "";
       document.getElementById("clientPhone").value = acc.phone || "";
@@ -2128,36 +2294,84 @@
       try { localStorage.removeItem(ACC_KEY); } catch (_) {}
       ["accName","accEmail","accPhone","accAddress"].forEach(id => document.getElementById(id).value = "");
       const msg = document.getElementById("accountStatusMsg");
-      msg.className = "reg-status"; msg.style.display = "block"; msg.textContent = "Wylogowano.";
+      msg.className = "reg-status"; msg.style.display = "block"; msg.textContent = "Wylogowano — Twój koszyk został bezpiecznie ukryty przed innymi gośćmi.";
       renderAccountUI();
     };
 
-    // KOSZYK + WYSYŁKA NA prlzawiercie@gmail.com
-    window.addCatalogItemToCart = id => { const it = ITEMS.find(x => x.id === id); if (!it) return; const ex = cart.find(c => c.id === it.id && !c.custom); if (ex) ex.qty++; else cart.push({ id: it.id, title: it.title, priceNum: it.priceNum, qty: 1, custom: false, note: "" }); saveCart(); };
-    window.addCurrentDesignToCart = () => { const it = ITEMS.find(x => x.shape === currentShape) || ITEMS[0]; const txt = (document.getElementById("engraverTextArea").value || "").trim().replace(/\s+/g, " "); cart.push({ id: it.id+"-"+Date.now(), title: it.title+" (projekt własny)", priceNum: it.priceNum, qty: 1, custom: true, note: `Tekst: "${txt.slice(0, 180)}"` }); saveCart(); document.getElementById("koszyk").scrollIntoView({ behavior: "smooth" }); };
-    window.changeCartQty = (i, d) => { if (!cart[i]) return; cart[i].qty += d; if (cart[i].qty <= 0) cart.splice(i, 1); saveCart(); };
-    window.removeCartItem = i => { cart.splice(i, 1); saveCart(); };
-    window.clearCart = () => { cart = []; saveCart(); };
+    // KOSZYK — TYLKO DLA ZALOGOWANEGO GOŚCIA
+    function requireAccountForCart() {
+      const acc = getLoggedInAccount();
+      if (acc) return acc;
+      showToast("🧠 Osobny koszyk", "Załóż konto lub zaloguj się, aby dodawać produkty do swojego koszyka.");
+      openMainSection("konto-klienta");
+      return null;
+    }
+
+    window.addCatalogItemToCart = id => {
+      const acc = requireAccountForCart(); if (!acc) return;
+      const it = ITEMS.find(x => x.id === id); if (!it) return;
+      const cart = readUserCart();
+      const ex = cart.find(c => c.id === it.id && !c.custom);
+      if (ex) ex.qty++; else cart.push({ id: it.id, title: it.title, priceNum: it.priceNum, qty: 1, custom: false, note: "" });
+      writeUserCart(cart);
+      showToast("Koszyk", `Dodano: ${it.title}`);
+    };
+    window.addCurrentDesignToCart = () => {
+      const acc = requireAccountForCart(); if (!acc) return;
+      const it = ITEMS.find(x => x.shape === currentShape) || ITEMS[0];
+      const txt = (document.getElementById("engraverTextArea").value || "").trim().replace(/\s+/g, " ");
+      const cart = readUserCart();
+      cart.push({ id: it.id+"-"+Date.now(), title: it.title+" (projekt własny)", priceNum: it.priceNum, qty: 1, custom: true, note: `Tekst: "${txt.slice(0, 180)}"` });
+      writeUserCart(cart);
+      document.getElementById("koszyk").scrollIntoView({ behavior: "smooth" });
+    };
+    window.changeCartQty = (i, d) => { const cart = readUserCart(); if (!cart[i]) return; cart[i].qty += d; if (cart[i].qty <= 0) cart.splice(i, 1); writeUserCart(cart); };
+    window.removeCartItem = i => { const cart = readUserCart(); cart.splice(i, 1); writeUserCart(cart); };
+    window.clearCart = () => { if (!getLoggedInAccount()) return; writeUserCart([]); };
 
     function renderCartAndTotals() {
+      const acc = getLoggedInAccount();
+      const lockBox = document.getElementById("cartGuestLockBox");
+      const bodyBox = document.getElementById("cartLoggedInBody");
+      const clearBtn = document.getElementById("clearCartBtn");
+
+      if (!acc) {
+        lockBox.style.display = "flex";
+        bodyBox.style.display = "none";
+        if (clearBtn) clearBtn.style.display = "none";
+        document.getElementById("topCartCount").textContent = "🔒";
+        document.getElementById("stickyCartCount").textContent = "🔒";
+        return;
+      }
+
+      lockBox.style.display = "none";
+      bodyBox.style.display = "flex";
+      if (clearBtn) clearBtn.style.display = "inline-flex";
+
+      const cart = readUserCart();
       const list = document.getElementById("cartItemsList");
       const qty = cart.reduce((s, c) => s + c.qty, 0);
       document.getElementById("topCartCount").textContent = String(qty);
       document.getElementById("stickyCartCount").textContent = String(qty);
-      list.innerHTML = cart.length ? cart.map((c, i) => `<div class="cart-item-row"><div><strong style="color:var(--wood-bright);">${c.title}</strong>${c.note?`<div style="font-size:0.78rem;color:var(--muted);">${c.note}</div>`:""}<div style="font-size:0.84rem;">${c.priceNum} zł / szt.</div></div><div class="qty-box"><button type="button" class="qty-btn" onclick="changeCartQty(${i},-1)">-</button><strong style="min-width:22px;text-align:center;">${c.qty}</strong><button type="button" class="qty-btn" onclick="changeCartQty(${i},1)">+</button><button type="button" class="btn btn-ghost" style="padding:4px 9px;font-size:0.76rem;" onclick="removeCartItem(${i})">Usuń</button></div></div>`).join("") : '<div class="payment-row" style="color:var(--muted);">Koszyk jest pusty.</div>';
+      list.innerHTML = cart.length ? cart.map((c, i) => `<div class="cart-item-row"><div><strong style="color:var(--wood-bright);">${c.title}</strong>${c.note?`<div style="font-size:0.78rem;color:var(--muted);">${c.note}</div>`:""}<div style="font-size:0.84rem;">${c.priceNum} zł / szt.</div></div><div class="qty-box"><button type="button" class="qty-btn" onclick="changeCartQty(${i},-1)">-</button><strong style="min-width:22px;text-align:center;">${c.qty}</strong><button type="button" class="qty-btn" onclick="changeCartQty(${i},1)">+</button><button type="button" class="btn btn-ghost" style="padding:4px 9px;font-size:0.76rem;" onclick="removeCartItem(${i})">Usuń</button></div></div>`).join("") : '<div class="payment-row" style="color:var(--muted);">Twój koszyk jest pusty.</div>';
       const sub = cart.reduce((s, c) => s + c.priceNum * c.qty, 0), disc = discountUnlocked ? Math.round(sub * 0.1) : 0;
       const sel = document.getElementById("orderShippingSelect"), ship = Number(sel.options[sel.selectedIndex]?.dataset?.ship || 0), total = sub - disc + ship;
       document.getElementById("discountBanner").style.display = discountUnlocked ? "block" : "none";
       document.getElementById("cartTotalBtn").textContent = `${total} zł`;
       document.getElementById("cartSummaryBox").innerHTML = `<div>Produkty: <strong>${sub} zł</strong>${disc?` • Rabat -10%: <strong style="color:#6ce09d;">-${disc} zł</strong>`:""} • Dostawa: <strong>${ship} zł</strong></div><div style="font-size:1.05rem;color:var(--wood-bright);">Razem: <strong>${total} zł</strong></div>`;
-      const name = document.getElementById("clientName").value.trim();
+      const name = document.getElementById("clientName").value.trim() || acc.name || "";
       document.getElementById("transferTitleText").textContent = name ? `Zamówienie PRL — ${name}` : "Zamówienie PRL — uzupełnij imię i nazwisko";
     }
 
     window.submitCartOrder = function () {
+      const acc = requireAccountForCart(); if (!acc) return;
+      const cart = readUserCart();
       const st = document.getElementById("orderSubmitStatus");
-      const name = document.getElementById("clientName").value.trim(), phone = document.getElementById("clientPhone").value.trim();
-      const email = document.getElementById("clientEmail").value.trim(), address = document.getElementById("clientAddress").value.trim(), notes = document.getElementById("orderNotes").value.trim();
+      const name = document.getElementById("clientName").value.trim() || acc.name || "";
+      const phone = document.getElementById("clientPhone").value.trim() || acc.phone || "";
+      const email = (document.getElementById("clientEmail").value.trim() || acc.email || "").toLowerCase();
+      const address = document.getElementById("clientAddress").value.trim() || acc.address || "";
+      const notes = document.getElementById("orderNotes").value.trim();
       const ship = document.getElementById("orderShippingSelect").value;
       if (!cart.length || !name || !phone) { st.className = "reg-status error"; st.style.display = "block"; st.textContent = "Dodaj produkt do koszyka oraz wpisz imię, nazwisko i telefon."; return; }
 
@@ -2167,7 +2381,7 @@
       const shipCost = Number(document.getElementById("orderShippingSelect").options[document.getElementById("orderShippingSelect").selectedIndex]?.dataset?.ship || 0), total = sub - disc + shipCost;
 
       const orders = safeReadJSON("prl_orders_local_v1", []);
-      orders.unshift({ code, client: `${name} (${phone}${email?", "+email:""})`, item: `${cart.length} poz. — ${total} zł`, note: `Dostawa: ${ship} | Adres: ${address||"-"}\n${itemsText}\nUwagi: ${notes||"-"}`, status: "Nowe" });
+      orders.unshift({ code, email, client: `${name} (${phone}${email?", "+email:""})`, item: `${cart.length} poz. — ${total} zł`, note: `Dostawa: ${ship} | Adres: ${address||"-"}\n${itemsText}\nUwagi: ${notes||"-"}`, status: "Nowe" });
       safeWriteJSON("prl_orders_local_v1", orders.slice(0, 100));
       renderAccountUI();
       if (typeof window.renderPartnerOrders === "function") window.renderPartnerOrders();
@@ -2269,7 +2483,6 @@
     syncSlidersFromLayer();
     drawEngraver();
     renderAccountUI();
-    renderCartAndTotals();
     initViewCounter();
     initWelcomeJoke();
   </script>
