@@ -449,47 +449,83 @@
       box-shadow: 0 8px 22px rgba(200, 138, 75, 0.28);
     }
 
-    /* DYSK GOOGLE GALERIA */
-    .drive-embed-shell {
+    /* GALERIA DYSK — INLINE BEZ NOWYCH KART */
+    .drive-cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .drive-viewer-panel {
       background: #14100d;
       border: 1px solid var(--wood);
       border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .drive-embed-shell iframe {
-      width: 100%;
-      height: 540px;
-      border: 0;
-      display: block;
-      background: #f7f1ea;
-    }
-
-    .drive-fallback-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 10px;
       padding: 12px;
-      background: #181310;
-    }
-
-    .drive-tile {
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--surface-2);
       display: flex;
       flex-direction: column;
+      gap: 12px;
     }
 
-    .drive-tile img {
+    .drive-inline-stage {
+      background: #0d0a08;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drive-inline-stage img {
       width: 100%;
-      height: 140px;
+      max-height: 440px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #17120f;
+      display: block;
+    }
+
+    .drive-thumbs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 10px;
+    }
+
+    .drive-thumb-card {
+      background: var(--surface-2);
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .drive-thumb-card:hover,
+    .drive-thumb-card.active {
+      border-color: var(--wood-bright);
+      transform: translateY(-2px);
+    }
+
+    .drive-thumb-card img {
+      width: 100%;
+      height: 125px;
       object-fit: cover;
       display: block;
     }
 
-    /* KOMIKS JAKUBA + OCZY */
+    .drive-thumb-label {
+      padding: 7px 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* KOMIKS JAKUBA + OCZY + ZDJĘCIE */
     .comic-stage {
       background: #14100d;
       border: 1px solid var(--wood);
@@ -546,6 +582,38 @@
       transform: translate(-50%, -50%);
     }
 
+    .comic-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    @media (min-width: 700px) {
+      .comic-grid { grid-template-columns: 220px 1fr; }
+    }
+
+    .comic-jakub-photo-box {
+      border: 3px solid #1c1510;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #241d19;
+      aspect-ratio: 4 / 3;
+    }
+
+    .comic-jakub-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .comic-jakub-photo-box:hover img,
+    .comic-jakub-photo-box.funny-spin img {
+      animation: radkowskiFunnyHover 0.65s ease-in-out infinite alternate;
+    }
+
     .comic-panel {
       background: #f4eadb;
       color: #1c1510;
@@ -553,7 +621,6 @@
       border-radius: 12px;
       padding: 16px;
       position: relative;
-      transition: transform 0.25s ease;
     }
 
     .comic-panel.funny-gag {
@@ -599,7 +666,7 @@
     }
 
     .team-photo-wrap {
-      height: 220px;
+      height: 225px;
       background: #120e0b;
       overflow: hidden;
       position: relative;
@@ -617,7 +684,7 @@
     .team-card.mateusz:hover { border-color: #d7c7b2; }
     .team-card.mateusz:hover .team-photo-wrap img {
       transform: scale(1.03);
-      filter: contrast(1.22) saturate(0.45) brightness(0.92);
+      filter: contrast(1.25) saturate(0.4) brightness(0.9);
     }
 
     /* Jakub Radkowski: śmieszna */
@@ -641,11 +708,7 @@
     .team-body { padding: 13px; display: flex; flex-direction: column; gap: 6px; }
     .team-role { font-size: 0.75rem; text-transform: uppercase; color: var(--wood); font-weight: 800; }
 
-    .history-timeline {
-      display: grid;
-      gap: 10px;
-    }
-
+    .history-timeline { display: grid; gap: 10px; }
     .history-item {
       background: var(--surface-2);
       border-left: 4px solid var(--wood);
@@ -718,16 +781,6 @@
       padding: 11px 13px;
       font-size: 0.83rem;
       color: #ffe2c8;
-      line-height: 1.5;
-    }
-
-    .apk-warning-box {
-      background: rgba(217, 107, 39, 0.16);
-      border: 1.5px solid var(--warn);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.84rem;
-      color: #ffe7d1;
       line-height: 1.5;
     }
 
@@ -893,7 +946,7 @@
         </div>
         <div style="font-size:0.8rem; color:var(--muted); text-align:right;">
           Kontakt bezpośredni:<br />
-          <strong style="color:var(--wood-bright);">prtlzawiercie@gmail.com</strong>
+          <strong style="color:var(--wood-bright);">prlzawiercie@gmail.com</strong>
         </div>
       </div>
 
@@ -919,7 +972,7 @@
       </div>
       <div class="lead-time-item">
         <span>📧</span>
-        <div><strong>Zamówienia:</strong> idą na <strong>prtlzawiercie@gmail.com</strong> + Panel Wspólników + alert dla ekipy.</div>
+        <div><strong>Zamówienia:</strong> idą na <strong>prlzawiercie@gmail.com</strong> + Panel Wspólników + alert dla ekipy.</div>
       </div>
     </div>
 
@@ -1059,35 +1112,59 @@
       </div>
     </section>
 
-    <!-- GALERIA Z DYSKU GOOGLE (BEZ REPOZYTORIUM) -->
+    <!-- GALERIA DYSK — KLIKASZ STATUETKA I WIDZISZ FOTY NA STRONIE -->
     <section class="reg-section" id="galeria">
       <div class="collapsible-panel-head">
         <div>
-          <h2>📁 Galeria gotowych prac — Dysk Google</h2>
-          <small style="color:var(--muted);">Folder: <code>11AXUo1o89QzgabgLec4lyhuuWZXKIgTW?hl=pl</code></small>
+          <h2>📁 Galeria Dysk — podgląd na stronie</h2>
+          <small style="color:var(--muted);">Folder: <code>11AXUo1o89QzgabgLec4lyhuuWZXKIgTW</code> — kliknij kategorię, aby zobaczyć zdjęcia bez nowej karty</small>
         </div>
-        <a class="btn btn-wood" href="https://drive.google.com/drive/folders/11AXUo1o89QzgabgLec4lyhuuWZXKIgTW?hl=pl" target="_blank" rel="noopener noreferrer">
-          Otwórz folder w Dysk Google ↗
-        </a>
       </div>
 
-      <div class="drive-embed-shell">
-        <iframe
-          src="https://drive.google.com/embeddedfolderview?id=11AXUo1o89QzgabgLec4lyhuuWZXKIgTW&hl=pl#grid"
-          title="Galeria gotowych prac PRL — Dysk Google"
-          loading="lazy"></iframe>
+      <div class="drive-cat-bar" id="driveCatBar">
+        <button type="button" class="chip active" data-dcat="Wszystkie" onclick="selectDriveCategory('Wszystkie', this)">Wszystkie</button>
+        <button type="button" class="chip" data-dcat="Statuetka" onclick="selectDriveCategory('Statuetka', this)">🏆 Statuetka</button>
+        <button type="button" class="chip" data-dcat="Tablica" onclick="selectDriveCategory('Tablica', this)">🪵 Tablica</button>
+        <button type="button" class="chip" data-dcat="Skrzynka" onclick="selectDriveCategory('Skrzynka', this)">📦 Skrzynka</button>
+        <button type="button" class="chip" data-dcat="Bombka" onclick="selectDriveCategory('Bombka', this)">🎄 Bombka</button>
+        <button type="button" class="chip" data-dcat="Książka" onclick="selectDriveCategory('Książka', this)">📖 Książka</button>
       </div>
-      <small style="color:var(--muted);">
-        Uwaga: jeśli Dysk Google zablokuje podgląd w ramce (np. przez uprawnienia folderu), użyj przycisku „Otwórz folder w Dysk Google ↗”.
-      </small>
+
+      <div class="drive-viewer-panel">
+        <div class="drive-inline-stage">
+          <img id="driveActiveImg" src="" alt="Wybrane zdjęcie z galerii" />
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div>
+              <strong id="driveActiveTitle" style="color:var(--wood-bright);">Statuetka — podgląd</strong>
+              <div id="driveActiveSource" style="font-size:0.78rem; color:var(--muted);"></div>
+            </div>
+            <button type="button" class="btn btn-wood" style="padding:7px 12px; font-size:0.8rem;" onclick="useActiveDriveInCustomizer()">
+              ✏️ Wrzuć tę bazę do kreatora
+            </button>
+          </div>
+        </div>
+
+        <div class="drive-thumbs-grid" id="driveThumbsGrid"></div>
+
+        <details style="background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:10px;">
+          <summary style="cursor:pointer; font-size:0.82rem; color:var(--wood-bright); font-weight:700;">
+            Podgląd surowego folderu Dysku Google (embeddedfolderview)
+          </summary>
+          <iframe
+            src="https://drive.google.com/embeddedfolderview?id=11AXUo1o89QzgabgLec4lyhuuWZXKIgTW&hl=pl#grid"
+            title="Folder Dysk Google PRL"
+            loading="lazy"
+            style="width:100%; height:360px; border:0; border-radius:8px; margin-top:8px; background:#f7f1ea;"></iframe>
+        </details>
+      </div>
     </section>
 
-    <!-- KOMIKS JAKUBA + OCZY + ŚMIESZNE AKCJE -->
+    <!-- KOMIKS JAKUBA + OCZY + ZDJĘCIE Z ANIMACJĄ ŚMIESZNĄ -->
     <section class="reg-section" id="komiks-jakuba">
       <div class="collapsible-panel-head">
         <div>
-          <h2>😂 Komiks Jakuba (żywe oczy + żart)</h2>
-          <small style="color:var(--muted);">Oczy śledzą kursor/dotyk — kliknij „Zrób coś śmiesznego” albo przełącz planszę</small>
+          <h2>😂 Komiks Jakuba (żywe oczy + zdjęcie + żart)</h2>
+          <small style="color:var(--muted);">Oczy śledzą kursor/dotyk — kliknij „Zrób coś śmiesznego”</small>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button type="button" class="btn btn-ghost" onclick="prevComicStrip()">⬅️ Poprzedni</button>
@@ -1111,10 +1188,15 @@
           <span class="pay-tag" id="comicCounterTag">Plansza 1 / 3</span>
         </div>
 
-        <div class="comic-panel" id="comicPanel">
-          <div class="comic-bubble" id="comicBubble">„Prezes mówi: nie podajemy czasu realizacji. A ja mówię: laser i tak wypali, jak się nagrzeje!”</div>
-          <div id="comicCaption" style="font-size:0.88rem; color:#3b291d;">
-            <strong>Kadr:</strong> Jakub Radkowski w Zawierciu odpala grawerkę, a na ekranie wpada kolejne zamówienie na <em>Kowalski 14</em>.
+        <div class="comic-grid">
+          <div class="comic-jakub-photo-box" id="comicJakubPhotoBox">
+            <img id="comicJakubImg" src="jakub-radkowski.jpg" alt="Jakub Radkowski w komiksie" />
+          </div>
+          <div class="comic-panel" id="comicPanel">
+            <div class="comic-bubble" id="comicBubble">„Prezes mówi: nie podajemy czasu realizacji. A ja mówię: laser i tak wypali, jak się nagrzeje!”</div>
+            <div id="comicCaption" style="font-size:0.88rem; color:#3b291d;">
+              <strong>Kadr:</strong> Jakub Radkowski w Zawierciu odpala grawerkę, a na ekranie wpada kolejne zamówienie na <em>Kowalski 14</em>.
+            </div>
           </div>
         </div>
       </div>
@@ -1132,7 +1214,7 @@
       <div class="team-grid">
         <article class="team-card mateusz">
           <div class="team-photo-wrap">
-            <img src="mateusz.jpg" alt="Mateusz Piechowicz" onerror="this.src='https://placehold.co/480x360/241d19/e3a765?text=Mateusz+Piechowicz'" />
+            <img id="teamImgMateusz" src="mateusz.jpg" alt="Mateusz Piechowicz" />
           </div>
           <div class="team-body">
             <span class="team-role">Wspólnik • Animacja: poważna</span>
@@ -1143,7 +1225,7 @@
 
         <article class="team-card radkowski">
           <div class="team-photo-wrap">
-            <img src="jakub-radkowski.jpg" alt="Jakub Radkowski" onerror="this.src='https://placehold.co/480x360/241d19/e3a765?text=Jakub+Radkowski'" />
+            <img id="teamImgRadkowski" src="jakub-radkowski.jpg" alt="Jakub Radkowski" />
           </div>
           <div class="team-body">
             <span class="team-role">Wspólnik • Animacja: śmieszna</span>
@@ -1154,7 +1236,7 @@
 
         <article class="team-card leks">
           <div class="team-photo-wrap">
-            <img src="jakub-leks.jpg" alt="Jakub Leks" onerror="this.src='https://placehold.co/480x360/241d19/e3a765?text=Jakub+Leks'" />
+            <img id="teamImgLeks" src="jakub-leks.jpg" alt="Jakub Leks" />
           </div>
           <div class="team-body">
             <span class="team-role">Wspólnik • Animacja: stonowana</span>
@@ -1180,12 +1262,12 @@
       </div>
     </section>
 
-    <!-- KOSZYK I ZAMÓWIENIE -> prtlzawiercie@gmail.com -->
+    <!-- KOSZYK I ZAMÓWIENIE -> prlzawiercie@gmail.com -->
     <section class="studio-box" id="koszyk">
       <div class="collapsible-panel-head">
         <div>
           <h2>🛒 Koszyk i zamówienie</h2>
-          <small style="color:var(--muted);">Wysyłka na <strong>prtlzawiercie@gmail.com</strong> + Panel Wspólników + powiadomienie</small>
+          <small style="color:var(--muted);">Wysyłka na <strong>prlzawiercie@gmail.com</strong> + Panel Wspólników + powiadomienie</small>
         </div>
         <button type="button" class="btn btn-ghost" style="padding:6px 11px; font-size:0.78rem;" onclick="clearCart()">Wyczyść koszyk</button>
       </div>
@@ -1242,18 +1324,17 @@
       </div>
 
       <div class="legal-return-notice">
-        <strong>ℹ️ Zwroty i aktywacja e-maila:</strong> Wyroby personalizowane nie podlegają zwrotowi bez podania przyczyny (art. 38 pkt 3). Przy pierwszym użyciu FormSubmit kliknij link aktywacyjny wysłany na <strong>prtlzawiercie@gmail.com</strong> (sprawdź też SPAM).
+        <strong>ℹ️ Zwroty i aktywacja e-maila:</strong> Wyroby personalizowane nie podlegają zwrotowi bez podania przyczyny (art. 38 pkt 3). Przy pierwszym użyciu FormSubmit kliknij link aktywacyjny wysłany na <strong>prlzawiercie@gmail.com</strong> (sprawdź też SPAM).
       </div>
 
       <div id="cartSummaryBox" class="payment-row" style="font-size:0.95rem;"></div>
       <div id="orderSubmitStatus" class="reg-status"></div>
 
       <button type="button" class="btn primary-checkout-btn" onclick="submitCartOrder()">
-        ✅ Złóż zamówienie i wyślij na prtlzawiercie@gmail.com (<span id="cartTotalBtn">0 zł</span>)
+        ✅ Złóż zamówienie i wyślij na prlzawiercie@gmail.com (<span id="cartTotalBtn">0 zł</span>)
       </button>
 
-      <!-- Ukryty formularz natywny jako dodatkowy fallback -->
-      <form id="nativeFallbackForm" action="https://formsubmit.co/prtlzawiercie@gmail.com" method="POST" target="_blank" style="display:none;">
+      <form id="nativeFallbackForm" action="https://formsubmit.co/prlzawiercie@gmail.com" method="POST" target="_blank" style="display:none;">
         <input type="hidden" name="_subject" id="nfSubject" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_captcha" value="false" />
@@ -1390,16 +1471,16 @@
   <div class="sticky-bar">
     <div class="sticky-info">
       Czas realizacji: Nie podajemy — Prezes Zabronił :D
-      <strong>prtlzawiercie@gmail.com</strong>
+      <strong>prlzawiercie@gmail.com</strong>
     </div>
     <div class="sticky-btns">
       <button type="button" class="btn btn-wood" onclick="openMainSection('koszyk')">🛒 Koszyk (<span id="stickyCartCount">0</span>)</button>
-      <a class="btn btn-mail" href="mailto:prtlzawiercie@gmail.com">E-mail</a>
+      <a class="btn btn-mail" href="mailto:prlzawiercie@gmail.com">E-mail</a>
     </div>
   </div>
 
   <script>
-    const EMAIL = "prtlzawiercie@gmail.com";
+    const EMAIL = "prlzawiercie@gmail.com";
     const teamBus = ("BroadcastChannel" in window) ? new BroadcastChannel("prl_team_alerts_v1") : null;
 
     function playAlertBeep() {
@@ -1407,14 +1488,9 @@
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.value = 660;
-        gain.gain.value = 0.06;
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = "triangle"; osc.frequency.value = 660; gain.gain.value = 0.06;
+        osc.connect(gain); gain.connect(ctx.destination); osc.start();
         setTimeout(() => { osc.stop(); ctx.close(); }, 180);
       } catch (_) {}
     }
@@ -1423,7 +1499,7 @@
       playAlertBeep();
       const toast = document.getElementById("liveToastBanner");
       if (toast) {
-        toast.innerHTML = `<strong style="color:var(--wood-bright);">${title}</strong><div style="margin-top:3px; color:var(--muted);">${body}</div>`;
+        toast.innerHTML = `<strong style="color:var(--wood-bright);">${title}</strong><div style="margin-top:3px;color:var(--muted);">${body}</div>`;
         toast.style.display = "block";
         clearTimeout(window.__toastTimer);
         window.__toastTimer = setTimeout(() => { toast.style.display = "none"; }, 5500);
@@ -1434,19 +1510,17 @@
       }
     }
 
-    window.enableBrowserNotifications = function () {
+    window.enableBrowserNotifications = () => {
       if (!("Notification" in window)) return;
-      Notification.requestPermission().then(p => {
-        notifyAllPartners("Powiadomienia PRL", p === "granted" ? "Włączone w przeglądarce." : "Zablokowane w przeglądarce.");
-      });
+      Notification.requestPermission().then(p => notifyAllPartners("Powiadomienia PRL", p === "granted" ? "Włączone." : "Zablokowane."));
     };
 
     if (teamBus) {
-      teamBus.onmessage = (ev) => {
+      teamBus.onmessage = ev => {
         if (ev.data && ev.data.type === "alert") {
           const toast = document.getElementById("liveToastBanner");
           if (toast) {
-            toast.innerHTML = `<strong style="color:var(--wood-bright);">${ev.data.title}</strong><div style="margin-top:3px; color:var(--muted);">${ev.data.body}</div>`;
+            toast.innerHTML = `<strong style="color:var(--wood-bright);">${ev.data.title}</strong><div style="margin-top:3px;color:var(--muted);">${ev.data.body}</div>`;
             toast.style.display = "block";
             setTimeout(() => { toast.style.display = "none"; }, 5500);
           }
@@ -1460,30 +1534,50 @@
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
+    function resolveRepoImage(imgEl, candidates, fallbackSrc, onLoaded) {
+      let i = 0;
+      const next = () => {
+        if (i >= candidates.length) {
+          if (imgEl) imgEl.src = fallbackSrc;
+          if (onLoaded) onLoaded(fallbackSrc);
+          return;
+        }
+        const src = candidates[i++];
+        const probe = new Image();
+        probe.onload = () => {
+          if (imgEl) imgEl.src = src;
+          if (onLoaded) onLoaded(src);
+        };
+        probe.onerror = next;
+        probe.src = src;
+      };
+      next();
+    }
+
     const ITEMS = [
-      { id: "tablica-01", code: "WZÓR #01", category: "Tablice", title: "Tablica drewniana z grawerem", material: "Drewno • grawer laserowy", priceNum: 129, price: "129 zł", shape: "tablica", desc: "Idealna na pamiątkę, warsztat lub prezent.", badge: "Tablica", photoCandidates: ["Tablica.png", "tablica.png"], fallbackImage: createPlaceholderSvg("TABLICA") },
-      { id: "skrzynka-02", code: "WZÓR #02", category: "Skrzynki", title: "Skrzynka drewniana z grawerem", material: "Drewno naturalne • grawer laserowy", priceNum: 189, price: "189 zł", shape: "skrzynka", desc: "Skrzynka na pamiątki, wino lub ślub z napisem i zdjęciem.", badge: "Skrzynka", photoCandidates: ["Skrzynka.png", "skrzynka.png"], fallbackImage: createPlaceholderSvg("SKRZYNKA") },
-      { id: "statuetka-03", code: "WZÓR #03", category: "Statuetki", title: "Statuetka drewniana z dedykacją", material: "Drewno + podstawka • grawer laserowy", priceNum: 149, price: "149 zł", shape: "statuetka", desc: "Na jubileusz, podziękowania lub zawody.", badge: "Statuetka", photoCandidates: ["Statuetka.png", "statuetka.png"], fallbackImage: createPlaceholderSvg("STATUETKA") },
-      { id: "bombka-04", code: "WZÓR #04", category: "Bombki", title: "Bombka drewniana ze zdjęciem", material: "Sklejka / drewno • wypalanie zdjęcia", priceNum: 69, price: "69 zł", shape: "bombka", desc: "Wgraj zdjęcie i dodaj krótki napis.", badge: "Bombka", photoCandidates: ["Bombka.png", "bombka.png"], fallbackImage: createPlaceholderSvg("BOMBKA") },
-      { id: "ksiazka-05", code: "WZÓR #05", category: "Książki", title: "Książka drewniana z grawerem", material: "Drewno naturalne • grawer laserowy", priceNum: 199, price: "199 zł", shape: "ksiazka", desc: "Pamiątkowa książka z dedykacją.", badge: "Książka", photoCandidates: ["Ksiazka.png", "ksiazka.png"], fallbackImage: createPlaceholderSvg("KSIĄŻKA") }
+      { id: "tablica-01", code: "WZÓR #01", category: "Tablice", title: "Tablica drewniana z grawerem", material: "Drewno • grawer laserowy", priceNum: 129, price: "129 zł", shape: "tablica", desc: "Idealna na pamiątkę, warsztat lub prezent.", badge: "Tablica", photoCandidates: ["Tablica.png", "tablica.png", "tablica.jpg"], fallbackImage: createPlaceholderSvg("TABLICA") },
+      { id: "skrzynka-02", code: "WZÓR #02", category: "Skrzynki", title: "Skrzynka drewniana z grawerem", material: "Drewno naturalne • grawer laserowy", priceNum: 189, price: "189 zł", shape: "skrzynka", desc: "Skrzynka na pamiątki, wino lub ślub z napisem i zdjęciem.", badge: "Skrzynka", photoCandidates: ["Skrzynka.png", "skrzynka.png", "skrzynka.jpg"], fallbackImage: createPlaceholderSvg("SKRZYNKA") },
+      { id: "statuetka-03", code: "WZÓR #03", category: "Statuetki", title: "Statuetka drewniana z dedykacją", material: "Drewno + podstawka • grawer laserowy", priceNum: 149, price: "149 zł", shape: "statuetka", desc: "Na jubileusz, podziękowania lub zawody.", badge: "Statuetka", photoCandidates: ["Statuetka.png", "statuetka.png", "statuetka.jpg"], fallbackImage: createPlaceholderSvg("STATUETKA") },
+      { id: "bombka-04", code: "WZÓR #04", category: "Bombki", title: "Bombka drewniana ze zdjęciem", material: "Sklejka / drewno • wypalanie zdjęcia", priceNum: 69, price: "69 zł", shape: "bombka", desc: "Wgraj zdjęcie i dodaj krótki napis.", badge: "Bombka", photoCandidates: ["Bombka.png", "bombka.png", "bombka.jpg"], fallbackImage: createPlaceholderSvg("BOMBKA") },
+      { id: "ksiazka-05", code: "WZÓR #05", category: "Książki", title: "Książka drewniana z grawerem", material: "Drewno naturalne • grawer laserowy", priceNum: 199, price: "199 zł", shape: "ksiazka", desc: "Pamiątkowa książka z dedykacją.", badge: "Książka", photoCandidates: ["Ksiazka.png", "ksiazka.png", "ksiazka.jpg"], fallbackImage: createPlaceholderSvg("KSIĄŻKA") }
+    ];
+
+    const DRIVE_GALLERY_ITEMS = [
+      { title: "Statuetka #1", cat: "Statuetka", shape: "statuetka", candidates: ["Statuetka.png", "statuetka.png", "statuetka.jpg", "statuetka1.jpg", "statuetka1.png"], fallback: createPlaceholderSvg("STATUETKA #1") },
+      { title: "Statuetka #2", cat: "Statuetka", shape: "statuetka", candidates: ["statuetka2.jpg", "statuetka2.png", "Statuetka.png"], fallback: createPlaceholderSvg("STATUETKA #2") },
+      { title: "Tablica #1", cat: "Tablica", shape: "tablica", candidates: ["Tablica.png", "tablica.png", "tablica.jpg"], fallback: createPlaceholderSvg("TABLICA #1") },
+      { title: "Skrzynka #1", cat: "Skrzynka", shape: "skrzynka", candidates: ["Skrzynka.png", "skrzynka.png", "skrzynka.jpg"], fallback: createPlaceholderSvg("SKRZYNKA #1") },
+      { title: "Bombka #1", cat: "Bombka", shape: "bombka", candidates: ["Bombka.png", "bombka.png", "bombka.jpg"], fallback: createPlaceholderSvg("BOMBKA #1") },
+      { title: "Książka #1", cat: "Książka", shape: "ksiazka", candidates: ["Ksiazka.png", "ksiazka.png", "ksiazka.jpg"], fallback: createPlaceholderSvg("KSIĄŻKA #1") }
     ];
 
     let activeCat = "Wszystkie", currentShape = "tablica", uploadedPhotoImg = null, baseImages = {};
     let discountUnlocked = localStorage.getItem("prl_wood_strike_discount") === "1";
-    let activeLayer = "text";
+    let activeLayer = "text", activeDriveCat = "Wszystkie", activeDriveItem = DRIVE_GALLERY_ITEMS[0];
     const layers = { text: { x: 50, y: 68, scale: 100, rot: 0 }, photo: { x: 50, y: 38, scale: 100, rot: 0 } };
     let cart = [];
     try { cart = JSON.parse(localStorage.getItem("prl_cart_v1") || "[]"); } catch (_) { cart = []; }
     function saveCart() { localStorage.setItem("prl_cart_v1", JSON.stringify(cart)); renderCartAndTotals(); }
-
-    function loadImageWithFallback(candidates, fallbackSrc, cb) {
-      let i = 0;
-      const next = () => {
-        if (i >= candidates.length) { const img = new Image(); img.onload = () => cb(img); img.src = fallbackSrc; return; }
-        const img = new Image(); img.onload = () => cb(img); img.onerror = next; img.src = candidates[i++];
-      };
-      next();
-    }
 
     function renderFilters() {
       const cats = ["Wszystkie", ...new Set(ITEMS.map(i => i.category))];
@@ -1517,15 +1611,79 @@
             </div>
           </div>`;
         el.appendChild(art);
-        loadImageWithFallback(item.photoCandidates, item.fallbackImage, img => {
-          baseImages[item.shape] = img;
-          const cardImg = document.getElementById("photo-" + item.id);
-          if (cardImg) cardImg.src = img.src;
-          if (item.shape === currentShape) drawEngraver();
+        resolveRepoImage(document.getElementById("photo-" + item.id), item.photoCandidates, item.fallbackImage, src => {
+          const im = new Image();
+          im.onload = () => { baseImages[item.shape] = im; if (item.shape === currentShape) drawEngraver(); };
+          im.src = src;
         });
       });
     }
 
+    // GALERIA DYSK INLINE
+    window.selectDriveCategory = function (cat, btn) {
+      activeDriveCat = cat;
+      document.querySelectorAll("#driveCatBar .chip").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const list = cat === "Wszystkie" ? DRIVE_GALLERY_ITEMS : DRIVE_GALLERY_ITEMS.filter(x => x.cat === cat);
+      if (list.length) setActiveDriveItem(list[0]);
+      renderDriveThumbs();
+    };
+
+    function setActiveDriveItem(item) {
+      activeDriveItem = item;
+      const img = document.getElementById("driveActiveImg");
+      document.getElementById("driveActiveTitle").textContent = `${item.title} (${item.cat})`;
+      resolveRepoImage(img, item.candidates, item.fallback, src => {
+        document.getElementById("driveActiveSource").textContent = src.startsWith("data:") ? "Podgląd zastępczy (brak pliku w repo)" : `Źródło: ${src}`;
+      });
+      renderDriveThumbs();
+    }
+
+    function renderDriveThumbs() {
+      const grid = document.getElementById("driveThumbsGrid");
+      if (!grid) return;
+      const list = activeDriveCat === "Wszystkie" ? DRIVE_GALLERY_ITEMS : DRIVE_GALLERY_ITEMS.filter(x => x.cat === activeDriveCat);
+      grid.innerHTML = "";
+      list.forEach(item => {
+        const card = document.createElement("div");
+        card.className = `drive-thumb-card ${activeDriveItem && activeDriveItem.title === item.title ? "active" : ""}`;
+        card.innerHTML = `<img src="${item.fallback}" alt="${item.title}" loading="lazy" /><div class="drive-thumb-label"><span>${item.title}</span><span>${item.cat}</span></div>`;
+        resolveRepoImage(card.querySelector("img"), item.candidates, item.fallback);
+        card.onclick = () => setActiveDriveItem(item);
+        grid.appendChild(card);
+      });
+    }
+
+    window.useActiveDriveInCustomizer = () => {
+      if (!activeDriveItem) return;
+      pickForCustomizer(activeDriveItem.shape);
+    };
+
+    // EKIPA — POPRAWNE ŁADOWANIE ZDJĘĆ Z REPOZYTORIUM
+    function initTeamPhotos() {
+      resolveRepoImage(
+        document.getElementById("teamImgMateusz"),
+        ["mateusz.jpg", "mateusz.png", "Mateusz.jpg", "Mateusz.png", "piechowicz.jpg"],
+        createPlaceholderSvg("MATEUSZ")
+      );
+      resolveRepoImage(
+        document.getElementById("teamImgRadkowski"),
+        ["jakub-radkowski.jpg", "jakub-radkowski.png", "radkowski.jpg", "radkowski.png", "kuba-r.jpg"],
+        createPlaceholderSvg("JAKUB R.")
+      );
+      resolveRepoImage(
+        document.getElementById("teamImgLeks"),
+        ["jakub-leks.jpg", "jakub-leks.png", "leks.jpg", "leks.png", "kuba-l.jpg"],
+        createPlaceholderSvg("JAKUB LEKS")
+      );
+      resolveRepoImage(
+        document.getElementById("comicJakubImg"),
+        ["jakub-radkowski.jpg", "jakub-radkowski.png", "radkowski.jpg", "radkowski.png"],
+        createPlaceholderSvg("JAKUB R.")
+      );
+    }
+
+    // KREATOR
     window.setShape = (shape, btnEl) => { currentShape = shape; document.querySelectorAll("#shapeButtons .preset-btn").forEach(b => b.classList.remove("active")); if (btnEl) btnEl.classList.add("active"); drawEngraver(); };
     window.pickForCustomizer = shape => { setShape(shape, document.querySelector(`#shapeButtons [data-shape="${shape}"]`)); document.getElementById("customizer").scrollIntoView({ behavior: "smooth" }); };
     window.selectLayer = l => { activeLayer = l; document.getElementById("layerBtnText").classList.toggle("active", l === "text"); document.getElementById("layerBtnPhoto").classList.toggle("active", l === "photo"); document.getElementById("activeLayerLabel").textContent = l === "text" ? "Tekst" : "Grafika"; syncSlidersFromLayer(); };
@@ -1567,11 +1725,11 @@
     })();
     window.downloadEngraverPreview = () => { const a = document.createElement("a"); a.href = document.getElementById("engraverCanvas").toDataURL("image/png"); a.download = `prl-${currentShape}.png`; a.click(); };
 
-    // KOMIKS JAKUBA + OCZY
+    // KOMIKS JAKUBA + OCZY + ZDJĘCIE
     const COMICS = [
-      { bubble: "„Prezes mówi: nie podajemy czasu realizacji. A ja mówię: laser i tak wypali, jak się nagrzeje!”", cap: "Kadr: Jakub Radkowski odpala grawerkę, a na ekranie wpada kolejne zamówienie." },
-      { bubble: "„Panie Areczku, klient chce zdjęcie psa na bombce 6 cm. Ja już kalibruję oczy na 200% kontrastu!”", cap: "Kadr: Nocna zmiana na warsztacie PRL w Zawierciu." },
-      { bubble: "„Mateusz trzyma fason, Leks trzyma pion, a ja zaraz zrobię salto z deski.”", cap: "Kadr: Ekipa kompletna — jedziemy z tematem." }
+      { bubble: "„Prezes mówi: nie podajemy czasu realizacji. A ja mówię: laser i tak wypali, jak się nagrzeje!”", cap: "<strong>Kadr:</strong> Jakub Radkowski w Zawierciu odpala grawerkę, a na ekranie wpada kolejne zamówienie." },
+      { bubble: "„Panie Areczku, klient chce zdjęcie psa na bombce 6 cm. Ja już kalibruję oczy na 200% kontrastu!”", cap: "<strong>Kadr:</strong> Nocna zmiana na warsztacie PRL w Zawierciu." },
+      { bubble: "„Mateusz trzyma fason, Leks trzyma pion, a ja zaraz zrobię salto z deski.”", cap: "<strong>Kadr:</strong> Ekipa kompletna — jedziemy z tematem." }
     ];
     let comicIdx = 0;
     function renderComic() {
@@ -1584,18 +1742,21 @@
     window.nextComicStrip = () => { comicIdx = (comicIdx + 1) % COMICS.length; renderComic(); };
     window.triggerJakubFunnyGag = () => {
       const panel = document.getElementById("comicPanel");
+      const photoBox = document.getElementById("comicJakubPhotoBox");
       const eyeL = document.getElementById("jakubEyeL"), eyeR = document.getElementById("jakubEyeR");
       const gags = [
-        "🤪 Mrugnięcie + tryb „kto zostawił wióry na biurku?”",
+        "🤪 Mrugnięcie + śmieszny taniec zdjęcia Jakuba!",
         "🔥 Oczy na 200%: „widzę ten błąd w napisie z drugiego końca Zawiercia!”",
         "🪵 „Prezes nie patrzy — odpalamy dodatkowy żart w komiksie!”"
       ];
       panel.classList.remove("funny-gag"); void panel.offsetWidth; panel.classList.add("funny-gag");
+      photoBox.classList.add("funny-spin");
+      setTimeout(() => photoBox.classList.remove("funny-spin"), 1400);
       eyeL.classList.add("blink"); eyeR.classList.add("blink");
       setTimeout(() => { eyeL.classList.remove("blink"); eyeR.classList.remove("blink"); }, 220);
       document.getElementById("jakubGagStatus").textContent = gags[Math.floor(Math.random() * gags.length)];
     };
-    window.addEventListener("pointermove", (e) => {
+    window.addEventListener("pointermove", e => {
       ["jakubEyeL", "jakubEyeR"].forEach((id, idx) => {
         const eye = document.getElementById(id), pupil = document.getElementById(idx === 0 ? "jakubPupilL" : "jakubPupilR");
         if (!eye || !pupil) return;
@@ -1605,7 +1766,7 @@
       });
     });
 
-    // KOSZYK + WYSYŁKA NA prtlzawiercie@gmail.com
+    // KOSZYK + WYSYŁKA NA prlzawiercie@gmail.com
     window.addCatalogItemToCart = id => { const it = ITEMS.find(x => x.id === id); if (!it) return; const ex = cart.find(c => c.id === it.id && !c.custom); if (ex) ex.qty++; else cart.push({ id: it.id, title: it.title, priceNum: it.priceNum, qty: 1, custom: false, note: "" }); saveCart(); };
     window.addCurrentDesignToCart = () => { const it = ITEMS.find(x => x.shape === currentShape) || ITEMS[0]; const l1 = document.getElementById("engraverLine1").value.trim(), l2 = document.getElementById("engraverLine2").value.trim(); cart.push({ id: it.id+"-"+Date.now(), title: it.title+" (projekt własny)", priceNum: it.priceNum, qty: 1, custom: true, note: `Grawer: "${l1}"${l2?" / "+l2:""}` }); saveCart(); document.getElementById("koszyk").scrollIntoView({ behavior: "smooth" }); };
     window.changeCartQty = (i, d) => { if (!cart[i]) return; cart[i].qty += d; if (cart[i].qty <= 0) cart.splice(i, 1); saveCart(); };
@@ -1722,7 +1883,14 @@
       resetGameState();
     })();
 
-    renderFilters(); renderGrid(); renderComic(); syncSlidersFromLayer(); drawEngraver(); renderCartAndTotals();
+    renderFilters();
+    renderGrid();
+    initTeamPhotos();
+    setActiveDriveItem(DRIVE_GALLERY_ITEMS[0]);
+    renderComic();
+    syncSlidersFromLayer();
+    drawEngraver();
+    renderCartAndTotals();
   </script>
 </body>
 </html>
