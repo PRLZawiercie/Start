@@ -79,6 +79,53 @@
       z-index: 1;
     }
 
+    /* JEDNORAZOWY MODAL Z ŻARTEM JAKUBA */
+    .joke-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 7, 5, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 500;
+    }
+
+    .joke-modal-backdrop.open {
+      display: flex;
+    }
+
+    .joke-modal-card {
+      background: #1d1713;
+      border: 2px solid var(--wood-bright);
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .joke-modal-photo {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      border: 3px solid var(--wood);
+      overflow: hidden;
+      margin: 0 auto;
+      background: #120e0b;
+    }
+
+    .joke-modal-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .topbar {
       background: linear-gradient(180deg, rgba(33,26,22,0.96) 0%, rgba(22,18,15,0.96) 100%);
       border: 1px solid var(--line);
@@ -449,13 +496,7 @@
       box-shadow: 0 8px 22px rgba(200, 138, 75, 0.28);
     }
 
-    /* GALERIA DYSK — INLINE BEZ NOWYCH KART */
-    .drive-cat-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
+    /* GALERIA DYSK */
     .drive-viewer-panel {
       background: #14100d;
       border: 1px solid var(--wood);
@@ -466,66 +507,16 @@
       gap: 12px;
     }
 
-    .drive-inline-stage {
-      background: #0d0a08;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .drive-inline-stage img {
+    .drive-folder-frame {
       width: 100%;
-      max-height: 440px;
-      object-fit: contain;
+      height: 460px;
+      border: 0;
       border-radius: 10px;
-      background: #17120f;
+      background: #f7f1ea;
       display: block;
     }
 
-    .drive-thumbs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-      gap: 10px;
-    }
-
-    .drive-thumb-card {
-      background: var(--surface-2);
-      border: 2px solid var(--line);
-      border-radius: 10px;
-      overflow: hidden;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.16s ease, transform 0.16s ease;
-    }
-
-    .drive-thumb-card:hover,
-    .drive-thumb-card.active {
-      border-color: var(--wood-bright);
-      transform: translateY(-2px);
-    }
-
-    .drive-thumb-card img {
-      width: 100%;
-      height: 125px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .drive-thumb-label {
-      padding: 7px 9px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--ink);
-      display: flex;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    /* KOMIKS JAKUBA + OCZY + ZDJĘCIE */
+    /* KOMIKS JAKUBA */
     .comic-stage {
       background: #14100d;
       border: 1px solid var(--wood);
@@ -548,11 +539,7 @@
       padding: 10px 14px;
     }
 
-    .eyes-pair {
-      display: inline-flex;
-      gap: 10px;
-      align-items: center;
-    }
+    .eyes-pair { display: inline-flex; gap: 10px; align-items: center; }
 
     .eye-socket {
       width: 44px;
@@ -565,11 +552,7 @@
       transition: transform 0.16s ease, height 0.14s ease;
     }
 
-    .eye-socket.blink {
-      height: 4px;
-      margin-top: 15px;
-      margin-bottom: 15px;
-    }
+    .eye-socket.blink { height: 4px; margin-top: 15px; margin-bottom: 15px; }
 
     .eye-pupil {
       width: 14px;
@@ -606,12 +589,11 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.3s ease;
+      transition: transform 0.25s ease;
     }
 
-    .comic-jakub-photo-box:hover img,
     .comic-jakub-photo-box.funny-spin img {
-      animation: radkowskiFunnyHover 0.65s ease-in-out infinite alternate;
+      animation: radkowskiFunnyHover 0.55s ease-in-out infinite alternate;
     }
 
     .comic-panel {
@@ -623,9 +605,7 @@
       position: relative;
     }
 
-    .comic-panel.funny-gag {
-      animation: comicGagBounce 0.65s ease;
-    }
+    .comic-panel.funny-gag { animation: comicGagBounce 0.65s ease; }
 
     @keyframes comicGagBounce {
       0% { transform: rotate(0deg) scale(1); }
@@ -644,7 +624,7 @@
       margin-bottom: 10px;
     }
 
-    /* EKIPA + ANIMACJE HOVER */
+    /* EKIPA */
     .team-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -680,14 +660,12 @@
       transition: transform 0.35s ease, filter 0.35s ease;
     }
 
-    /* Mateusz: poważna */
     .team-card.mateusz:hover { border-color: #d7c7b2; }
     .team-card.mateusz:hover .team-photo-wrap img {
       transform: scale(1.03);
       filter: contrast(1.25) saturate(0.4) brightness(0.9);
     }
 
-    /* Jakub Radkowski: śmieszna */
     .team-card.radkowski:hover { border-color: var(--wood-bright); }
     .team-card.radkowski:hover .team-photo-wrap img {
       animation: radkowskiFunnyHover 0.7s ease-in-out infinite alternate;
@@ -698,7 +676,6 @@
       100% { transform: scale(1.12) rotate(6deg) skewX(4deg); filter: hue-rotate(18deg) saturate(1.6); }
     }
 
-    /* Jakub Leks: stonowana */
     .team-card.leks:hover { border-color: #7a8b99; }
     .team-card.leks:hover .team-photo-wrap img {
       transform: scale(1.015);
@@ -931,6 +908,20 @@
 <body>
   <div class="toast-banner" id="liveToastBanner"></div>
 
+  <!-- JEDNORAZOWY KOMUNIKAT Z ŻARTEM OD JAKUBA -->
+  <div class="joke-modal-backdrop" id="jakubWelcomeJokeModal" role="dialog" aria-modal="true" aria-labelledby="jakubJokeTitle">
+    <div class="joke-modal-card">
+      <div class="joke-modal-photo">
+        <img id="welcomeJokeImg" src="JakubRadkowski.png" alt="Jakub Radkowski" />
+      </div>
+      <h3 id="jakubJokeTitle" style="color:var(--wood-bright); font-size:1.1rem;">😂 Żart na dzień dobry od Jakuba!</h3>
+      <p id="welcomeJokeText" style="font-size:0.95rem; color:#f3e8dc; line-height:1.5;"></p>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:4px;">
+        <button type="button" class="btn btn-wood" onclick="closeWelcomeJoke()">Hehe, wchodzę na stronę</button>
+      </div>
+    </div>
+  </div>
+
   <div class="page-container" id="start">
     <header class="topbar">
       <div class="brand-row">
@@ -998,7 +989,7 @@
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
           <div>
             <h3 style="font-size:1rem; color:var(--wood-bright);">Aktualny Katalog wyrobów PRL (Katalog.pdf)</h3>
-            <p style="font-size:0.84rem; color:var(--muted);">Przeglądaj katalog PDF online lub pobierz plik.</p>
+            <p style="font-size:0.84rem; color:var(--muted);">Jeśli podgląd PDF nie wyświetla się na telefonie, skorzystaj z przycisków obok.</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <a href="Katalog.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Otwórz w nowej karcie ↗</a>
@@ -1112,54 +1103,34 @@
       </div>
     </section>
 
-    <!-- GALERIA DYSK — KLIKASZ STATUETKA I WIDZISZ FOTY NA STRONIE -->
+    <!-- GALERIA DYSK GOOGLE (DWA NOWE FOLDERY BEZ NOWYCH KART) -->
     <section class="reg-section" id="galeria">
       <div class="collapsible-panel-head">
         <div>
-          <h2>📁 Galeria Dysk — podgląd na stronie</h2>
-          <small style="color:var(--muted);">Folder: <code>11AXUo1o89QzgabgLec4lyhuuWZXKIgTW</code> — kliknij kategorię, aby zobaczyć zdjęcia bez nowej karty</small>
+          <h2>📁 Galeria Dysk Google</h2>
+          <small style="color:var(--muted);">Przełączaj oba foldery i przeglądaj zdjęcia bezpośrednio na stronie</small>
         </div>
-      </div>
-
-      <div class="drive-cat-bar" id="driveCatBar">
-        <button type="button" class="chip active" data-dcat="Wszystkie" onclick="selectDriveCategory('Wszystkie', this)">Wszystkie</button>
-        <button type="button" class="chip" data-dcat="Statuetka" onclick="selectDriveCategory('Statuetka', this)">🏆 Statuetka</button>
-        <button type="button" class="chip" data-dcat="Tablica" onclick="selectDriveCategory('Tablica', this)">🪵 Tablica</button>
-        <button type="button" class="chip" data-dcat="Skrzynka" onclick="selectDriveCategory('Skrzynka', this)">📦 Skrzynka</button>
-        <button type="button" class="chip" data-dcat="Bombka" onclick="selectDriveCategory('Bombka', this)">🎄 Bombka</button>
-        <button type="button" class="chip" data-dcat="Książka" onclick="selectDriveCategory('Książka', this)">📖 Książka</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="chip active" id="driveTab1Btn" onclick="switchDriveFolder(0)">📂 Galeria — Folder 1</button>
+          <button type="button" class="chip" id="driveTab2Btn" onclick="switchDriveFolder(1)">📂 Galeria — Folder 2</button>
+        </div>
       </div>
 
       <div class="drive-viewer-panel">
-        <div class="drive-inline-stage">
-          <img id="driveActiveImg" src="" alt="Wybrane zdjęcie z galerii" />
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-            <div>
-              <strong id="driveActiveTitle" style="color:var(--wood-bright);">Statuetka — podgląd</strong>
-              <div id="driveActiveSource" style="font-size:0.78rem; color:var(--muted);"></div>
-            </div>
-            <button type="button" class="btn btn-wood" style="padding:7px 12px; font-size:0.8rem;" onclick="useActiveDriveInCustomizer()">
-              ✏️ Wrzuć tę bazę do kreatora
-            </button>
-          </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong id="driveFolderTitle" style="color:var(--wood-bright); font-size:0.9rem;">Galeria — Folder 1</strong>
+          <a id="driveFolderExternal" href="https://drive.google.com/drive/folders/1YlH7fglp8TuKzo2IeKKJqMWlVyVRfTW-?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;">Otwórz w Dysku Google ↗</a>
         </div>
-
-        <div class="drive-thumbs-grid" id="driveThumbsGrid"></div>
-
-        <details style="background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:10px;">
-          <summary style="cursor:pointer; font-size:0.82rem; color:var(--wood-bright); font-weight:700;">
-            Podgląd surowego folderu Dysku Google (embeddedfolderview)
-          </summary>
-          <iframe
-            src="https://drive.google.com/embeddedfolderview?id=11AXUo1o89QzgabgLec4lyhuuWZXKIgTW&hl=pl#grid"
-            title="Folder Dysk Google PRL"
-            loading="lazy"
-            style="width:100%; height:360px; border:0; border-radius:8px; margin-top:8px; background:#f7f1ea;"></iframe>
-        </details>
+        <iframe
+          id="driveFolderIframe"
+          class="drive-folder-frame"
+          src="https://drive.google.com/embeddedfolderview?id=1YlH7fglp8TuKzo2IeKKJqMWlVyVRfTW-&hl=pl#grid"
+          title="Galeria Dysk Google PRL"
+          loading="lazy"></iframe>
       </div>
     </section>
 
-    <!-- KOMIKS JAKUBA + OCZY + ZDJĘCIE Z ANIMACJĄ ŚMIESZNĄ -->
+    <!-- KOMIKS JAKUBA -->
     <section class="reg-section" id="komiks-jakuba">
       <div class="collapsible-panel-head">
         <div>
@@ -1190,7 +1161,7 @@
 
         <div class="comic-grid">
           <div class="comic-jakub-photo-box" id="comicJakubPhotoBox">
-            <img id="comicJakubImg" src="jakub-radkowski.jpg" alt="Jakub Radkowski w komiksie" />
+            <img id="comicJakubImg" src="JakubRadkowski.png" alt="Jakub Radkowski w komiksie" />
           </div>
           <div class="comic-panel" id="comicPanel">
             <div class="comic-bubble" id="comicBubble">„Prezes mówi: nie podajemy czasu realizacji. A ja mówię: laser i tak wypali, jak się nagrzeje!”</div>
@@ -1225,7 +1196,7 @@
 
         <article class="team-card radkowski">
           <div class="team-photo-wrap">
-            <img id="teamImgRadkowski" src="jakub-radkowski.jpg" alt="Jakub Radkowski" />
+            <img id="teamImgRadkowski" src="JakubRadkowski.png" alt="Jakub Radkowski" />
           </div>
           <div class="team-body">
             <span class="team-role">Wspólnik • Animacja: śmieszna</span>
@@ -1236,7 +1207,7 @@
 
         <article class="team-card leks">
           <div class="team-photo-wrap">
-            <img id="teamImgLeks" src="jakub-leks.jpg" alt="Jakub Leks" />
+            <img id="teamImgLeks" src="JakubLeks.png" alt="Jakub Leks" />
           </div>
           <div class="team-body">
             <span class="team-role">Wspólnik • Animacja: stonowana</span>
@@ -1257,12 +1228,12 @@
         </div>
         <div class="history-item">
           <strong style="color:var(--wood-bright);">3. Własny sklep, kreator i Panel Wspólników</strong>
-          <p style="font-size:0.85rem; color:#e6d6c5;">Doszedł kreator na żywo, galeria na Dysku Google, gra Wood Strike, komiksy Jakuba oraz wspólny podgląd zamówień i czatu.</p>
+          <p style="font-size:0.85rem; color:#e6d6c5;">Doszedł kreator na żywo, galeria na Dysku Google, gra Wood Strike, komiksy Jakuba, czat oraz wideorozmowa Jitsi.</p>
         </div>
       </div>
     </section>
 
-    <!-- KOSZYK I ZAMÓWIENIE -> prlzawiercie@gmail.com -->
+    <!-- KOSZYK I ZAMÓWIENIE -->
     <section class="studio-box" id="koszyk">
       <div class="collapsible-panel-head">
         <div>
@@ -1347,14 +1318,14 @@
       <div class="collapsible-panel-head">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <h2>🔐 Panel Wspólników PRL</h2>
-          <span class="pay-tag">Zamówienia • Wideo • Czat • Alert</span>
+          <span class="pay-tag">Zamówienia • Jitsi • Czat • Alert</span>
         </div>
         <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleExtraSection('panel-wspolnikow', false)">Zwiń ✕</button>
       </div>
 
       <div id="partnerLoginGate" style="background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:10px;">
         <p style="font-size:0.86rem; color:#eadcc9;">
-          Wpisz kod wspólników (<strong>9997</strong>), aby wejść do zamówień, wideo i czatu firmowego.
+          Wpisz kod dostępu wspólników, aby wejść do zamówień, wideorozmowy Jitsi i czatu firmowego.
         </p>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <input type="password" id="partnerPinInput" placeholder="Kod wspólników..." onkeydown="if(event.key==='Enter'){event.preventDefault();unlockPartnerPanel();}" style="flex:1; min-width:190px; background:#120e0b; color:var(--ink); border:1px solid var(--wood); border-radius:10px; padding:10px 12px;" />
@@ -1368,7 +1339,7 @@
           <span>✅ Zalogowano do <strong>Panelu Wspólników PRL</strong>.</span>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button type="button" class="chip active" id="partnerTabOrdersBtn" onclick="switchPartnerTab('orders')">📦 Zamówienia</button>
-            <button type="button" class="chip" id="partnerTabVideoBtn" onclick="switchPartnerTab('video')">🎬 Wideo</button>
+            <button type="button" class="chip" id="partnerTabVideoBtn" onclick="switchPartnerTab('video')">📹 Wideorozmowa Jitsi</button>
             <button type="button" class="chip" id="partnerTabChatBtn" onclick="switchPartnerTab('chat')">
               💬 Czat firmowy <span id="partnerChatUnreadBadge" class="partner-unread-badge" style="display:none;">0</span>
             </button>
@@ -1383,14 +1354,17 @@
 
         <div id="partnerTabVideo" style="display:none; flex-direction:column; gap:10px;">
           <div class="meta-box">
-            <strong>Wideo warsztatowe</strong>
-            Podaj ścieżkę lub link do MP4, aby odtworzyć materiał ekipy.
+            <strong>Wideorozmowa firmowa Jitsi (pokój dla Waszej 3)</strong>
+            Pokój chroniony kodem <code>9997</code> — po wejściu do Jitsi możecie dodatkowo ustawić hasło pokoju w prawym dolnym rogu (ikona tarczy).
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input type="text" id="partnerVideoUrl" value="warsztat-prl.mp4" style="flex:1; min-width:200px; background:#120e0b; color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:8px 11px;" />
-            <button type="button" class="btn btn-wood" onclick="loadPartnerVideo()">▶️ Załaduj wideo</button>
+            <button type="button" class="btn btn-wood" onclick="loadJitsiMeeting()">📹 Uruchom rozmowę tutaj</button>
+            <a href="https://meet.jit.si/PRL-Zawiercie-9997" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Otwórz Jitsi w nowej karcie ↗</a>
           </div>
-          <video id="partnerVideoPlayer" controls style="width:100%; max-height:380px; border-radius:12px; background:#0d0a08; border:1px solid var(--line);"></video>
+          <iframe
+            id="jitsiMeetingFrame"
+            allow="camera; microphone; fullscreen; display-capture; autoplay"
+            style="width:100%; height:460px; border:1px solid var(--line); border-radius:12px; background:#0d0a08; display:none;"></iframe>
         </div>
 
         <div id="partnerTabChat" style="display:none; flex-direction:column; gap:10px;">
@@ -1483,6 +1457,45 @@
     const EMAIL = "prlzawiercie@gmail.com";
     const teamBus = ("BroadcastChannel" in window) ? new BroadcastChannel("prl_team_alerts_v1") : null;
 
+    function safeReadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function safeWriteJSON(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {}
+    }
+
+    // JEDNORAZOWY ŻART JAKUBA NA ZAŁADOWANIE STRONY
+    const WELCOME_JOKES = [
+      "Prezes zabronił podawać czas realizacji, ale jak zapalisz laser, to dym już leci — witamy w PRL Zawiercie!",
+      "Panie Areczku, dla klienta są statuetki ze sklejki, a dla ekipy jest kawa i poprawianie graweru o 23:50.",
+      "Wchodzisz na stronę PRL? Spokojnie, Mateusz trzyma poziom, Leks trzyma pion, a ja tylko kliknąłem 'wrzuć na produkcję'!"
+    ];
+
+    function initWelcomeJoke() {
+      try {
+        if (sessionStorage.getItem("prl_welcome_joke_shown") === "1") return;
+        sessionStorage.setItem("prl_welcome_joke_shown", "1");
+      } catch (_) {}
+      const textEl = document.getElementById("welcomeJokeText");
+      const modal = document.getElementById("jakubWelcomeJokeModal");
+      if (textEl && modal) {
+        textEl.textContent = WELCOME_JOKES[Math.floor(Math.random() * WELCOME_JOKES.length)];
+        modal.classList.add("open");
+      }
+    }
+
+    window.closeWelcomeJoke = () => {
+      document.getElementById("jakubWelcomeJokeModal")?.classList.remove("open");
+    };
+
     function playAlertBeep() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1562,22 +1575,37 @@
       { id: "ksiazka-05", code: "WZÓR #05", category: "Książki", title: "Książka drewniana z grawerem", material: "Drewno naturalne • grawer laserowy", priceNum: 199, price: "199 zł", shape: "ksiazka", desc: "Pamiątkowa książka z dedykacją.", badge: "Książka", photoCandidates: ["Ksiazka.png", "ksiazka.png", "ksiazka.jpg"], fallbackImage: createPlaceholderSvg("KSIĄŻKA") }
     ];
 
-    const DRIVE_GALLERY_ITEMS = [
-      { title: "Statuetka #1", cat: "Statuetka", shape: "statuetka", candidates: ["Statuetka.png", "statuetka.png", "statuetka.jpg", "statuetka1.jpg", "statuetka1.png"], fallback: createPlaceholderSvg("STATUETKA #1") },
-      { title: "Statuetka #2", cat: "Statuetka", shape: "statuetka", candidates: ["statuetka2.jpg", "statuetka2.png", "Statuetka.png"], fallback: createPlaceholderSvg("STATUETKA #2") },
-      { title: "Tablica #1", cat: "Tablica", shape: "tablica", candidates: ["Tablica.png", "tablica.png", "tablica.jpg"], fallback: createPlaceholderSvg("TABLICA #1") },
-      { title: "Skrzynka #1", cat: "Skrzynka", shape: "skrzynka", candidates: ["Skrzynka.png", "skrzynka.png", "skrzynka.jpg"], fallback: createPlaceholderSvg("SKRZYNKA #1") },
-      { title: "Bombka #1", cat: "Bombka", shape: "bombka", candidates: ["Bombka.png", "bombka.png", "bombka.jpg"], fallback: createPlaceholderSvg("BOMBKA #1") },
-      { title: "Książka #1", cat: "Książka", shape: "ksiazka", candidates: ["Ksiazka.png", "ksiazka.png", "ksiazka.jpg"], fallback: createPlaceholderSvg("KSIĄŻKA #1") }
+    // DWA FOLDERY DYSKU GOOGLE
+    const DRIVE_FOLDERS = [
+      {
+        title: "Galeria — Folder 1",
+        url: "https://drive.google.com/drive/folders/1YlH7fglp8TuKzo2IeKKJqMWlVyVRfTW-?usp=drive_link",
+        embed: "https://drive.google.com/embeddedfolderview?id=1YlH7fglp8TuKzo2IeKKJqMWlVyVRfTW-&hl=pl#grid"
+      },
+      {
+        title: "Galeria — Folder 2",
+        url: "https://drive.google.com/drive/folders/12sD64AIuuVkF-NrPg6Wl2KHC_rzWY4VA?usp=drive_link",
+        embed: "https://drive.google.com/embeddedfolderview?id=12sD64AIuuVkF-NrPg6Wl2KHC_rzWY4VA&hl=pl#grid"
+      }
     ];
 
+    window.switchDriveFolder = function (idx) {
+      const f = DRIVE_FOLDERS[idx] || DRIVE_FOLDERS[0];
+      document.getElementById("driveTab1Btn").classList.toggle("active", idx === 0);
+      document.getElementById("driveTab2Btn").classList.toggle("active", idx === 1);
+      document.getElementById("driveFolderTitle").textContent = f.title;
+      document.getElementById("driveFolderExternal").href = f.url;
+      document.getElementById("driveFolderIframe").src = f.embed;
+    };
+
     let activeCat = "Wszystkie", currentShape = "tablica", uploadedPhotoImg = null, baseImages = {};
-    let discountUnlocked = localStorage.getItem("prl_wood_strike_discount") === "1";
-    let activeLayer = "text", activeDriveCat = "Wszystkie", activeDriveItem = DRIVE_GALLERY_ITEMS[0];
+    let discountUnlocked = false;
+    try { discountUnlocked = localStorage.getItem("prl_wood_strike_discount") === "1"; } catch (_) {}
+    let activeLayer = "text";
     const layers = { text: { x: 50, y: 68, scale: 100, rot: 0 }, photo: { x: 50, y: 38, scale: 100, rot: 0 } };
-    let cart = [];
-    try { cart = JSON.parse(localStorage.getItem("prl_cart_v1") || "[]"); } catch (_) { cart = []; }
-    function saveCart() { localStorage.setItem("prl_cart_v1", JSON.stringify(cart)); renderCartAndTotals(); }
+    let cart = safeReadJSON("prl_cart_v1", []);
+    if (!Array.isArray(cart)) cart = [];
+    function saveCart() { safeWriteJSON("prl_cart_v1", cart); renderCartAndTotals(); }
 
     function renderFilters() {
       const cats = ["Wszystkie", ...new Set(ITEMS.map(i => i.category))];
@@ -1619,71 +1647,36 @@
       });
     }
 
-    // GALERIA DYSK INLINE
-    window.selectDriveCategory = function (cat, btn) {
-      activeDriveCat = cat;
-      document.querySelectorAll("#driveCatBar .chip").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      const list = cat === "Wszystkie" ? DRIVE_GALLERY_ITEMS : DRIVE_GALLERY_ITEMS.filter(x => x.cat === cat);
-      if (list.length) setActiveDriveItem(list[0]);
-      renderDriveThumbs();
-    };
-
-    function setActiveDriveItem(item) {
-      activeDriveItem = item;
-      const img = document.getElementById("driveActiveImg");
-      document.getElementById("driveActiveTitle").textContent = `${item.title} (${item.cat})`;
-      resolveRepoImage(img, item.candidates, item.fallback, src => {
-        document.getElementById("driveActiveSource").textContent = src.startsWith("data:") ? "Podgląd zastępczy (brak pliku w repo)" : `Źródło: ${src}`;
-      });
-      renderDriveThumbs();
-    }
-
-    function renderDriveThumbs() {
-      const grid = document.getElementById("driveThumbsGrid");
-      if (!grid) return;
-      const list = activeDriveCat === "Wszystkie" ? DRIVE_GALLERY_ITEMS : DRIVE_GALLERY_ITEMS.filter(x => x.cat === activeDriveCat);
-      grid.innerHTML = "";
-      list.forEach(item => {
-        const card = document.createElement("div");
-        card.className = `drive-thumb-card ${activeDriveItem && activeDriveItem.title === item.title ? "active" : ""}`;
-        card.innerHTML = `<img src="${item.fallback}" alt="${item.title}" loading="lazy" /><div class="drive-thumb-label"><span>${item.title}</span><span>${item.cat}</span></div>`;
-        resolveRepoImage(card.querySelector("img"), item.candidates, item.fallback);
-        card.onclick = () => setActiveDriveItem(item);
-        grid.appendChild(card);
-      });
-    }
-
-    window.useActiveDriveInCustomizer = () => {
-      if (!activeDriveItem) return;
-      pickForCustomizer(activeDriveItem.shape);
-    };
-
-    // EKIPA — POPRAWNE ŁADOWANIE ZDJĘĆ Z REPOZYTORIUM
+    // EKIPA — JakubRadkowski.png oraz JakubLeks.png
     function initTeamPhotos() {
       resolveRepoImage(
         document.getElementById("teamImgMateusz"),
-        ["mateusz.jpg", "mateusz.png", "Mateusz.jpg", "Mateusz.png", "piechowicz.jpg"],
+        ["mateusz.jpg", "mateusz.png", "Mateusz.jpg", "Mateusz.png", "MateuszPiechowicz.png"],
         createPlaceholderSvg("MATEUSZ")
       );
       resolveRepoImage(
         document.getElementById("teamImgRadkowski"),
-        ["jakub-radkowski.jpg", "jakub-radkowski.png", "radkowski.jpg", "radkowski.png", "kuba-r.jpg"],
-        createPlaceholderSvg("JAKUB R.")
+        ["JakubRadkowski.png", "jakubradkowski.png", "jakub-radkowski.png", "jakub-radkowski.jpg"],
+        createPlaceholderSvg("JAKUB RADKOWSKI")
       );
       resolveRepoImage(
         document.getElementById("teamImgLeks"),
-        ["jakub-leks.jpg", "jakub-leks.png", "leks.jpg", "leks.png", "kuba-l.jpg"],
+        ["JakubLeks.png", "jakubleks.png", "jakub-leks.png", "jakub-leks.jpg"],
         createPlaceholderSvg("JAKUB LEKS")
       );
       resolveRepoImage(
         document.getElementById("comicJakubImg"),
-        ["jakub-radkowski.jpg", "jakub-radkowski.png", "radkowski.jpg", "radkowski.png"],
-        createPlaceholderSvg("JAKUB R.")
+        ["JakubRadkowski.png", "jakubradkowski.png"],
+        createPlaceholderSvg("JAKUB RADKOWSKI")
+      );
+      resolveRepoImage(
+        document.getElementById("welcomeJokeImg"),
+        ["JakubRadkowski.png", "jakubradkowski.png"],
+        createPlaceholderSvg("JAKUB RADKOWSKI")
       );
     }
 
-    // KREATOR
+    // KREATOR (z zachowaniem proporcji zdjęcia)
     window.setShape = (shape, btnEl) => { currentShape = shape; document.querySelectorAll("#shapeButtons .preset-btn").forEach(b => b.classList.remove("active")); if (btnEl) btnEl.classList.add("active"); drawEngraver(); };
     window.pickForCustomizer = shape => { setShape(shape, document.querySelector(`#shapeButtons [data-shape="${shape}"]`)); document.getElementById("customizer").scrollIntoView({ behavior: "smooth" }); };
     window.selectLayer = l => { activeLayer = l; document.getElementById("layerBtnText").classList.toggle("active", l === "text"); document.getElementById("layerBtnPhoto").classList.toggle("active", l === "photo"); document.getElementById("activeLayerLabel").textContent = l === "text" ? "Tekst" : "Grafika"; syncSlidersFromLayer(); };
@@ -1704,10 +1697,25 @@
       const l1 = (document.getElementById("engraverLine1")?.value || "").trim(), l2 = (document.getElementById("engraverLine2")?.value || "").trim();
       const font = document.getElementById("engraverFont")?.value || "Georgia, serif";
       if (uploadedPhotoImg) {
-        const lp = layers.photo, pw = 190 * (lp.scale / 100), ph = 150 * (lp.scale / 100);
-        const off = document.createElement("canvas"); off.width = 240; off.height = 190; const octx = off.getContext("2d");
-        octx.filter = `grayscale(100%) contrast(${cPct}%)`; octx.drawImage(uploadedPhotoImg, 0, 0, 240, 190);
-        ctx.save(); ctx.translate((lp.x/100)*W, (lp.y/100)*H); ctx.rotate((lp.rot*Math.PI)/180); ctx.drawImage(off, -pw/2, -ph/2, pw, ph); ctx.restore();
+        const lp = layers.photo;
+        const maxW = 200 * (lp.scale / 100), maxH = 180 * (lp.scale / 100);
+        const natW = uploadedPhotoImg.naturalWidth || uploadedPhotoImg.width || 1;
+        const natH = uploadedPhotoImg.naturalHeight || uploadedPhotoImg.height || 1;
+        const ratio = Math.min(maxW / natW, maxH / natH);
+        const pw = Math.round(natW * ratio), ph = Math.round(natH * ratio);
+
+        const off = document.createElement("canvas");
+        off.width = Math.max(1, pw);
+        off.height = Math.max(1, ph);
+        const octx = off.getContext("2d");
+        octx.filter = `grayscale(100%) contrast(${cPct}%)`;
+        octx.drawImage(uploadedPhotoImg, 0, 0, off.width, off.height);
+
+        ctx.save();
+        ctx.translate((lp.x / 100) * W, (lp.y / 100) * H);
+        ctx.rotate((lp.rot * Math.PI) / 180);
+        ctx.drawImage(off, -pw / 2, -ph / 2, pw, ph);
+        ctx.restore();
       }
       const lt = layers.text, fs = Math.round(30 * (lt.scale / 100));
       ctx.save(); ctx.translate((lt.x/100)*W, (lt.y/100)*H); ctx.rotate((lt.rot*Math.PI)/180); ctx.textAlign = "center"; ctx.fillStyle = "#f4dfc2"; ctx.shadowColor = "rgba(0,0,0,0.85)"; ctx.shadowBlur = 7; ctx.font = `bold ${fs}px ${font}`;
@@ -1725,7 +1733,7 @@
     })();
     window.downloadEngraverPreview = () => { const a = document.createElement("a"); a.href = document.getElementById("engraverCanvas").toDataURL("image/png"); a.download = `prl-${currentShape}.png`; a.click(); };
 
-    // KOMIKS JAKUBA + OCZY + ZDJĘCIE
+    // KOMIKS JAKUBA
     const COMICS = [
       { bubble: "„Prezes mówi: nie podajemy czasu realizacji. A ja mówię: laser i tak wypali, jak się nagrzeje!”", cap: "<strong>Kadr:</strong> Jakub Radkowski w Zawierciu odpala grawerkę, a na ekranie wpada kolejne zamówienie." },
       { bubble: "„Panie Areczku, klient chce zdjęcie psa na bombce 6 cm. Ja już kalibruję oczy na 200% kontrastu!”", cap: "<strong>Kadr:</strong> Nocna zmiana na warsztacie PRL w Zawierciu." },
@@ -1751,7 +1759,8 @@
       ];
       panel.classList.remove("funny-gag"); void panel.offsetWidth; panel.classList.add("funny-gag");
       photoBox.classList.add("funny-spin");
-      setTimeout(() => photoBox.classList.remove("funny-spin"), 1400);
+      clearTimeout(window.__funnySpinTimer);
+      window.__funnySpinTimer = setTimeout(() => photoBox.classList.remove("funny-spin"), 1600);
       eyeL.classList.add("blink"); eyeR.classList.add("blink");
       setTimeout(() => { eyeL.classList.remove("blink"); eyeR.classList.remove("blink"); }, 220);
       document.getElementById("jakubGagStatus").textContent = gags[Math.floor(Math.random() * gags.length)];
@@ -1800,9 +1809,9 @@
       const sub = cart.reduce((s,c)=>s+c.priceNum*c.qty,0), disc = discountUnlocked?Math.round(sub*0.1):0;
       const shipCost = Number(document.getElementById("orderShippingSelect").options[document.getElementById("orderShippingSelect").selectedIndex]?.dataset?.ship || 0), total = sub - disc + shipCost;
 
-      const orders = JSON.parse(localStorage.getItem("prl_orders_local_v1") || "[]");
+      const orders = safeReadJSON("prl_orders_local_v1", []);
       orders.unshift({ code, client: `${name} (${phone}${email?", "+email:""})`, item: `${cart.length} poz. — ${total} zł`, note: `Dostawa: ${ship} | Adres: ${address||"-"}\n${itemsText}\nUwagi: ${notes||"-"}`, status: "Nowe" });
-      localStorage.setItem("prl_orders_local_v1", JSON.stringify(orders.slice(0, 100)));
+      safeWriteJSON("prl_orders_local_v1", orders.slice(0, 100));
       if (typeof window.renderPartnerOrders === "function") window.renderPartnerOrders();
       notifyAllPartners(`Nowe zamówienie ${code}`, `${name} • ${total} zł → ${EMAIL}`);
 
@@ -1835,31 +1844,43 @@
     function switchOfferView(m) { document.getElementById("tabOfferCardsBtn").classList.toggle("active", m==="cards"); document.getElementById("tabOfferPdfBtn").classList.toggle("active", m==="pdf"); document.getElementById("offerCardsContainer").style.display = m==="cards"?"block":"none"; document.getElementById("offerPdfContainer").style.display = m==="pdf"?"block":"none"; }
     function toggleExtraSection(id, force) { const s = document.getElementById(id); if (!s) return; const n = typeof force==="boolean"?force:s.style.display==="none"; s.style.display = n?"flex":"none"; if (n) s.scrollIntoView({ behavior: "smooth" }); }
 
-    // PANEL WSPÓLNIKÓW
+    // PANEL WSPÓLNIKÓW + JITSI (9997)
     (function initPartnerPanel() {
       const PIN = "9997", MSG_KEY = "prl_firm_chat_messages_v1", USER_KEY = "prl_firm_chat_user_v1";
       const ch = ("BroadcastChannel" in window) ? new BroadcastChannel("prl_firm_chat_channel") : null;
       let filter = "all";
       const esc = s => String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
       const curUser = () => document.getElementById("partnerCurrentUser")?.value || localStorage.getItem(USER_KEY) || "Jakub Radkowski";
-      const readMsgs = () => { try { const d = JSON.parse(localStorage.getItem(MSG_KEY)||"[]"); if (Array.isArray(d)&&d.length) return d; } catch(_){} const seed=[{id:"s1",from:"Jakub Radkowski",to:"Wszyscy",text:"Czat i zamówienia gotowe.",ts:new Date().toLocaleString("pl-PL"),readBy:["Jakub Radkowski"]}]; localStorage.setItem(MSG_KEY,JSON.stringify(seed)); return seed; };
-      const writeMsgs = l => { localStorage.setItem(MSG_KEY,JSON.stringify(l.slice(-300))); if (ch) ch.postMessage({type:"sync"}); };
+      const readMsgs = () => {
+        const d = safeReadJSON(MSG_KEY, []);
+        if (Array.isArray(d) && d.length) return d;
+        const seed = [{ id: "s1", from: "Jakub Radkowski", to: "Wszyscy", text: "Czat, zamówienia i wideorozmowa Jitsi gotowe.", ts: new Date().toLocaleString("pl-PL"), readBy: ["Jakub Radkowski"] }];
+        safeWriteJSON(MSG_KEY, seed);
+        return seed;
+      };
+      const writeMsgs = l => { safeWriteJSON(MSG_KEY, l.slice(-300)); if (ch) ch.postMessage({ type: "sync" }); };
       const isUnread = (m,u) => m.from!==u && (m.to==="Wszyscy"||m.to===u) && !(Array.isArray(m.readBy)&&m.readBy.includes(u));
       const refreshBadges = () => { const u=curUser(), n=readMsgs().filter(m=>isUnread(m,u)).length; ["partnerChatUnreadBadge","partnerNavUnreadBadge"].forEach(id=>{const el=document.getElementById(id);if(el){el.textContent=String(n);el.style.display=n>0?"inline-flex":"none";}}); };
 
       window.unlockPartnerPanel = () => { if (document.getElementById("partnerPinInput").value.trim()!==PIN) { document.getElementById("partnerPinError").style.display="block"; return; } document.getElementById("partnerPinError").style.display="none"; document.getElementById("partnerLoginGate").style.display="none"; document.getElementById("partnerPanelContent").style.display="flex"; window.switchPartnerTab("orders"); };
-      window.lockPartnerPanel = () => { document.getElementById("partnerPanelContent").style.display="none"; document.getElementById("partnerLoginGate").style.display="flex"; document.getElementById("partnerPinInput").value=""; };
-      window.switchPartnerTab = t => { ["orders","video","chat"].forEach(k=>{ document.getElementById("partnerTab"+k[0].toUpperCase()+k.slice(1)).style.display = k===t?"flex":"none"; document.getElementById("partnerTab"+k[0].toUpperCase()+k.slice(1)+"Btn").classList.toggle("active",k===t); }); if(t==="orders")window.renderPartnerOrders(); if(t==="video")window.loadPartnerVideo(); if(t==="chat")window.renderPartnerChat(); };
-      window.loadPartnerVideo = () => { const v=document.getElementById("partnerVideoPlayer"), src=document.getElementById("partnerVideoUrl").value.trim(); if(v&&src){v.src=src;v.load();} };
-      window.renderPartnerOrders = () => { const el=document.getElementById("partnerOrdersList"); if(!el)return; const orders=JSON.parse(localStorage.getItem("prl_orders_local_v1")||"[]"); el.innerHTML = orders.length ? orders.map(o=>`<div class="client-order-card"><div style="width:100%;display:flex;justify-content:space-between;gap:8px;"><strong style="color:var(--wood-bright);">${esc(o.code)} — ${esc(o.item)}</strong><span class="pay-tag">${esc(o.status)}</span></div><div style="font-size:0.8rem;color:var(--muted);white-space:pre-line;">${esc(o.client)}\n${esc(o.note)}</div></div>`).join("") : '<div class="payment-row" style="color:var(--muted);">Brak zapisanych zamówień.</div>'; };
-      window.onPartnerUserChange = () => { localStorage.setItem(USER_KEY,curUser()); refreshBadges(); window.renderPartnerChat(); };
+      window.lockPartnerPanel = () => { document.getElementById("partnerPanelContent").style.display="none"; document.getElementById("partnerLoginGate").style.display="flex"; document.getElementById("partnerPinInput").value=""; const fr=document.getElementById("jitsiMeetingFrame"); if(fr){fr.src="";fr.style.display="none";} };
+      window.switchPartnerTab = t => { ["orders","video","chat"].forEach(k=>{ document.getElementById("partnerTab"+k[0].toUpperCase()+k.slice(1)).style.display = k===t?"flex":"none"; document.getElementById("partnerTab"+k[0].toUpperCase()+k.slice(1)+"Btn").classList.toggle("active",k===t); }); if(t==="orders")window.renderPartnerOrders(); if(t==="chat")window.renderPartnerChat(); };
+      window.loadJitsiMeeting = () => {
+        const frame = document.getElementById("jitsiMeetingFrame");
+        if (!frame) return;
+        const name = encodeURIComponent(curUser());
+        frame.src = `https://meet.jit.si/PRL-Zawiercie-9997#userInfo.displayName="${name}"&config.prejoinPageEnabled=false`;
+        frame.style.display = "block";
+      };
+      window.renderPartnerOrders = () => { const el=document.getElementById("partnerOrdersList"); if(!el)return; const orders=safeReadJSON("prl_orders_local_v1",[]); el.innerHTML = orders.length ? orders.map(o=>`<div class="client-order-card"><div style="width:100%;display:flex;justify-content:space-between;gap:8px;"><strong style="color:var(--wood-bright);">${esc(o.code)} — ${esc(o.item)}</strong><span class="pay-tag">${esc(o.status)}</span></div><div style="font-size:0.8rem;color:var(--muted);white-space:pre-line;">${esc(o.client)}\n${esc(o.note)}</div></div>`).join("") : '<div class="payment-row" style="color:var(--muted);">Brak zapisanych zamówień.</div>'; };
+      window.onPartnerUserChange = () => { try { localStorage.setItem(USER_KEY,curUser()); } catch(_){} refreshBadges(); window.renderPartnerChat(); };
       window.setPartnerChatFilter = (m,btn) => { filter=m; document.querySelectorAll("[data-chat-filter]").forEach(b=>b.classList.remove("active")); if(btn)btn.classList.add("active"); window.renderPartnerChat(); };
       window.markPartnerMessageRead = id => { const u=curUser(), l=readMsgs(), m=l.find(x=>x.id===id); if(m){m.readBy=Array.from(new Set([...(m.readBy||[]),u]));writeMsgs(l);} refreshBadges(); window.renderPartnerChat(); };
       window.markAllPartnerMessagesRead = () => { const u=curUser(), l=readMsgs(); l.forEach(m=>{if(isUnread(m,u))m.readBy=Array.from(new Set([...(m.readBy||[]),u]));}); writeMsgs(l); refreshBadges(); window.renderPartnerChat(); };
       window.sendPartnerChatMessage = () => { const inp=document.getElementById("partnerChatInput"), text=inp.value.trim(); if(!text)return; const u=curUser(), to=document.getElementById("partnerChatRecipient").value, l=readMsgs(); l.push({id:"m-"+Date.now(),from:u,to,text,ts:new Date().toLocaleString("pl-PL"),readBy:[u]}); writeMsgs(l); inp.value=""; notifyAllPartners(`Czat PRL (${u})`, text); refreshBadges(); window.renderPartnerChat(); };
       window.renderPartnerChat = () => { const box=document.getElementById("partnerChatMessages"); if(!box)return; const u=curUser(), all=readMsgs(), unread=all.filter(m=>isUnread(m,u)).length; document.getElementById("partnerChatSummary").textContent=`Nieprzeczytane: ${unread} • Razem: ${all.length}`; const shown=filter==="unread"?all.filter(m=>isUnread(m,u)):all; box.innerHTML = shown.length ? shown.map(m=>{const un=isUnread(m,u),mine=m.from===u;return `<div class="chat-msg-card ${un?"unread":(mine?"mine":"")}"><div class="chat-msg-meta"><span><strong style="color:var(--wood-bright);">${esc(m.from)}</strong> → <strong>${esc(m.to)}</strong></span><span>${esc(m.ts)} ${un?'<span class="chat-unread-tag">Nowe</span>':""}</span></div><div>${esc(m.text)}</div>${un?`<div><button type="button" class="btn btn-ghost" style="padding:3px 9px;font-size:0.72rem;" onclick="markPartnerMessageRead('${esc(m.id)}')">Przeczytane ✓</button></div>`:""}</div>`;}).join("") : '<div style="font-size:0.84rem;color:var(--muted);">Brak wiadomości.</div>'; box.scrollTop=box.scrollHeight; };
       if(ch) ch.onmessage = () => { refreshBadges(); window.renderPartnerChat(); };
-      const su=localStorage.getItem(USER_KEY); if(su&&document.getElementById("partnerCurrentUser"))document.getElementById("partnerCurrentUser").value=su;
+      try { const su=localStorage.getItem(USER_KEY); if(su&&document.getElementById("partnerCurrentUser"))document.getElementById("partnerCurrentUser").value=su; } catch(_){}
       refreshBadges();
     })();
 
@@ -1870,7 +1891,7 @@
       const DIFF={easy:{goal:120,speed:2.2,spawn:42},medium:{goal:200,speed:3.3,spawn:31},hard:{goal:320,speed:4.8,spawn:21}};
       const cfg=()=>DIFF[document.getElementById("gameDifficulty")?.value||"medium"]||DIFF.medium;
       const hud=()=>{document.getElementById("woodStrikeStatusPill").textContent=`Wynik: ${score} / ${cfg().goal} • Życia: ${lives}`;};
-      function check(){hud();if(score>=cfg().goal&&!discountUnlocked){discountUnlocked=true;localStorage.setItem("prl_wood_strike_discount","1");renderCartAndTotals();document.getElementById("woodStrikeRewardBox").innerHTML=`🎉 <strong>Misja zaliczona!</strong> Rabat <strong>-10%</strong> (<code>PRL-WOOD10</code>) aktywny w koszyku.`;}}
+      function check(){hud();if(score>=cfg().goal&&!discountUnlocked){discountUnlocked=true;try{localStorage.setItem("prl_wood_strike_discount","1");}catch(_){}renderCartAndTotals();document.getElementById("woodStrikeRewardBox").innerHTML=`🎉 <strong>Misja zaliczona!</strong> Rabat <strong>-10%</strong> (<code>PRL-WOOD10</code>) aktywny w koszyku.`;}}
       window.setGameMode=m=>{mode=m;document.getElementById("modeCatchBtn").classList.toggle("active",m==="catch");document.getElementById("modeTargetBtn").classList.toggle("active",m==="target");resetGameState();};
       window.gameMove=d=>{dir=d;};
       window.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")dir=-1;if(e.key==="ArrowRight")dir=1;});
@@ -1886,11 +1907,11 @@
     renderFilters();
     renderGrid();
     initTeamPhotos();
-    setActiveDriveItem(DRIVE_GALLERY_ITEMS[0]);
     renderComic();
     syncSlidersFromLayer();
     drawEngraver();
     renderCartAndTotals();
+    initWelcomeJoke();
   </script>
 </body>
 </html>
