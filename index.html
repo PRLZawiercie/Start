@@ -48,7 +48,7 @@
       background: var(--bg);
       color: var(--ink);
       padding: 14px;
-      padding-bottom: 92px;
+      padding-bottom: 96px;
       line-height: 1.45;
       position: relative;
       overflow-x: hidden;
@@ -73,7 +73,7 @@
     }
 
     .page-container {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
       position: relative;
       z-index: 1;
@@ -98,11 +98,7 @@
       gap: 14px;
     }
 
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .brand-left { display: flex; align-items: center; gap: 14px; }
 
     .logo-box {
       width: 68px;
@@ -136,8 +132,8 @@
       color: var(--ink);
       border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 9px 18px;
-      font-size: 0.9rem;
+      padding: 9px 16px;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -154,6 +150,31 @@
       color: #140f0c;
       background: linear-gradient(180deg, #e3a765 0%, #c88a4b 100%);
       font-weight: 800;
+    }
+
+    .cart-badge {
+      background: #140f0c;
+      color: var(--wood-bright);
+      border: 1px solid var(--wood);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.76rem;
+      font-weight: 900;
+    }
+
+    .partner-unread-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #e03e2d;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      margin-left: 4px;
     }
 
     .lead-time-banner {
@@ -317,7 +338,7 @@
       font-weight: 700;
     }
 
-    .studio-box {
+    .studio-box, .reg-section {
       background: rgba(27, 22, 19, 0.96);
       border: 2px solid var(--wood);
       border-radius: 16px;
@@ -328,15 +349,10 @@
       gap: 14px;
     }
 
-    .studio-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
+    .reg-section { border-width: 1px; }
 
-    @media (min-width: 780px) {
-      .studio-layout { grid-template-columns: 1.15fr 0.85fr; }
-    }
+    .studio-layout { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 820px) { .studio-layout { grid-template-columns: 1.2fr 0.8fr; } }
 
     .canvas-stage {
       background: #0d0a08;
@@ -351,12 +367,16 @@
 
     canvas#engraverCanvas {
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       height: auto;
       border-radius: 10px;
       display: block;
       background: #1b1613;
+      touch-action: none;
+      cursor: grab;
     }
+
+    canvas#engraverCanvas.dragging { cursor: grabbing; }
 
     .controls-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 600px) { .controls-grid { grid-template-columns: 1fr 1fr; } }
@@ -375,8 +395,8 @@
       color: var(--ink);
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 0.9rem;
+      padding: 8px 10px;
+      font-size: 0.88rem;
     }
 
     .field input[type="file"] {
@@ -408,6 +428,16 @@
       font-weight: 700;
     }
 
+    .layer-panel {
+      background: #14100d;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
     .primary-checkout-btn {
       width: 100%;
       padding: 14px 18px;
@@ -419,14 +449,93 @@
       box-shadow: 0 8px 22px rgba(200, 138, 75, 0.28);
     }
 
-    .order-summary {
-      background: #15110e;
+    .gallery-photos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .gallery-photos-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .gallery-tile {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.83rem;
-      color: #eadcc9;
-      white-space: pre-line;
+      background: #14100d;
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .gallery-tile:hover { transform: translateY(-2px); border-color: var(--wood); }
+    .gallery-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .gallery-tile-cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 7px 10px;
+      background: linear-gradient(180deg, transparent 0%, rgba(12,9,7,0.88) 100%);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #f7ece0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 6, 5, 0.88);
+      z-index: 250;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lightbox-backdrop.open { display: flex; }
+
+    .lightbox-card {
+      background: #1a1512;
+      border: 2px solid var(--wood);
+      border-radius: 16px;
+      max-width: 760px;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lightbox-card img { width: 100%; max-height: 70vh; object-fit: contain; background: #0d0a08; }
+
+    .cart-item-row, .client-order-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .qty-box { display: inline-flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #14100d;
+      color: var(--ink);
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .payment-box {
@@ -483,15 +592,12 @@
       line-height: 1.5;
     }
 
-    .reg-section {
-      background: rgba(27, 22, 19, 0.95);
-      border: 1px solid var(--wood);
-      border-radius: 16px;
-      padding: 16px;
-      margin-top: 20px;
+    .collapsible-panel-head {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .reg-status {
@@ -510,12 +616,67 @@
       color: #ffd3cf;
     }
 
-    .collapsible-panel-head {
+    .discount-banner {
+      background: rgba(46, 139, 87, 0.22);
+      border: 1px solid var(--ok);
+      color: #d7f7e4;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      display: none;
+    }
+
+    .partner-chat-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #14100d;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .partner-chat-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .chat-msg-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.84rem;
+    }
+
+    .chat-msg-card.unread { border-color: #e03e2d; background: rgba(224, 62, 45, 0.12); }
+    .chat-msg-card.mine { border-color: var(--wood); background: rgba(200, 138, 75, 0.10); }
+
+    .chat-msg-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .chat-unread-tag {
+      background: #e03e2d;
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      text-transform: uppercase;
     }
 
     .game-wrap {
@@ -557,16 +718,6 @@
     .sticky-info { font-size: 0.78rem; color: var(--muted); }
     .sticky-info strong { display: block; font-size: 0.9rem; color: var(--ink); }
     .sticky-btns { display: flex; gap: 8px; }
-
-    .discount-banner {
-      background: rgba(46, 139, 87, 0.22);
-      border: 1px solid var(--ok);
-      color: #d7f7e4;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.84rem;
-      display: none;
-    }
   </style>
 </head>
 <body>
@@ -589,14 +740,19 @@
         </div>
       </div>
 
-      <!-- Czysta góra: bez EKIPA i Gra PRL -->
       <nav class="top-nav-strip" aria-label="Nawigacja główna">
-        <button type="button" class="top-nav-btn" onclick="openMainSection('oferta')">🪵 Oferta (wzory i ceny)</button>
-        <button type="button" class="top-nav-btn highlight" onclick="openMainSection('customizer')">✏️ Kreator graweru i zdjęć</button>
-        <button type="button" class="top-nav-btn" onclick="openMainSection('galeria')">🖼️ Galeria gotowych prac</button>
+        <button type="button" class="top-nav-btn" onclick="openMainSection('oferta')">🪵 Oferta</button>
+        <button type="button" class="top-nav-btn highlight" onclick="openMainSection('customizer')">✏️ Kreator graweru</button>
+        <button type="button" class="top-nav-btn" onclick="openMainSection('galeria')">🖼️ Galeria prac</button>
+        <button type="button" class="top-nav-btn" onclick="openMainSection('koszyk')">
+          🛒 Koszyk <span class="cart-badge" id="topCartCount">0</span>
+        </button>
+        <button type="button" class="top-nav-btn" onclick="toggleExtraSection('panel-wspolnikow', true)" style="border-color:var(--wood-bright);">
+          🔐 Wspólnicy <span id="partnerNavUnreadBadge" class="partner-unread-badge" style="display:none;">0</span>
+        </button>
         <button type="button" class="top-nav-btn" onclick="toggleExtraSection('regulamin', true)">📜 Regulamin</button>
         <button type="button" class="top-nav-btn" onclick="toggleExtraSection('reklamacje', true)">⚖️ Reklamacje</button>
-        <button type="button" class="top-nav-btn" onclick="toggleExtraSection('apk-android', true)">📱 Aplikacja Android</button>
+        <button type="button" class="top-nav-btn" onclick="toggleExtraSection('apk-android', true)">📱 Android APK</button>
       </nav>
     </header>
 
@@ -607,16 +763,16 @@
       </div>
       <div class="lead-time-item">
         <span>🔥</span>
-        <div><strong>Wypalanie laserowe:</strong> wgraj zdjęcie lub wpisz napis (np. <em>Daleka 17 Zawiercie</em>) i zamów.</div>
+        <div><strong>Wypalanie laserowe:</strong> wgraj zdjęcie lub wpisz napis (np. <em>Kowalski 14 • Pamiątka PRL</em>) i dorzuć do koszyka.</div>
       </div>
     </div>
 
-    <!-- KATALOG PRODUKTÓW Z OPCJĄ ZAMÓWIENIA -->
+    <!-- KATALOG PRODUKTÓW -->
     <section id="oferta">
       <div class="section-head">
         <div>
           <h2>Oferta pracowni — Katalog produktów</h2>
-          <small>Wybierz wyrób, wrzuć swój napis/zdjęcie w kreatorze albo kliknij „Zamów”</small>
+          <small>Wybierz wyrób, wrzuć swój napis/zdjęcie w kreatorze albo dodaj do koszyka</small>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="chip active" id="tabOfferCardsBtn" onclick="switchOfferView('cards')">Karty produktów</button>
@@ -646,28 +802,31 @@
       </div>
     </section>
 
-    <!-- KREATOR GRAWERU I WYPALANIA ZDJĘĆ (BEZ AI) -->
+    <!-- KREATOR GRAWERU: MYSZKA / DOTYK + SUWAKI -->
     <section class="studio-box" id="customizer">
       <div class="collapsible-panel-head">
         <div>
-          <h2>✏️ Kreator graweru i wypalania zdjęć (podgląd na żywo)</h2>
-          <small style="color:var(--muted);">Bez AI — używa czystych baz z repozytorium, Twojego zdjęcia i dokładnego napisu</small>
+          <h2>✏️ Kreator graweru i wypalania zdjęć (myszka + suwaki)</h2>
+          <small style="color:var(--muted);">Chwyć tekst lub zdjęcie bezpośrednio na płótnie albo precyzyjnie dostrój suwakami</small>
         </div>
-        <span class="pay-tag">Laser CO2 • Podgląd</span>
+        <span class="pay-tag">Drag &amp; Drop + Suwaki</span>
       </div>
 
       <div class="studio-layout">
         <div class="canvas-stage">
           <canvas id="engraverCanvas" width="720" height="480"></canvas>
           <div style="display:flex; flex-wrap:wrap; gap:8px; width:100%; justify-content:space-between; align-items:center;">
-            <small id="engraverHint" style="color:var(--muted);">Wskazówka: zmień napis lub wgraj zdjęcie — podgląd aktualizuje się natychmiast.</small>
-            <button type="button" class="btn btn-ghost" style="padding:6px 11px; font-size:0.78rem;" onclick="downloadEngraverPreview()">⬇️ Pobierz podgląd PNG</button>
+            <small id="engraverHint" style="color:var(--muted);">Aktywna warstwa: <strong id="activeLayerLabel" style="color:var(--wood-bright);">Tekst</strong> — przeciągnij na płótnie lub użyj suwaków.</small>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-ghost" style="padding:6px 10px; font-size:0.78rem;" onclick="resetLayerTransforms()">↺ Reset pozycji</button>
+              <button type="button" class="btn btn-ghost" style="padding:6px 10px; font-size:0.78rem;" onclick="downloadEngraverPreview()">⬇️ PNG</button>
+            </div>
           </div>
         </div>
 
         <div style="display:flex; flex-direction:column; gap:10px;">
           <div class="field">
-            <label>1. Wybierz bazę produktu</label>
+            <label>1. Baza produktu</label>
             <div class="preset-row" id="shapeButtons">
               <button type="button" class="preset-btn active" data-shape="tablica" onclick="setShape('tablica', this)">🪵 Tablica</button>
               <button type="button" class="preset-btn" data-shape="skrzynka" onclick="setShape('skrzynka', this)">📦 Skrzynka</button>
@@ -678,169 +837,265 @@
           </div>
 
           <div class="field">
-            <label for="engraverLine1">2. Napis główny (np. adres, imię, tytuł)</label>
-            <input type="text" id="engraverLine1" value="Daleka 17 Zawiercie" oninput="drawEngraver(); updateOrderPreview();" />
+            <label for="engraverLine1">2. Napis główny</label>
+            <input type="text" id="engraverLine1" value="Kowalski 14 • Pamiątka PRL" oninput="drawEngraver();" />
           </div>
 
           <div class="field">
-            <label for="engraverLine2">3. Drugi wiersz / dedykacja (opcjonalnie)</label>
-            <input type="text" id="engraverLine2" placeholder="Np. Wesołych Świąt 2026 / Za zasługi" oninput="drawEngraver(); updateOrderPreview();" />
-          </div>
-
-          <div class="controls-grid">
-            <div class="field">
-              <label for="engraverFont">Krój pisma</label>
-              <select id="engraverFont" onchange="drawEngraver();">
-                <option value="Georgia, serif">Klasyczny szeryf (tablice / dedykacje)</option>
-                <option value="system-ui, sans-serif">Nowoczesny bezszeryfowy</option>
-                <option value="'Courier New', monospace">Warsztatowy / techniczny</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="engraverFontSize">Wielkość napisu: <span id="fontSizeVal">34</span> px</label>
-              <input type="range" id="engraverFontSize" min="18" max="58" value="34" oninput="document.getElementById('fontSizeVal').textContent=this.value; drawEngraver();" />
-            </div>
+            <label for="engraverLine2">3. Drugi wiersz / dedykacja</label>
+            <input type="text" id="engraverLine2" placeholder="Np. Najlepsze życzenia / Zawiercie 2026" oninput="drawEngraver();" />
           </div>
 
           <div class="field">
-            <label for="engraverPhotoInput">4. Wgraj zdjęcie do wypalenia laserowego (np. na bombkę lub tablicę)</label>
+            <label for="engraverPhotoInput">4. Zdjęcie do wypalenia laserowego</label>
             <input type="file" id="engraverPhotoInput" accept="image/*" onchange="handleEngraverPhoto(event)" />
           </div>
 
-          <div class="controls-grid">
-            <div class="field">
-              <label for="laserContrast">Kontrast wypalania: <span id="contrastVal">135</span>%</label>
-              <input type="range" id="laserContrast" min="70" max="220" value="135" oninput="document.getElementById('contrastVal').textContent=this.value; drawEngraver();" />
+          <div class="layer-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+              <strong style="color:var(--wood-bright); font-size:0.84rem;">Pozycjonowanie warstwy</strong>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="preset-btn active" id="layerBtnText" onclick="selectLayer('text')">Aa Tekst</button>
+                <button type="button" class="preset-btn" id="layerBtnPhoto" onclick="selectLayer('photo')">🖼️ Grafika</button>
+              </div>
             </div>
-            <div class="field">
-              <label for="laserMode">Tryb wypalania zdjęcia</label>
-              <select id="laserMode" onchange="drawEngraver();">
-                <option value="burn">Wypalenie (szarości + brąz lasera)</option>
-                <option value="threshold">Kontrastowy grawer (czarno-brązowy)</option>
-              </select>
+
+            <div class="controls-grid">
+              <div class="field">
+                <label for="layerX">Pozycja X: <span id="layerXVal">50%</span></label>
+                <input type="range" id="layerX" min="10" max="90" value="50" oninput="syncLayerFromSliders()" />
+              </div>
+              <div class="field">
+                <label for="layerY">Pozycja Y: <span id="layerYVal">68%</span></label>
+                <input type="range" id="layerY" min="15" max="88" value="68" oninput="syncLayerFromSliders()" />
+              </div>
+              <div class="field">
+                <label for="layerScale">Skala / rozmiar: <span id="layerScaleVal">100%</span></label>
+                <input type="range" id="layerScale" min="40" max="200" value="100" oninput="syncLayerFromSliders()" />
+              </div>
+              <div class="field">
+                <label for="layerRot">Obrót: <span id="layerRotVal">0°</span></label>
+                <input type="range" id="layerRot" min="-45" max="45" value="0" oninput="syncLayerFromSliders()" />
+              </div>
+            </div>
+
+            <div class="controls-grid">
+              <div class="field">
+                <label for="engraverFont">Krój pisma</label>
+                <select id="engraverFont" onchange="drawEngraver();">
+                  <option value="Georgia, serif">Klasyczny szeryf</option>
+                  <option value="system-ui, sans-serif">Nowoczesny</option>
+                  <option value="'Courier New', monospace">Warsztatowy</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="laserContrast">Kontrast wypalania: <span id="contrastVal">135</span>%</label>
+                <input type="range" id="laserContrast" min="70" max="220" value="135" oninput="document.getElementById('contrastVal').textContent=this.value; drawEngraver();" />
+              </div>
             </div>
           </div>
 
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-ghost" onclick="clearEngraverPhoto()">Usuń zdjęcie</button>
-            <button type="button" class="btn btn-wood" style="flex:1;" onclick="openOrderDrawer(true); document.getElementById('orderCheckoutDrawer').scrollIntoView({behavior:'smooth'});">
-              🛒 Przejdź do zamówienia
+            <button type="button" class="btn btn-wood" style="flex:1;" onclick="addCurrentDesignToCart()">
+              🛒 Dodaj ten projekt do koszyka
             </button>
           </div>
         </div>
       </div>
-
-      <!-- FORMULARZ ZAMÓWIENIA -->
-      <div id="orderCheckoutDrawer" style="display:flex; flex-direction:column; gap:12px; background:#16110e; border:1.5px solid var(--wood); border-radius:14px; padding:14px;">
-        <div id="discountBanner" class="discount-banner">
-          🎉 Aktywny rabat <strong>-10%</strong> za misję w grze <strong>Wood Strike</strong> (kod: <code id="appliedPromoCode">PRL-WOOD10</code>)!
-        </div>
-
-        <div class="controls-grid">
-          <div class="field">
-            <label for="orderItemSelect">Wybierz wyrób</label>
-            <select id="orderItemSelect" onchange="updateOrderPreview();">
-              <option value="Tablica drewniana z grawerem (129 zł)" data-price="129">Tablica drewniana z grawerem — 129 zł</option>
-              <option value="Skrzynka drewniana z grawerem (189 zł)" data-price="189">Skrzynka drewniana z grawerem — 189 zł</option>
-              <option value="Statuetka drewniana z grawerem (149 zł)" data-price="149">Statuetka drewniana z grawerem — 149 zł</option>
-              <option value="Bombka drewniana ze zdjęciem (69 zł)" data-price="69">Bombka drewniana ze zdjęciem — 69 zł</option>
-              <option value="Książka drewniana z grawerem (199 zł)" data-price="199">Książka drewniana z grawerem — 199 zł</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="orderShippingSelect">Dostawa</label>
-            <select id="orderShippingSelect" onchange="updateOrderPreview();">
-              <option value="Paczkomat InPost (17 zł)" data-ship="17">Paczkomat InPost (17 zł)</option>
-              <option value="Kurier (20 zł)" data-ship="20">Kurier (20 zł)</option>
-              <option value="Odbiór osobisty Zawiercie (0 zł)" data-ship="0">Odbiór osobisty Zawiercie (0 zł)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="clientName">Imię i nazwisko *</label>
-            <input type="text" id="clientName" placeholder="Np. Jan Kowalski" oninput="updateOrderPreview();" />
-          </div>
-          <div class="field">
-            <label for="clientPhone">Telefon *</label>
-            <input type="text" id="clientPhone" placeholder="Np. 500 600 700" oninput="updateOrderPreview();" />
-          </div>
-          <div class="field">
-            <label for="clientEmail">E-mail</label>
-            <input type="email" id="clientEmail" placeholder="Np. jan.kowalski@email.pl" oninput="updateOrderPreview();" />
-          </div>
-          <div class="field">
-            <label for="clientAddress">Adres dostawy / kod paczkomatu</label>
-            <input type="text" id="clientAddress" placeholder="Np. Paczkomat ZAW01M lub ulica i miasto" oninput="updateOrderPreview();" />
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="orderNotes">Uwagi do graweru / kod rabatowy z gry</label>
-          <textarea id="orderNotes" rows="2" placeholder="Np. na tabliczce dokładnie: Daleka 17 Zawiercie..." oninput="updateOrderPreview();"></textarea>
-        </div>
-
-        <div class="payment-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <strong style="color:var(--wood-bright); font-size:0.95rem;">💳 Płatność (tryb testowy)</strong>
-            <span class="pay-tag">Przelew / BLIK / Odbiór</span>
-          </div>
-          <div class="payment-row">
-            <div><strong>Nr konta (test):</strong> <code style="color:var(--wood-bright);">00 0000 0000 0000 0000 0000 0000</code></div>
-            <button type="button" class="btn-copy" onclick="copyTextValue('00000000000000000000000000', this)">Kopiuj</button>
-          </div>
-          <div class="payment-row">
-            <div><strong>Tytuł przelewu:</strong> <span id="transferTitleText">Zamówienie PRL — uzupełnij imię i nazwisko</span></div>
-          </div>
-        </div>
-
-        <div class="legal-return-notice">
-          <strong>ℹ️ Zwroty:</strong> Wyroby personalizowane na zamówienie (z własnym napisem, adresem lub zdjęciem) nie podlegają zwrotowi bez podania przyczyny (art. 38 pkt 3 ustawy o prawach konsumenta).
-        </div>
-
-        <div class="order-summary" id="emailBurnInfo"></div>
-        <div id="orderSubmitStatus" class="reg-status"></div>
-
-        <button type="button" class="btn primary-checkout-btn" onclick="submitCustomerOrder()">
-          ✅ Złóż zamówienie (<span id="submitOrderBtnTotal">146 zł</span>)
-        </button>
-      </div>
     </section>
 
-    <!-- APLIKACJA ANDROID Z OSTRZEŻENIEM -->
-    <section class="reg-section" id="apk-android" style="display:none;">
-      <div class="collapsible-panel-head">
-        <div>
-          <h2>📱 Aplikacja PRL na Androida (APK)</h2>
-          <small style="color:var(--muted);">Szybki podgląd zamówień i katalogu na telefonie</small>
-        </div>
-        <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleExtraSection('apk-android', false)">Ukryj ✕</button>
-      </div>
-
-      <div class="apk-warning-box">
-        <strong>⚠️ Ostrzeżenie przed instalacją APK:</strong><br />
-        Plik <code>PRL-Zawiercie.apk</code> pochodzi spoza sklepu Google Play. Android może wyświetlić komunikat o konieczności zezwolenia na instalację z nieznanego źródła. Instaluj wyłącznie na własną odpowiedzialność i upewnij się, że pobierasz plik z oficjalnego repozytorium PRL.
-      </div>
-
-      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-        <a href="PRL-Zawiercie.apk" download="PRL-Zawiercie.apk" class="btn btn-wood">⬇️ Pobierz PRL-Zawiercie.apk</a>
-        <span style="font-size:0.8rem; color:var(--muted);">Jeśli plik nie jest jeszcze wrzucony do repozytorium, użyj wersji przeglądarkowej.</span>
-      </div>
-    </section>
-
-    <!-- GALERIA -->
-    <section class="reg-section" id="galeria" style="display:none;">
+    <!-- GALERIA: SAME ZDJĘCIA GOTOWYCH PRAC -->
+    <section class="reg-section" id="galeria">
       <div class="collapsible-panel-head">
         <div>
           <h2>🖼️ Galeria gotowych prac</h2>
-          <small style="color:var(--muted);">Foldery realizacji na Dysku Google</small>
+          <small style="color:var(--muted);">Kliknij zdjęcie, aby powiększyć lub wrzucić bazę do kreatora</small>
         </div>
-        <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleExtraSection('galeria', false)">Ukryj ✕</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;" id="galleryCatChips">
+          <button type="button" class="chip active" onclick="filterGallery('Wszystkie', this)">Wszystkie</button>
+          <button type="button" class="chip" onclick="filterGallery('Tablice', this)">Tablice</button>
+          <button type="button" class="chip" onclick="filterGallery('Skrzynki', this)">Skrzynki</button>
+          <button type="button" class="chip" onclick="filterGallery('Statuetki', this)">Statuetki</button>
+          <button type="button" class="chip" onclick="filterGallery('Bombki', this)">Bombki</button>
+          <button type="button" class="chip" onclick="filterGallery('Książki', this)">Książki</button>
+        </div>
       </div>
-      <div style="display:flex; flex-wrap:wrap; gap:8px;">
-        <a href="https://drive.google.com/drive/folders/1YlH7fglp8TuKzo2IeKKJqMWlVyVRfTW-?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">📦 Skrzynki ↗</a>
-        <a href="https://drive.google.com/drive/folders/1EuNpCvF7ivlWCaVNk3lUWNi-3rrM3Swo?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">🏆 Statuetki ↗</a>
-        <a href="https://drive.google.com/drive/folders/1aLJhUNjrPcRP_7pZp-QaJ2fbqKA-j1W_?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">🪵 Tablice ↗</a>
-        <a href="https://drive.google.com/drive/folders/1jrcP2v-WJhTthZrezmCOiOhhwxSJH32K?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">📖 Książki ↗</a>
+      <div class="gallery-photos-grid" id="galleryPhotosGrid"></div>
+    </section>
+
+    <!-- KOSZYK I ZAMÓWIENIE -->
+    <section class="studio-box" id="koszyk">
+      <div class="collapsible-panel-head">
+        <div>
+          <h2>🛒 Koszyk i zamówienie</h2>
+          <small style="color:var(--muted);">Wysyłka na <strong>prlzawiercie@gmail.com</strong> (FormSubmit + backup mailto)</small>
+        </div>
+        <button type="button" class="btn btn-ghost" style="padding:6px 11px; font-size:0.78rem;" onclick="clearCart()">Wyczyść koszyk</button>
       </div>
+
+      <div id="discountBanner" class="discount-banner">
+        🎉 Aktywny rabat <strong>-10%</strong> za misję w grze <strong>Wood Strike</strong> (kod: <code>PRL-WOOD10</code>).
+      </div>
+
+      <div id="cartItemsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label for="orderShippingSelect">Dostawa</label>
+          <select id="orderShippingSelect" onchange="renderCartAndTotals();">
+            <option value="Paczkomat InPost (17 zł)" data-ship="17">Paczkomat InPost (17 zł)</option>
+            <option value="Kurier (20 zł)" data-ship="20">Kurier (20 zł)</option>
+            <option value="Odbiór osobisty Zawiercie (0 zł)" data-ship="0">Odbiór osobisty Zawiercie (0 zł)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="clientName">Imię i nazwisko *</label>
+          <input type="text" id="clientName" placeholder="Np. Jan Kowalski" oninput="renderCartAndTotals();" />
+        </div>
+        <div class="field">
+          <label for="clientPhone">Telefon *</label>
+          <input type="text" id="clientPhone" placeholder="Np. 500 600 700" />
+        </div>
+        <div class="field">
+          <label for="clientEmail">E-mail</label>
+          <input type="email" id="clientEmail" placeholder="Np. jan.kowalski@email.pl" />
+        </div>
+        <div class="field">
+          <label for="clientAddress">Adres dostawy / kod paczkomatu</label>
+          <input type="text" id="clientAddress" placeholder="Np. Paczkomat ZAW01M lub ulica i miasto" />
+        </div>
+        <div class="field">
+          <label for="orderNotes">Uwagi do zamówienia</label>
+          <input type="text" id="orderNotes" placeholder="Np. grawer na odwrocie, termin odbioru..." />
+        </div>
+      </div>
+
+      <div class="payment-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="color:var(--wood-bright); font-size:0.95rem;">💳 Płatność (tryb testowy)</strong>
+          <span class="pay-tag">Przelew / BLIK / Odbiór</span>
+        </div>
+        <div class="payment-row">
+          <div><strong>Nr konta (test):</strong> <code style="color:var(--wood-bright);">00 0000 0000 0000 0000 0000 0000</code></div>
+          <button type="button" class="btn-copy" onclick="copyTextValue('00000000000000000000000000', this)">Kopiuj</button>
+        </div>
+        <div class="payment-row">
+          <div><strong>Tytuł przelewu:</strong> <span id="transferTitleText">Zamówienie PRL — uzupełnij imię i nazwisko</span></div>
+        </div>
+      </div>
+
+      <div class="legal-return-notice">
+        <strong>ℹ️ Zwroty i mail:</strong> Wyroby personalizowane nie podlegają zwrotowi bez podania przyczyny (art. 38 pkt 3). Jeśli FormSubmit używasz pierwszy raz, <strong>potwierdź link aktywacyjny w skrzynce prlzawiercie@gmail.com</strong> (sprawdź też SPAM).
+      </div>
+
+      <div id="cartSummaryBox" class="payment-row" style="font-size:0.95rem;"></div>
+      <div id="orderSubmitStatus" class="reg-status"></div>
+
+      <button type="button" class="btn primary-checkout-btn" id="submitCartBtn" onclick="submitCartOrder()">
+        ✅ Złóż zamówienie i wyślij na e-mail (<span id="cartTotalBtn">0 zł</span>)
+      </button>
+    </section>
+
+    <!-- PANEL WSPÓLNIKÓW: LOGOWANIE + ZAMÓWIENIA + WIDEO + CZAT FIRMOWY -->
+    <section class="reg-section" id="panel-wspolnikow" style="display:none; border-color:var(--wood-bright);">
+      <div class="collapsible-panel-head">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h2>🔐 Panel Wspólników PRL</h2>
+          <span class="pay-tag">Zamówienia • Wideo • Czat</span>
+        </div>
+        <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleExtraSection('panel-wspolnikow', false)">Zwiń ✕</button>
+      </div>
+
+      <div id="partnerLoginGate" style="background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:10px;">
+        <p style="font-size:0.86rem; color:#eadcc9;">
+          Wpisz kod wspólników (<strong>9997</strong>), aby wejść do zamówień, materiałów wideo i czatu firmowego.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <input type="password" id="partnerPinInput" placeholder="Kod wspólników..." onkeydown="if(event.key==='Enter'){event.preventDefault();unlockPartnerPanel();}" style="flex:1; min-width:190px; background:#120e0b; color:var(--ink); border:1px solid var(--wood); border-radius:10px; padding:10px 12px;" />
+          <button type="button" class="btn btn-wood" onclick="unlockPartnerPanel()">🔓 Zaloguj się</button>
+        </div>
+        <div id="partnerPinError" class="reg-status error" style="display:none;">Nieprawidłowy kod wspólników.</div>
+      </div>
+
+      <div id="partnerPanelContent" style="display:none; flex-direction:column; gap:12px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; background:rgba(46, 139, 87, 0.16); border:1px solid var(--ok); border-radius:10px; padding:9px 12px; font-size:0.84rem; color:#d7f7e4;">
+          <span>✅ Zalogowano do <strong>Panelu Wspólników PRL</strong>.</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="chip active" id="partnerTabOrdersBtn" onclick="switchPartnerTab('orders')">📦 Zamówienia</button>
+            <button type="button" class="chip" id="partnerTabVideoBtn" onclick="switchPartnerTab('video')">🎬 Wideo</button>
+            <button type="button" class="chip" id="partnerTabChatBtn" onclick="switchPartnerTab('chat')">
+              💬 Czat firmowy <span id="partnerChatUnreadBadge" class="partner-unread-badge" style="display:none;">0</span>
+            </button>
+            <button type="button" class="btn btn-ghost" style="padding:4px 10px; font-size:0.78rem;" onclick="lockPartnerPanel()">🔒 Wyloguj</button>
+          </div>
+        </div>
+
+        <div id="partnerTabOrders" style="display:flex; flex-direction:column; gap:8px;">
+          <div id="partnerOrdersList" style="display:grid; gap:8px;"></div>
+        </div>
+
+        <div id="partnerTabVideo" style="display:none; flex-direction:column; gap:10px;">
+          <div class="meta-box">
+            <strong>Instruktaż i kalibracja lasera</strong>
+            Wrzuć do repozytorium plik <code>warsztat-prl.mp4</code> (lub podaj własny link poniżej), aby odtwarzać wideo ekipy bezpośrednio w panelu.
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="partnerVideoUrl" value="warsztat-prl.mp4" placeholder="Ścieżka lub URL do MP4..." style="flex:1; min-width:200px; background:#120e0b; color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:8px 11px;" />
+            <button type="button" class="btn btn-wood" onclick="loadPartnerVideo()">▶️ Załaduj wideo</button>
+          </div>
+          <video id="partnerVideoPlayer" controls style="width:100%; max-height:380px; border-radius:12px; background:#0d0a08; border:1px solid var(--line);"></video>
+        </div>
+
+        <div id="partnerTabChat" style="display:none; flex-direction:column; gap:10px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:10px 12px;">
+            <label style="font-size:0.82rem; color:var(--wood-bright); font-weight:700; display:flex; align-items:center; gap:6px;">
+              👤 Konto:
+              <select id="partnerCurrentUser" onchange="onPartnerUserChange()" style="background:#120e0b; color:var(--ink); border:1px solid var(--wood); border-radius:8px; padding:5px 9px;">
+                <option value="Jakub Radkowski">Jakub Radkowski</option>
+                <option value="Jakub Leks">Jakub Leks</option>
+                <option value="Mateusz Piechowicz">Mateusz Piechowicz</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:0.78rem;" onclick="markAllPartnerMessagesRead()">✅ Oznacz wszystkie jako przeczytane</button>
+          </div>
+
+          <div class="partner-chat-shell">
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between;">
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="preset-btn active" data-chat-filter="all" onclick="setPartnerChatFilter('all', this)">Wszystkie</button>
+                <button type="button" class="preset-btn" data-chat-filter="unread" onclick="setPartnerChatFilter('unread', this)">Nieprzeczytane</button>
+              </div>
+              <small id="partnerChatSummary" style="color:var(--muted); font-size:0.76rem;"></small>
+            </div>
+
+            <div class="partner-chat-messages" id="partnerChatMessages"></div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px; border-top:1px solid var(--line); padding-top:10px;">
+              <select id="partnerChatRecipient" style="background:#120e0b; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:6px 10px;">
+                <option value="Wszyscy">👥 Wszyscy</option>
+                <option value="Jakub Radkowski">Jakub Radkowski</option>
+                <option value="Jakub Leks">Jakub Leks</option>
+                <option value="Mateusz Piechowicz">Mateusz Piechowicz</option>
+              </select>
+              <input type="text" id="partnerChatInput" placeholder="Napisz wiadomość do ekipy..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendPartnerChatMessage();}" style="flex:1; min-width:190px; background:#120e0b; color:var(--ink); border:1px solid var(--wood); border-radius:10px; padding:9px 12px;" />
+              <button type="button" class="btn btn-wood" onclick="sendPartnerChatMessage()">Wyślij ↗</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANDROID APK -->
+    <section class="reg-section" id="apk-android" style="display:none;">
+      <div class="collapsible-panel-head">
+        <h2>📱 Aplikacja PRL na Androida (APK)</h2>
+        <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleExtraSection('apk-android', false)">Ukryj ✕</button>
+      </div>
+      <div class="apk-warning-box">
+        <strong>⚠️ Ostrzeżenie przed instalacją APK:</strong> Plik <code>PRL-Zawiercie.apk</code> pochodzi spoza Google Play. Android może poprosić o zezwolenie na instalację z nieznanego źródła — instaluj wyłącznie na własną odpowiedzialność.
+      </div>
+      <div><a href="PRL-Zawiercie.apk" download="PRL-Zawiercie.apk" class="btn btn-wood">⬇️ Pobierz PRL-Zawiercie.apk</a></div>
     </section>
 
     <!-- REGULAMIN & REKLAMACJE -->
@@ -850,7 +1105,7 @@
         <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleExtraSection('regulamin', false)">Ukryj ✕</button>
       </div>
       <p style="font-size:0.85rem; color:#eadcc9;">
-        Wyroby personalizowane (napisy, adresy, grawerowane zdjęcia) są wykonywane na indywidualne zamówienie i nie podlegają zwrotowi bez podania przyczyny (art. 38 pkt 3 ustawy o prawach konsumenta). Kontakt: <strong>prlzawiercie@gmail.com</strong>.
+        Wyroby personalizowane są wykonywane na indywidualne zamówienie i nie podlegają zwrotowi bez podania przyczyny (art. 38 pkt 3 ustawy o prawach konsumenta). Kontakt: <strong>prlzawiercie@gmail.com</strong>.
       </p>
     </section>
 
@@ -860,18 +1115,18 @@
         <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleExtraSection('reklamacje', false)">Ukryj ✕</button>
       </div>
       <p style="font-size:0.85rem; color:#eadcc9;">
-        W razie uszkodzenia w transporcie lub błędu po stronie pracowni wyślij zdjęcia na <strong>prlzawiercie@gmail.com</strong>. Rozpatrujemy do 14 dni kalendarzowych.
+        Zgłoszenia reklamacyjne ze zdjęciami wyślij na <strong>prlzawiercie@gmail.com</strong>. Rozpatrujemy do 14 dni kalendarzowych.
       </p>
     </section>
 
-    <!-- WOOD STRIKE: 2 GRY W JEDNYM + POZIOMY + MISJA NA 10% ZNIŻKI -->
+    <!-- WOOD STRIKE -->
     <section class="reg-section" id="gra">
       <div class="collapsible-panel-head">
         <div>
           <h2>🎮 Wood Strike — Misja na 10% zniżki</h2>
-          <small style="color:var(--muted);">Wybierz tryb i poziom: ukończ misję, aby odblokować kod <strong>PRL-WOOD10</strong> (-10%)</small>
+          <small style="color:var(--muted);">Ukończ misję, aby odblokować kod <strong>PRL-WOOD10</strong> (-10% w koszyku)</small>
         </div>
-        <span class="pay-tag" id="woodStrikeStatusPill">Misja: 0 / cel</span>
+        <span class="pay-tag" id="woodStrikeStatusPill">Wynik: 0 / 200</span>
       </div>
 
       <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
@@ -879,39 +1134,35 @@
           <button type="button" class="chip active" id="modeCatchBtn" onclick="setGameMode('catch')">🪵 Łapanie desek</button>
           <button type="button" class="chip" id="modeTargetBtn" onclick="setGameMode('target')">🎯 Laser Target</button>
         </div>
-        <div style="display:flex; gap:6px; align-items:center;">
-          <label for="gameDifficulty" style="font-size:0.8rem; color:var(--wood-bright); font-weight:700;">Poziom:</label>
-          <select id="gameDifficulty" onchange="resetGameState();" style="background:var(--surface-2); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:6px 10px;">
-            <option value="easy">Łatwy (cel: 120 pkt)</option>
-            <option value="medium" selected>Średni (cel: 200 pkt)</option>
-            <option value="hard">Hardcore (cel: 320 pkt)</option>
-          </select>
-        </div>
+        <select id="gameDifficulty" onchange="resetGameState();" style="background:var(--surface-2); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:6px 10px;">
+          <option value="easy">Łatwy (120 pkt)</option>
+          <option value="medium" selected>Średni (200 pkt)</option>
+          <option value="hard">Hardcore (320 pkt)</option>
+        </select>
       </div>
 
       <div class="game-wrap">
         <canvas id="prlGameCanvas" width="640" height="320"></canvas>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
           <button type="button" class="btn btn-wood" onclick="startWoodStrike()">▶️ Start / Restart</button>
           <button type="button" class="btn btn-ghost" onmousedown="gameMove(-1)" onmouseup="gameMove(0)" ontouchstart="gameMove(-1)" ontouchend="gameMove(0)">⬅️ Lewo</button>
           <button type="button" class="btn btn-ghost" onmousedown="gameMove(1)" onmouseup="gameMove(0)" ontouchstart="gameMove(1)" ontouchend="gameMove(0)">Prawo ➡️</button>
         </div>
         <div id="woodStrikeRewardBox" style="font-size:0.84rem; color:var(--muted); text-align:center;">
-          W <strong>Łapaniu desek</strong> łap 🪵 (+15) i ⭐ (+30), unikaj 🔥. W <strong>Laser Target</strong> klikaj/dotykaj celów 🪵 zanim znikną!
+          W <strong>Łapaniu desek</strong> łap 🪵 (+15) i ⭐ (+30), unikaj 🔥. W <strong>Laser Target</strong> klikaj cele 🎯.
         </div>
       </div>
     </section>
 
-    <!-- DOLNA STREFA: EKIPA, APK, DOKUMENTY -->
     <section class="reg-section" style="border-color:var(--line);">
       <div class="collapsible-panel-head">
         <div>
-          <strong style="color:var(--wood-bright);">Ekipa i dodatki PRL</strong>
-          <div style="font-size:0.8rem; color:var(--muted);">Piechowicz • Radkowski • Leks • Zawiercie</div>
+          <strong style="color:var(--wood-bright);">Ekipa PRL Zawiercie</strong>
+          <div style="font-size:0.8rem; color:var(--muted);">Piechowicz • Radkowski • Leks</div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:7px;">
-          <button type="button" class="chip" onclick="toggleExtraSection('apk-android', true)">📱 Aplikacja Android</button>
-          <button type="button" class="chip" onclick="toggleExtraSection('galeria', true)">🖼️ Galeria</button>
+          <button type="button" class="chip" onclick="toggleExtraSection('panel-wspolnikow', true)">🔐 Panel Wspólników</button>
+          <button type="button" class="chip" onclick="toggleExtraSection('apk-android', true)">📱 Android APK</button>
           <button type="button" class="chip" onclick="toggleExtraSection('regulamin', true)">📜 Regulamin</button>
           <button type="button" class="chip" onclick="toggleExtraSection('reklamacje', true)">⚖️ Reklamacje</button>
           <a href="#gra" class="chip">🎮 Wood Strike</a>
@@ -920,13 +1171,30 @@
     </section>
   </div>
 
+  <!-- LIGHTBOX GALERII -->
+  <div class="lightbox-backdrop" id="lightboxBackdrop" onclick="if(event.target===this) closeLightbox()">
+    <div class="lightbox-card">
+      <img id="lightboxImg" src="" alt="Podgląd realizacji" />
+      <div style="padding:12px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div>
+          <strong id="lightboxTitle" style="color:var(--wood-bright);"></strong>
+          <div id="lightboxCat" style="font-size:0.8rem; color:var(--muted);"></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-wood" id="lightboxUseBtn">✏️ Wrzuć do kreatora</button>
+          <button type="button" class="btn btn-ghost" onclick="closeLightbox()">Zamknij ×</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="sticky-bar">
     <div class="sticky-info">
       Czas realizacji: Nie podajemy — Prezes Zabronił :D
       <strong>prlzawiercie@gmail.com</strong>
     </div>
     <div class="sticky-btns">
-      <button type="button" class="btn btn-wood" onclick="openMainSection('customizer')">✏️ Kreator</button>
+      <button type="button" class="btn btn-wood" onclick="openMainSection('koszyk')">🛒 Koszyk (<span id="stickyCartCount">0</span>)</button>
       <a class="btn btn-mail" href="mailto:prlzawiercie@gmail.com">E-mail</a>
     </div>
   </div>
@@ -940,93 +1208,36 @@
     }
 
     const ITEMS = [
-      {
-        id: "tablica-01",
-        code: "WZÓR #01",
-        category: "Tablice",
-        title: "Tablica drewniana z napisem / adresem",
-        material: "Drewno • grawer laserowy (np. Daleka 17 Zawiercie)",
-        price: "129 zł",
-        orderOption: "Tablica drewniana z grawerem (129 zł)",
-        shape: "tablica",
-        desc: "Idealna na elewację, dom, warsztat lub prezent. Wpisz dowolny adres lub tekst w kreatorze.",
-        badge: "Tablica",
-        photoCandidates: ["Tablica.png", "tablica.png", "tablica.jpg"],
-        fallbackImage: createPlaceholderSvg("TABLICA")
-      },
-      {
-        id: "skrzynka-02",
-        code: "WZÓR #02",
-        category: "Skrzynki",
-        title: "Skrzynka drewniana z grawerem",
-        material: "Drewno naturalne • grawer laserowy",
-        price: "189 zł",
-        orderOption: "Skrzynka drewniana z grawerem (189 zł)",
-        shape: "skrzynka",
-        desc: "Skrzynka na pamiątki, wino lub ślub z dokładnym napisem i opcjonalnym zdjęciem.",
-        badge: "Skrzynka",
-        photoCandidates: ["Skrzynka.png", "skrzynka.png", "skrzynka.jpg"],
-        fallbackImage: createPlaceholderSvg("SKRZYNKA")
-      },
-      {
-        id: "statuetka-03",
-        code: "WZÓR #03",
-        category: "Statuetki",
-        title: "Statuetka drewniana z dedykacją",
-        material: "Drewno + podstawka • grawer laserowy",
-        price: "149 zł",
-        orderOption: "Statuetka drewniana z grawerem (149 zł)",
-        shape: "statuetka",
-        desc: "Na jubileusz, podziękowania lub zawody. Wpisz imię, datę i krótki tekst.",
-        badge: "Statuetka",
-        photoCandidates: ["Statuetka.png", "statuetka.png", "statuetka.jpg"],
-        fallbackImage: createPlaceholderSvg("STATUETKA")
-      },
-      {
-        id: "bombka-04",
-        code: "WZÓR #04",
-        category: "Bombki",
-        title: "Bombka drewniana ze zdjęciem",
-        material: "Sklejka / drewno • wypalanie zdjęcia laserem",
-        price: "69 zł",
-        orderOption: "Bombka drewniana ze zdjęciem (69 zł)",
-        shape: "bombka",
-        desc: "Wgraj zdjęcie bliskiej osoby i dodaj krótki napis — zobaczysz podgląd wypalania przed zakupem.",
-        badge: "Bombka",
-        photoCandidates: ["Bombka.png", "bombka.png", "Tablica.png"],
-        fallbackImage: createPlaceholderSvg("BOMBKA")
-      },
-      {
-        id: "ksiazka-05",
-        code: "WZÓR #05",
-        category: "Książki",
-        title: "Książka drewniana z grawerem",
-        material: "Drewno naturalne • grawer laserowy",
-        price: "199 zł",
-        orderOption: "Książka drewniana z grawerem (199 zł)",
-        shape: "ksiazka",
-        desc: "Pamiątkowa książka z dedykacją na rocznicę, chrzest lub ślub.",
-        badge: "Książka",
-        photoCandidates: ["Ksiazka.png", "ksiazka.png", "ksiazka.jpg"],
-        fallbackImage: createPlaceholderSvg("KSIĄŻKA")
-      }
+      { id: "tablica-01", code: "WZÓR #01", category: "Tablice", title: "Tablica drewniana z grawerem", material: "Drewno • grawer laserowy", priceNum: 129, price: "129 zł", shape: "tablica", desc: "Idealna na pamiątkę, warsztat lub prezent. Wpisz dowolny tekst w kreatorze.", badge: "Tablica", photoCandidates: ["Tablica.png", "tablica.png", "tablica.jpg"], fallbackImage: createPlaceholderSvg("TABLICA") },
+      { id: "skrzynka-02", code: "WZÓR #02", category: "Skrzynki", title: "Skrzynka drewniana z grawerem", material: "Drewno naturalne • grawer laserowy", priceNum: 189, price: "189 zł", shape: "skrzynka", desc: "Skrzynka na pamiątki, wino lub ślub z dokładnym napisem i opcjonalnym zdjęciem.", badge: "Skrzynka", photoCandidates: ["Skrzynka.png", "skrzynka.png", "skrzynka.jpg"], fallbackImage: createPlaceholderSvg("SKRZYNKA") },
+      { id: "statuetka-03", code: "WZÓR #03", category: "Statuetki", title: "Statuetka drewniana z dedykacją", material: "Drewno + podstawka • grawer laserowy", priceNum: 149, price: "149 zł", shape: "statuetka", desc: "Na jubileusz, podziękowania lub zawody. Wpisz imię, datę i krótki tekst.", badge: "Statuetka", photoCandidates: ["Statuetka.png", "statuetka.png", "statuetka.jpg"], fallbackImage: createPlaceholderSvg("STATUETKA") },
+      { id: "bombka-04", code: "WZÓR #04", category: "Bombki", title: "Bombka drewniana ze zdjęciem", material: "Sklejka / drewno • wypalanie zdjęcia laserem", priceNum: 69, price: "69 zł", shape: "bombka", desc: "Wgraj zdjęcie i dodaj krótki napis — ustaw pozycję myszką lub suwakami.", badge: "Bombka", photoCandidates: ["Bombka.png", "bombka.png", "Tablica.png"], fallbackImage: createPlaceholderSvg("BOMBKA") },
+      { id: "ksiazka-05", code: "WZÓR #05", category: "Książki", title: "Książka drewniana z grawerem", material: "Drewno naturalne • grawer laserowy", priceNum: 199, price: "199 zł", shape: "ksiazka", desc: "Pamiątkowa książka z dedykacją na rocznicę, chrzest lub ślub.", badge: "Książka", photoCandidates: ["Ksiazka.png", "ksiazka.png", "ksiazka.jpg"], fallbackImage: createPlaceholderSvg("KSIĄŻKA") }
     ];
 
-    let activeCat = "Wszystkie";
-    let currentShape = "tablica";
-    let uploadedPhotoImg = null;
-    let baseImages = {};
+    const GALLERY_PHOTOS = [
+      { title: "Tablica z grawerem #1", cat: "Tablice", shape: "tablica", candidates: ["Tablica.png", "galeria-tablica-1.jpg", "tablica.jpg"], fallback: createPlaceholderSvg("TABLICA #1") },
+      { title: "Skrzynka na pamiątki #1", cat: "Skrzynki", shape: "skrzynka", candidates: ["Skrzynka.png", "galeria-skrzynka-1.jpg", "skrzynka.jpg"], fallback: createPlaceholderSvg("SKRZYNKA #1") },
+      { title: "Statuetka okolicznościowa #1", cat: "Statuetki", shape: "statuetka", candidates: ["Statuetka.png", "galeria-statuetka-1.jpg", "statuetka.jpg"], fallback: createPlaceholderSvg("STATUETKA #1") },
+      { title: "Bombka wypalana #1", cat: "Bombki", shape: "bombka", candidates: ["Bombka.png", "galeria-bombka-1.jpg", "Tablica.png"], fallback: createPlaceholderSvg("BOMBKA #1") },
+      { title: "Książka drewniana #1", cat: "Książki", shape: "ksiazka", candidates: ["Ksiazka.png", "galeria-ksiazka-1.jpg", "ksiazka.jpg"], fallback: createPlaceholderSvg("KSIĄŻKA #1") },
+      { title: "Realizacja warsztatowa PRL", cat: "Tablice", shape: "tablica", candidates: ["galeria-prl-1.jpg", "Tablica.png"], fallback: createPlaceholderSvg("REALIZACJA PRL") }
+    ];
+
+    let activeCat = "Wszystkie", activeGalleryCat = "Wszystkie", currentShape = "tablica";
+    let uploadedPhotoImg = null, baseImages = {};
     let discountUnlocked = localStorage.getItem("prl_wood_strike_discount") === "1";
+    let activeLayer = "text";
+    const layers = { text: { x: 50, y: 68, scale: 100, rot: 0 }, photo: { x: 50, y: 38, scale: 100, rot: 0 } };
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem("prl_cart_v1") || "[]"); } catch (_) { cart = []; }
+
+    function saveCart() { localStorage.setItem("prl_cart_v1", JSON.stringify(cart)); renderCartAndTotals(); }
 
     function loadImageWithFallback(candidates, fallbackSrc, cb) {
       let i = 0;
       const next = () => {
-        if (i >= candidates.length) {
-          const img = new Image();
-          img.onload = () => cb(img);
-          img.src = fallbackSrc;
-          return;
-        }
+        if (i >= candidates.length) { const img = new Image(); img.onload = () => cb(img); img.src = fallbackSrc; return; }
         const img = new Image();
         img.onload = () => cb(img);
         img.onerror = next;
@@ -1081,8 +1292,8 @@
             <div class="listing-foot">
               <span class="price">${item.price}</span>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-ghost" style="padding:8px 11px; font-size:0.8rem;" onclick="pickForCustomizer('${item.shape}', '${item.orderOption}')">✏️ Graweruj</button>
-                <button type="button" class="btn btn-wood" onclick="quickOrderItem('${item.shape}', '${item.orderOption}')">🛒 Zamów</button>
+                <button type="button" class="btn btn-ghost" style="padding:8px 11px; font-size:0.8rem;" onclick="pickForCustomizer('${item.shape}')">✏️ Graweruj</button>
+                <button type="button" class="btn btn-wood" onclick="addCatalogItemToCart('${item.id}')">🛒 Do koszyka</button>
               </div>
             </div>
           </div>
@@ -1092,38 +1303,92 @@
       preloadBases();
     }
 
+    window.filterGallery = function (cat, btn) {
+      activeGalleryCat = cat;
+      document.querySelectorAll("#galleryCatChips .chip").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderGallery();
+    };
+
+    function renderGallery() {
+      const grid = document.getElementById("galleryPhotosGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      const list = activeGalleryCat === "Wszystkie" ? GALLERY_PHOTOS : GALLERY_PHOTOS.filter(p => p.cat === activeGalleryCat);
+      list.forEach(p => {
+        const tile = document.createElement("div");
+        tile.className = "gallery-tile";
+        tile.innerHTML = `<img src="${p.fallback}" alt="${p.title}" loading="lazy" /><div class="gallery-tile-cap"><span>${p.title}</span><span>${p.cat}</span></div>`;
+        const imgEl = tile.querySelector("img");
+        loadImageWithFallback(p.candidates, p.fallback, (img) => { imgEl.src = img.src; });
+        tile.onclick = () => openLightbox(imgEl.src, p.title, p.cat, p.shape);
+        grid.appendChild(tile);
+      });
+    }
+
+    function openLightbox(src, title, cat, shape) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxTitle").textContent = title;
+      document.getElementById("lightboxCat").textContent = `Kategoria: ${cat}`;
+      document.getElementById("lightboxUseBtn").onclick = () => { closeLightbox(); pickForCustomizer(shape); };
+      document.getElementById("lightboxBackdrop").classList.add("open");
+    }
+
+    window.closeLightbox = function () { document.getElementById("lightboxBackdrop").classList.remove("open"); };
+
     window.setShape = function (shape, btnEl) {
       currentShape = shape;
       document.querySelectorAll("#shapeButtons .preset-btn").forEach(b => b.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
-      const item = ITEMS.find(i => i.shape === shape);
-      if (item) document.getElementById("orderItemSelect").value = item.orderOption;
       drawEngraver();
-      updateOrderPreview();
     };
 
-    window.pickForCustomizer = function (shape, orderOption) {
-      const btn = document.querySelector(`#shapeButtons [data-shape="${shape}"]`);
-      setShape(shape, btn);
-      document.getElementById("orderItemSelect").value = orderOption;
+    window.pickForCustomizer = function (shape) {
+      setShape(shape, document.querySelector(`#shapeButtons [data-shape="${shape}"]`));
       document.getElementById("customizer").scrollIntoView({ behavior: "smooth" });
-      updateOrderPreview();
     };
 
-    window.quickOrderItem = function (shape, orderOption) {
-      pickForCustomizer(shape, orderOption);
-      document.getElementById("orderCheckoutDrawer").scrollIntoView({ behavior: "smooth" });
+    window.selectLayer = function (layerName) {
+      activeLayer = layerName;
+      document.getElementById("layerBtnText").classList.toggle("active", layerName === "text");
+      document.getElementById("layerBtnPhoto").classList.toggle("active", layerName === "photo");
+      document.getElementById("activeLayerLabel").textContent = layerName === "text" ? "Tekst" : "Grafika";
+      syncSlidersFromLayer();
+    };
+
+    function syncSlidersFromLayer() {
+      const l = layers[activeLayer];
+      document.getElementById("layerX").value = Math.round(l.x);
+      document.getElementById("layerY").value = Math.round(l.y);
+      document.getElementById("layerScale").value = Math.round(l.scale);
+      document.getElementById("layerRot").value = Math.round(l.rot);
+      document.getElementById("layerXVal").textContent = `${Math.round(l.x)}%`;
+      document.getElementById("layerYVal").textContent = `${Math.round(l.y)}%`;
+      document.getElementById("layerScaleVal").textContent = `${Math.round(l.scale)}%`;
+      document.getElementById("layerRotVal").textContent = `${Math.round(l.rot)}°`;
+    }
+
+    window.syncLayerFromSliders = function () {
+      const l = layers[activeLayer];
+      l.x = Number(document.getElementById("layerX").value);
+      l.y = Number(document.getElementById("layerY").value);
+      l.scale = Number(document.getElementById("layerScale").value);
+      l.rot = Number(document.getElementById("layerRot").value);
+      syncSlidersFromLayer();
+      drawEngraver();
+    };
+
+    window.resetLayerTransforms = function () {
+      layers.text = { x: 50, y: 68, scale: 100, rot: 0 };
+      layers.photo = { x: 50, y: 38, scale: 100, rot: 0 };
+      syncSlidersFromLayer(); drawEngraver();
     };
 
     window.handleEngraverPhoto = function (ev) {
       const file = ev.target.files && ev.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => { uploadedPhotoImg = img; drawEngraver(); };
-        img.src = reader.result;
-      };
+      reader.onload = () => { const img = new Image(); img.onload = () => { uploadedPhotoImg = img; selectLayer("photo"); drawEngraver(); }; img.src = reader.result; };
       reader.readAsDataURL(file);
     };
 
@@ -1131,24 +1396,18 @@
       uploadedPhotoImg = null;
       const inp = document.getElementById("engraverPhotoInput");
       if (inp) inp.value = "";
-      drawEngraver();
+      selectLayer("text"); drawEngraver();
     };
 
-    function buildBurnedPhotoCanvas(img, w, h, contrastPct, mode) {
-      const off = document.createElement("canvas");
-      off.width = w;
-      off.height = h;
+    function buildBurnedPhotoCanvas(img, w, h, contrastPct) {
+      const off = document.createElement("canvas"); off.width = w; off.height = h;
       const octx = off.getContext("2d");
       octx.filter = `grayscale(100%) contrast(${contrastPct}%)`;
       octx.drawImage(img, 0, 0, w, h);
       octx.filter = "none";
-
-      const data = octx.getImageData(0, 0, w, h);
-      const px = data.data;
+      const data = octx.getImageData(0, 0, w, h); const px = data.data;
       for (let i = 0; i < px.length; i += 4) {
-        let lum = px[i];
-        if (mode === "threshold") lum = lum < 135 ? 28 : 235;
-        const t = 1 - lum / 255;
+        const t = 1 - px[i] / 255;
         px[i] = Math.round(225 * (1 - t) + 42 * t);
         px[i + 1] = Math.round(182 * (1 - t) + 22 * t);
         px[i + 2] = Math.round(132 * (1 - t) + 10 * t);
@@ -1161,350 +1420,325 @@
       const canvas = document.getElementById("engraverCanvas");
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
-      const W = canvas.width;
-      const H = canvas.height;
-
+      const W = canvas.width, H = canvas.height;
       ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = "#17120e";
-      ctx.fillRect(0, 0, W, H);
-
       const baseImg = baseImages[currentShape];
-      if (baseImg) {
-        ctx.drawImage(baseImg, 0, 0, W, H);
-        ctx.fillStyle = "rgba(18, 13, 9, 0.25)";
-        ctx.fillRect(0, 0, W, H);
-      } else {
-        ctx.fillStyle = "#c88a4b";
-        ctx.fillRect(70, 50, W - 140, H - 100);
-      }
+      if (baseImg) { ctx.drawImage(baseImg, 0, 0, W, H); ctx.fillStyle = "rgba(18, 13, 9, 0.2)"; ctx.fillRect(0, 0, W, H); }
+      else { ctx.fillStyle = "#c88a4b"; ctx.fillRect(60, 40, W - 120, H - 80); }
 
-      const contrastPct = parseInt(document.getElementById("laserContrast")?.value || "135", 10);
-      const laserMode = document.getElementById("laserMode")?.value || "burn";
+      const contrastPct = Number(document.getElementById("laserContrast")?.value || 135);
       const line1 = (document.getElementById("engraverLine1")?.value || "").trim();
       const line2 = (document.getElementById("engraverLine2")?.value || "").trim();
       const fontFamily = document.getElementById("engraverFont")?.value || "Georgia, serif";
-      const fontSize = parseInt(document.getElementById("engraverFontSize")?.value || "34", 10);
 
-      if (currentShape === "bombka") {
+      if (uploadedPhotoImg) {
+        const lp = layers.photo, pw = 190 * (lp.scale / 100), ph = 150 * (lp.scale / 100);
+        const burned = buildBurnedPhotoCanvas(uploadedPhotoImg, 240, 190, contrastPct);
         ctx.save();
-        ctx.beginPath();
-        ctx.arc(W / 2, H / 2 + 12, 145, 0, Math.PI * 2);
-        ctx.fillStyle = "#d49e62";
-        ctx.fill();
-        ctx.lineWidth = 6;
-        ctx.strokeStyle = "#5a3414";
-        ctx.stroke();
-        ctx.clip();
-
-        if (uploadedPhotoImg) {
-          const burned = buildBurnedPhotoCanvas(uploadedPhotoImg, 290, 290, contrastPct, laserMode);
-          ctx.globalAlpha = 0.85;
-          ctx.drawImage(burned, W / 2 - 145, H / 2 - 133);
-          ctx.globalAlpha = 1;
-        }
-        ctx.restore();
-      } else {
-        ctx.save();
-        ctx.fillStyle = "rgba(24, 17, 12, 0.58)";
-        ctx.fillRect(90, 92, W - 180, H - 184);
-        ctx.strokeStyle = "rgba(227, 167, 101, 0.55)";
-        ctx.lineWidth = 2;
-        ctx.strokeRect(90, 92, W - 180, H - 184);
-
-        if (uploadedPhotoImg) {
-          const burned = buildBurnedPhotoCanvas(uploadedPhotoImg, 220, 170, contrastPct, laserMode);
-          ctx.drawImage(burned, W / 2 - 110, 118);
-        }
+        ctx.translate((lp.x / 100) * W, (lp.y / 100) * H);
+        ctx.rotate((lp.rot * Math.PI) / 180);
+        ctx.drawImage(burned, -pw / 2, -ph / 2, pw, ph);
+        if (activeLayer === "photo") { ctx.strokeStyle = "#e3a765"; ctx.lineWidth = 2; ctx.setLineDash([6, 4]); ctx.strokeRect(-pw / 2, -ph / 2, pw, ph); }
         ctx.restore();
       }
 
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#f4dfc2";
-      ctx.shadowColor = "rgba(0,0,0,0.85)";
-      ctx.shadowBlur = 8;
+      const lt = layers.text, fontSize = Math.round(30 * (lt.scale / 100));
+      ctx.save();
+      ctx.translate((lt.x / 100) * W, (lt.y / 100) * H);
+      ctx.rotate((lt.rot * Math.PI) / 180);
+      ctx.textAlign = "center"; ctx.fillStyle = "#f4dfc2"; ctx.shadowColor = "rgba(0,0,0,0.85)"; ctx.shadowBlur = 7;
       ctx.font = `bold ${fontSize}px ${fontFamily}`;
-      const y1 = currentShape === "bombka" ? H / 2 + 105 : (uploadedPhotoImg ? 335 : H / 2 - 6);
-      if (line1) ctx.fillText(line1, W / 2, y1);
-
-      if (line2) {
-        ctx.font = `600 ${Math.max(16, Math.round(fontSize * 0.62))}px ${fontFamily}`;
-        ctx.fillStyle = "#e3a765";
-        ctx.fillText(line2, W / 2, y1 + Math.round(fontSize * 0.95));
-      }
-      ctx.shadowBlur = 0;
+      if (line1) ctx.fillText(line1, 0, 0);
+      if (line2) { ctx.font = `600 ${Math.max(15, Math.round(fontSize * 0.65))}px ${fontFamily}`; ctx.fillStyle = "#e3a765"; ctx.fillText(line2, 0, Math.round(fontSize * 1.05)); }
+      if (activeLayer === "text") { ctx.shadowBlur = 0; ctx.strokeStyle = "rgba(227,167,101,0.65)"; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]); ctx.strokeRect(-180 * (lt.scale / 100), -fontSize, 360 * (lt.scale / 100), fontSize * 1.85); }
+      ctx.restore();
     };
 
-    window.downloadEngraverPreview = function () {
+    (function initCanvasDrag() {
       const canvas = document.getElementById("engraverCanvas");
-      if (!canvas) return;
+      let dragging = false;
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { xPct: Math.max(10, Math.min(90, ((cx - rect.left) / rect.width) * 100)), yPct: Math.max(15, Math.min(88, ((cy - rect.top) / rect.height) * 100)) };
+      }
+      canvas.addEventListener("pointerdown", (e) => { dragging = true; canvas.classList.add("dragging"); const p = getPos(e); layers[activeLayer].x = p.xPct; layers[activeLayer].y = p.yPct; syncSlidersFromLayer(); drawEngraver(); });
+      window.addEventListener("pointermove", (e) => { if (!dragging) return; const p = getPos(e); layers[activeLayer].x = p.xPct; layers[activeLayer].y = p.yPct; syncSlidersFromLayer(); drawEngraver(); });
+      window.addEventListener("pointerup", () => { dragging = false; canvas.classList.remove("dragging"); });
+    })();
+
+    window.downloadEngraverPreview = function () {
       const a = document.createElement("a");
-      a.href = canvas.toDataURL("image/png");
+      a.href = document.getElementById("engraverCanvas").toDataURL("image/png");
       a.download = `prl-${currentShape}-grawer.png`;
       a.click();
     };
 
-    function updateOrderPreview() {
-      const sel = document.getElementById("orderItemSelect");
-      const opt = sel.options[sel.selectedIndex];
-      const basePrice = Number(opt?.dataset?.price || 129);
-      const discount = discountUnlocked ? Math.round(basePrice * 0.1) : 0;
-      const itemFinal = basePrice - discount;
+    // === KOSZYK + WYSYŁKA NA prlzawiercie@gmail.com ===
+    window.addCatalogItemToCart = function (itemId) {
+      const item = ITEMS.find(i => i.id === itemId); if (!item) return;
+      const ex = cart.find(c => c.id === item.id && !c.custom);
+      if (ex) ex.qty += 1; else cart.push({ id: item.id, title: item.title, priceNum: item.priceNum, qty: 1, custom: false, note: "" });
+      saveCart();
+    };
 
+    window.addCurrentDesignToCart = function () {
+      const item = ITEMS.find(i => i.shape === currentShape) || ITEMS[0];
+      const l1 = (document.getElementById("engraverLine1")?.value || "").trim();
+      const l2 = (document.getElementById("engraverLine2")?.value || "").trim();
+      cart.push({ id: `${item.id}-custom-${Date.now()}`, title: `${item.title} (projekt własny)`, priceNum: item.priceNum, qty: 1, custom: true, note: `Grawer: "${l1}"${l2 ? ` / "${l2}"` : ""} • foto: ${uploadedPhotoImg ? "tak" : "nie"}` });
+      saveCart();
+      document.getElementById("koszyk").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.changeCartQty = function (idx, delta) { if (!cart[idx]) return; cart[idx].qty += delta; if (cart[idx].qty <= 0) cart.splice(idx, 1); saveCart(); };
+    window.removeCartItem = function (idx) { cart.splice(idx, 1); saveCart(); };
+    window.clearCart = function () { cart = []; saveCart(); };
+
+    function renderCartAndTotals() {
+      const listEl = document.getElementById("cartItemsList");
+      const totalQty = cart.reduce((s, c) => s + c.qty, 0);
+      document.getElementById("topCartCount").textContent = String(totalQty);
+      document.getElementById("stickyCartCount").textContent = String(totalQty);
+
+      listEl.innerHTML = cart.length ? cart.map((c, idx) => `
+        <div class="cart-item-row">
+          <div>
+            <strong style="color:var(--wood-bright);">${c.title}</strong>
+            ${c.note ? `<div style="font-size:0.78rem; color:var(--muted);">${c.note}</div>` : ""}
+            <div style="font-size:0.84rem;">${c.priceNum} zł / szt.</div>
+          </div>
+          <div class="qty-box">
+            <button type="button" class="qty-btn" onclick="changeCartQty(${idx}, -1)">-</button>
+            <strong style="min-width:22px; text-align:center;">${c.qty}</strong>
+            <button type="button" class="qty-btn" onclick="changeCartQty(${idx}, 1)">+</button>
+            <button type="button" class="btn btn-ghost" style="padding:4px 9px; font-size:0.76rem;" onclick="removeCartItem(${idx})">Usuń</button>
+          </div>
+        </div>
+      `).join("") : '<div class="payment-row" style="color:var(--muted);">Koszyk jest pusty.</div>';
+
+      const subtotal = cart.reduce((s, c) => s + c.priceNum * c.qty, 0);
+      const discount = discountUnlocked ? Math.round(subtotal * 0.1) : 0;
       const shipSel = document.getElementById("orderShippingSelect");
-      const shipOpt = shipSel.options[shipSel.selectedIndex];
-      const shipCost = Number(shipOpt?.dataset?.ship || 17);
-      const total = itemFinal + shipCost;
+      const shipCost = Number(shipSel.options[shipSel.selectedIndex]?.dataset?.ship || 0);
+      const grandTotal = subtotal - discount + shipCost;
 
-      const name = (document.getElementById("clientName")?.value || "").trim();
-      const line1 = (document.getElementById("engraverLine1")?.value || "").trim();
-      const line2 = (document.getElementById("engraverLine2")?.value || "").trim();
-
-      document.getElementById("submitOrderBtnTotal").textContent = `${total} zł`;
-      document.getElementById("transferTitleText").textContent = name ? `Zamówienie PRL — ${name}` : "Zamówienie PRL — uzupełnij imię i nazwisko";
       document.getElementById("discountBanner").style.display = discountUnlocked ? "block" : "none";
-
-      document.getElementById("emailBurnInfo").textContent =
-        `• Wyrób: ${sel.value}\n` +
-        `• Dostawa: ${shipSel.value}\n` +
-        `• Baza: ${currentShape} | Zdjęcie: ${uploadedPhotoImg ? "wgrane ✓" : "brak"}\n` +
-        `• Napis główny: "${line1 || "-"}" | Drugi wiersz: "${line2 || "-"}"\n` +
-        (discountUnlocked ? `• Rabat Wood Strike (-10%): -${discount} zł (kod PRL-WOOD10)\n` : "") +
-        `• Razem do zapłaty: ${total} zł`;
+      document.getElementById("cartTotalBtn").textContent = `${grandTotal} zł`;
+      document.getElementById("cartSummaryBox").innerHTML =
+        `<div>Produkty: <strong>${subtotal} zł</strong>${discount ? ` • Rabat -10%: <strong style="color:#6ce09d;">-${discount} zł</strong>` : ""} • Dostawa: <strong>${shipCost} zł</strong></div>` +
+        `<div style="font-size:1.05rem; color:var(--wood-bright);">Razem: <strong>${grandTotal} zł</strong></div>`;
+      const name = (document.getElementById("clientName")?.value || "").trim();
+      document.getElementById("transferTitleText").textContent = name ? `Zamówienie PRL — ${name}` : "Zamówienie PRL — uzupełnij imię i nazwisko";
     }
+
+    window.submitCartOrder = function () {
+      const statusEl = document.getElementById("orderSubmitStatus");
+      const name = (document.getElementById("clientName")?.value || "").trim();
+      const phone = (document.getElementById("clientPhone")?.value || "").trim();
+      const email = (document.getElementById("clientEmail")?.value || "").trim();
+      const address = (document.getElementById("clientAddress")?.value || "").trim();
+      const notes = (document.getElementById("orderNotes")?.value || "").trim();
+      const ship = document.getElementById("orderShippingSelect")?.value || "";
+
+      if (!cart.length) { statusEl.className = "reg-status error"; statusEl.style.display = "block"; statusEl.textContent = "Koszyk jest pusty."; return; }
+      if (!name || !phone) { statusEl.className = "reg-status error"; statusEl.style.display = "block"; statusEl.textContent = "Uzupełnij imię i nazwisko oraz telefon."; return; }
+
+      const code = "PRL-" + Math.floor(1000 + Math.random() * 9000);
+      const itemsText = cart.map(c => `- ${c.title} x${c.qty} (${c.priceNum * c.qty} zł)${c.note ? " [" + c.note + "]" : ""}`).join("\n");
+      const subtotal = cart.reduce((s, c) => s + c.priceNum * c.qty, 0);
+      const discount = discountUnlocked ? Math.round(subtotal * 0.1) : 0;
+      const shipCost = Number(document.getElementById("orderShippingSelect").options[document.getElementById("orderShippingSelect").selectedIndex]?.dataset?.ship || 0);
+      const grandTotal = subtotal - discount + shipCost;
+
+      const orders = JSON.parse(localStorage.getItem("prl_orders_local_v1") || "[]");
+      orders.unshift({ code, client: `${name} (${phone}${email ? ", " + email : ""})`, item: `${cart.length} poz. — ${grandTotal} zł`, note: `Dostawa: ${ship} | Adres: ${address || "-"} | ${itemsText} | Uwagi: ${notes || "-"}`, status: "Wysłano / oczekuje" });
+      localStorage.setItem("prl_orders_local_v1", JSON.stringify(orders.slice(0, 100)));
+      if (typeof window.renderPartnerOrders === "function") window.renderPartnerOrders();
+
+      const mailSubject = `Nowe zamówienie ${code} — ${name}`;
+      const mailBody = `Zamówienie: ${code}\nKlient: ${name} | Tel: ${phone} | E-mail: ${email || "-"}\nAdres: ${address || "-"}\nDostawa: ${ship}\nRabat: ${discount ? "-10% (PRL-WOOD10)" : "brak"}\nRazem: ${grandTotal} zł\n\nPozycje:\n${itemsText}\n\nUwagi: ${notes || "-"}`;
+      const mailtoHref = `mailto:${EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+
+      statusEl.className = "reg-status"; statusEl.style.display = "block";
+      statusEl.innerHTML = `⏳ Wysyłam zamówienie <strong>${code}</strong> na <strong>${EMAIL}</strong>...`;
+
+      fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ _subject: mailSubject, _template: "table", _captcha: "false", Kod: code, Klient: name, Telefon: phone, Email: email || "-", Adres: address || "-", Dostawa: ship, Razem: `${grandTotal} zł`, Pozycje: itemsText, Uwagi: notes || "-" })
+      })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(() => {
+        statusEl.innerHTML = `✅ Zamówienie <strong>${code}</strong> wysłane na <strong>${EMAIL}</strong> (jeśli to pierwszy raz, potwierdź aktywację FormSubmit w skrzynce/SPAM). <a href="${mailtoHref}" style="color:#9ed0ff; text-decoration:underline; font-weight:700;">Kopia mailto</a>`;
+      })
+      .catch(() => {
+        statusEl.innerHTML = `⚠️ Zapisano <strong>${code}</strong> lokalnie (FormSubmit nie odpowiedział). <a href="${mailtoHref}" style="color:#9ed0ff; text-decoration:underline; font-weight:700;">📧 Wyślij zamówienie ${code} ręcznie na ${EMAIL}</a>`;
+      });
+    };
 
     window.copyTextValue = function (val, btn) {
       if (navigator.clipboard) navigator.clipboard.writeText(val).catch(() => {});
-      if (btn) {
-        const prev = btn.textContent;
-        btn.textContent = "Skopiowano ✓";
-        setTimeout(() => { btn.textContent = prev; }, 1500);
-      }
+      if (btn) { const prev = btn.textContent; btn.textContent = "Skopiowano ✓"; setTimeout(() => { btn.textContent = prev; }, 1500); }
     };
 
-    window.submitCustomerOrder = function () {
-      const name = (document.getElementById("clientName")?.value || "").trim();
-      const phone = (document.getElementById("clientPhone")?.value || "").trim();
-      const statusEl = document.getElementById("orderSubmitStatus");
-      if (!name || !phone) {
-        statusEl.className = "reg-status error";
-        statusEl.style.display = "block";
-        statusEl.textContent = "Uzupełnij imię i nazwisko oraz telefon.";
-        return;
-      }
-      const code = "PRL-" + Math.floor(1000 + Math.random() * 9000);
-      statusEl.className = "reg-status";
-      statusEl.style.display = "block";
-      statusEl.innerHTML = `✅ Zamówienie <strong>${code}</strong> zapisane. Wyślij też pobrany podgląd PNG / zdjęcie na <strong>${EMAIL}</strong>.`;
-    };
-
-    function openMainSection(target) {
-      if (target === "oferta") { switchOfferView("cards"); document.getElementById("oferta").scrollIntoView({ behavior: "smooth" }); }
-      else if (target === "customizer") document.getElementById("customizer").scrollIntoView({ behavior: "smooth" });
-      else if (target === "galeria") toggleExtraSection("galeria", true);
-    }
-
+    function openMainSection(id) { document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); }
     function switchOfferView(mode) {
       document.getElementById("tabOfferCardsBtn").classList.toggle("active", mode === "cards");
       document.getElementById("tabOfferPdfBtn").classList.toggle("active", mode === "pdf");
       document.getElementById("offerCardsContainer").style.display = mode === "cards" ? "block" : "none";
       document.getElementById("offerPdfContainer").style.display = mode === "pdf" ? "block" : "none";
     }
-
     function toggleExtraSection(id, forceState) {
-      const sec = document.getElementById(id);
-      if (!sec) return;
+      const sec = document.getElementById(id); if (!sec) return;
       const next = typeof forceState === "boolean" ? forceState : sec.style.display === "none";
       sec.style.display = next ? "flex" : "none";
       if (next) sec.scrollIntoView({ behavior: "smooth" });
     }
 
-    // === WOOD STRIKE (2 GRY W JEDNYM + POZIOMY + 10% ZNIŻKI) ===
+    // === PANEL WSPÓLNIKÓW (ZAMÓWIENIA + WIDEO + CZAT) ===
+    (function initPartnerPanel() {
+      const PIN = "9997", MSG_KEY = "prl_firm_chat_messages_v1", USER_KEY = "prl_firm_chat_user_v1";
+      const channel = ("BroadcastChannel" in window) ? new BroadcastChannel("prl_firm_chat_channel") : null;
+      let chatFilter = "all";
+      const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      const curUser = () => document.getElementById("partnerCurrentUser")?.value || localStorage.getItem(USER_KEY) || "Jakub Radkowski";
+
+      function readMsgs() {
+        try { const d = JSON.parse(localStorage.getItem(MSG_KEY) || "[]"); if (Array.isArray(d) && d.length) return d; } catch (_) {}
+        const seed = [{ id: "s1", from: "Jakub Radkowski", to: "Wszyscy", text: "Panel wspólników działa — zamówienia, wideo i czat na miejscu.", ts: new Date().toLocaleString("pl-PL"), readBy: ["Jakub Radkowski"] }];
+        localStorage.setItem(MSG_KEY, JSON.stringify(seed)); return seed;
+      }
+      function writeMsgs(l) { localStorage.setItem(MSG_KEY, JSON.stringify(l.slice(-300))); if (channel) channel.postMessage({ type: "sync" }); }
+      const isUnread = (m, u) => m.from !== u && (m.to === "Wszyscy" || m.to === u) && !(Array.isArray(m.readBy) && m.readBy.includes(u));
+
+      function refreshBadges() {
+        const u = curUser(), n = readMsgs().filter(m => isUnread(m, u)).length;
+        ["partnerChatUnreadBadge", "partnerNavUnreadBadge"].forEach(id => { const el = document.getElementById(id); if (el) { el.textContent = String(n); el.style.display = n > 0 ? "inline-flex" : "none"; } });
+      }
+
+      window.unlockPartnerPanel = function () {
+        const pin = (document.getElementById("partnerPinInput")?.value || "").trim();
+        const err = document.getElementById("partnerPinError");
+        if (pin !== PIN) { err.style.display = "block"; return; }
+        err.style.display = "none";
+        document.getElementById("partnerLoginGate").style.display = "none";
+        document.getElementById("partnerPanelContent").style.display = "flex";
+        window.switchPartnerTab("orders");
+      };
+
+      window.lockPartnerPanel = function () {
+        document.getElementById("partnerPanelContent").style.display = "none";
+        document.getElementById("partnerLoginGate").style.display = "flex";
+        document.getElementById("partnerPinInput").value = "";
+      };
+
+      window.switchPartnerTab = function (tab) {
+        document.getElementById("partnerTabOrders").style.display = tab === "orders" ? "flex" : "none";
+        document.getElementById("partnerTabVideo").style.display = tab === "video" ? "flex" : "none";
+        document.getElementById("partnerTabChat").style.display = tab === "chat" ? "flex" : "none";
+        document.getElementById("partnerTabOrdersBtn").classList.toggle("active", tab === "orders");
+        document.getElementById("partnerTabVideoBtn").classList.toggle("active", tab === "video");
+        document.getElementById("partnerTabChatBtn").classList.toggle("active", tab === "chat");
+        if (tab === "orders") window.renderPartnerOrders();
+        if (tab === "video") window.loadPartnerVideo();
+        if (tab === "chat") window.renderPartnerChat();
+      };
+
+      window.loadPartnerVideo = function () {
+        const v = document.getElementById("partnerVideoPlayer");
+        const src = (document.getElementById("partnerVideoUrl")?.value || "warsztat-prl.mp4").trim();
+        if (v && src) { v.src = src; v.load(); }
+      };
+
+      window.renderPartnerOrders = function () {
+        const el = document.getElementById("partnerOrdersList"); if (!el) return;
+        const orders = JSON.parse(localStorage.getItem("prl_orders_local_v1") || "[]");
+        el.innerHTML = orders.length ? orders.map(o => `
+          <div class="client-order-card">
+            <div style="width:100%; display:flex; justify-content:space-between; gap:8px;">
+              <strong style="color:var(--wood-bright);">${esc(o.code)} — ${esc(o.item)}</strong>
+              <span class="pay-tag">${esc(o.status)}</span>
+            </div>
+            <div style="font-size:0.8rem; color:var(--muted); white-space:pre-line;">${esc(o.client)}\n${esc(o.note)}</div>
+          </div>
+        `).join("") : '<div class="payment-row" style="color:var(--muted);">Brak zapisanych zamówień.</div>';
+      };
+
+      window.onPartnerUserChange = function () { localStorage.setItem(USER_KEY, curUser()); refreshBadges(); window.renderPartnerChat(); };
+      window.setPartnerChatFilter = function (m, btn) { chatFilter = m; document.querySelectorAll("[data-chat-filter]").forEach(b => b.classList.remove("active")); if (btn) btn.classList.add("active"); window.renderPartnerChat(); };
+      window.markPartnerMessageRead = function (id) { const u = curUser(), l = readMsgs(), m = l.find(x => x.id === id); if (m) { m.readBy = Array.from(new Set([...(m.readBy || []), u])); writeMsgs(l); } refreshBadges(); window.renderPartnerChat(); };
+      window.markAllPartnerMessagesRead = function () { const u = curUser(), l = readMsgs(); l.forEach(m => { if (isUnread(m, u)) m.readBy = Array.from(new Set([...(m.readBy || []), u])); }); writeMsgs(l); refreshBadges(); window.renderPartnerChat(); };
+      window.sendPartnerChatMessage = function () {
+        const inp = document.getElementById("partnerChatInput"), text = (inp?.value || "").trim(); if (!text) return;
+        const u = curUser(), to = document.getElementById("partnerChatRecipient")?.value || "Wszyscy", l = readMsgs();
+        l.push({ id: "m-" + Date.now(), from: u, to, text, ts: new Date().toLocaleString("pl-PL"), readBy: [u] });
+        writeMsgs(l); inp.value = ""; refreshBadges(); window.renderPartnerChat();
+      };
+      window.renderPartnerChat = function () {
+        const box = document.getElementById("partnerChatMessages"); if (!box) return;
+        const u = curUser(), all = readMsgs(), unreadCount = all.filter(m => isUnread(m, u)).length;
+        document.getElementById("partnerChatSummary").textContent = `Nieprzeczytane: ${unreadCount} • Razem: ${all.length}`;
+        const shown = chatFilter === "unread" ? all.filter(m => isUnread(m, u)) : all;
+        box.innerHTML = shown.length ? shown.map(m => {
+          const unread = isUnread(m, u), mine = m.from === u;
+          return `<div class="chat-msg-card ${unread ? "unread" : (mine ? "mine" : "")}"><div class="chat-msg-meta"><span><strong style="color:var(--wood-bright);">${esc(m.from)}</strong> → <strong>${esc(m.to)}</strong></span><span>${esc(m.ts)} ${unread ? '<span class="chat-unread-tag">Nowe</span>' : ''}</span></div><div>${esc(m.text)}</div>${unread ? `<div><button type="button" class="btn btn-ghost" style="padding:3px 9px; font-size:0.72rem;" onclick="markPartnerMessageRead('${esc(m.id)}')">Przeczytane ✓</button></div>` : ''}</div>`;
+        }).join("") : '<div style="font-size:0.84rem; color:var(--muted);">Brak wiadomości.</div>';
+        box.scrollTop = box.scrollHeight;
+      };
+      window.addEventListener("storage", e => { if (e.key === MSG_KEY) { refreshBadges(); window.renderPartnerChat(); } });
+      if (channel) channel.onmessage = () => { refreshBadges(); window.renderPartnerChat(); };
+      const savedUser = localStorage.getItem(USER_KEY);
+      if (savedUser && document.getElementById("partnerCurrentUser")) document.getElementById("partnerCurrentUser").value = savedUser;
+      refreshBadges();
+    })();
+
+    // === WOOD STRIKE ===
     (function initWoodStrike() {
-      const canvas = document.getElementById("prlGameCanvas");
-      const ctx = canvas.getContext("2d");
-      let mode = "catch";
-      let running = false;
-      let rafId = null;
-      let score = 0;
-      let lives = 3;
-      let playerX = 280;
-      let moveDir = 0;
-      let entities = [];
-      let tick = 0;
-
-      const DIFF = {
-        easy: { goal: 120, speed: 2.2, spawn: 42 },
-        medium: { goal: 200, speed: 3.3, spawn: 31 },
-        hard: { goal: 320, speed: 4.8, spawn: 21 }
-      };
-
-      function getCfg() {
-        return DIFF[document.getElementById("gameDifficulty")?.value || "medium"] || DIFF.medium;
-      }
-
-      function updateHud() {
-        const cfg = getCfg();
-        document.getElementById("woodStrikeStatusPill").textContent =
-          `Wynik: ${score} / ${cfg.goal} • Życia: ${lives}`;
-      }
-
-      function unlockDiscount() {
-        discountUnlocked = true;
-        localStorage.setItem("prl_wood_strike_discount", "1");
-        updateOrderPreview();
-        document.getElementById("woodStrikeRewardBox").innerHTML =
-          `🎉 <strong>Misja zaliczona!</strong> Odblokowano <strong>10% zniżki</strong> — kod <code style="color:var(--wood-bright);">PRL-WOOD10</code> został automatycznie uwzględniony w zamówieniu.`;
-      }
-
-      window.setGameMode = function (nextMode) {
-        mode = nextMode;
-        document.getElementById("modeCatchBtn").classList.toggle("active", mode === "catch");
-        document.getElementById("modeTargetBtn").classList.toggle("active", mode === "target");
-        resetGameState();
-      };
-
-      window.gameMove = function (dir) { moveDir = dir; };
-      window.addEventListener("keydown", e => {
-        if (e.key === "ArrowLeft") moveDir = -1;
-        if (e.key === "ArrowRight") moveDir = 1;
-      });
-      window.addEventListener("keyup", e => {
-        if (e.key === "ArrowLeft" || e.key === "ArrowRight") moveDir = 0;
-      });
-
-      canvas.addEventListener("pointerdown", (e) => {
-        if (mode !== "target" || !running) return;
-        const rect = canvas.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * canvas.width;
-        const y = ((e.clientY - rect.top) / rect.height) * canvas.height;
-        entities = entities.filter(ent => {
-          const hit = Math.hypot(ent.x - x, ent.y - y) <= ent.r + 12;
-          if (hit) {
-            if (ent.type === "spark") { lives--; }
-            else { score += ent.type === "gold" ? 35 : 20; }
-            checkMission();
-            return false;
-          }
-          return true;
-        });
-      });
-
+      const canvas = document.getElementById("prlGameCanvas"), ctx = canvas.getContext("2d");
+      let mode = "catch", running = false, rafId = null, score = 0, lives = 3, playerX = 280, moveDir = 0, entities = [], tick = 0;
+      const DIFF = { easy: { goal: 120, speed: 2.2, spawn: 42 }, medium: { goal: 200, speed: 3.3, spawn: 31 }, hard: { goal: 320, speed: 4.8, spawn: 21 } };
+      const getCfg = () => DIFF[document.getElementById("gameDifficulty")?.value || "medium"] || DIFF.medium;
+      const updateHud = () => { document.getElementById("woodStrikeStatusPill").textContent = `Wynik: ${score} / ${getCfg().goal} • Życia: ${lives}`; };
       function checkMission() {
-        const cfg = getCfg();
         updateHud();
-        if (score >= cfg.goal && !discountUnlocked) unlockDiscount();
+        if (score >= getCfg().goal && !discountUnlocked) { discountUnlocked = true; localStorage.setItem("prl_wood_strike_discount", "1"); renderCartAndTotals(); document.getElementById("woodStrikeRewardBox").innerHTML = `🎉 <strong>Misja zaliczona!</strong> Rabat <strong>-10%</strong> (<code>PRL-WOOD10</code>) aktywny w koszyku.`; }
       }
-
+      window.setGameMode = m => { mode = m; document.getElementById("modeCatchBtn").classList.toggle("active", m === "catch"); document.getElementById("modeTargetBtn").classList.toggle("active", m === "target"); resetGameState(); };
+      window.gameMove = d => { moveDir = d; };
+      window.addEventListener("keydown", e => { if (e.key === "ArrowLeft") moveDir = -1; if (e.key === "ArrowRight") moveDir = 1; });
+      window.addEventListener("keyup", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") moveDir = 0; });
+      canvas.addEventListener("pointerdown", e => {
+        if (mode !== "target" || !running) return;
+        const rect = canvas.getBoundingClientRect(), x = ((e.clientX - rect.left) / rect.width) * canvas.width, y = ((e.clientY - rect.top) / rect.height) * canvas.height;
+        entities = entities.filter(ent => { const hit = Math.hypot(ent.x - x, ent.y - y) <= ent.r + 12; if (hit) { if (ent.type === "spark") lives--; else score += ent.type === "gold" ? 35 : 20; checkMission(); return false; } return true; });
+      });
       function draw() {
-        ctx.fillStyle = "#18120e";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        if (mode === "catch") {
-          ctx.fillStyle = "#c88a4b";
-          ctx.fillRect(playerX, canvas.height - 28, 86, 14);
-          ctx.fillStyle = "#140f0c";
-          ctx.font = "bold 11px system-ui";
-          ctx.textAlign = "center";
-          ctx.fillText("PRL", playerX + 43, canvas.height - 17);
-
-          entities.forEach(ent => {
-            ctx.font = "22px sans-serif";
-            ctx.textAlign = "center";
-            ctx.fillText(ent.type === "spark" ? "🔥" : (ent.type === "gold" ? "⭐" : "🪵"), ent.x, ent.y);
-          });
-        } else {
-          entities.forEach(ent => {
-            ctx.beginPath();
-            ctx.arc(ent.x, ent.y, ent.r, 0, Math.PI * 2);
-            ctx.fillStyle = ent.type === "spark" ? "rgba(224,62,45,0.28)" : "rgba(200,138,75,0.28)";
-            ctx.fill();
-            ctx.lineWidth = 2;
-            ctx.strokeStyle = ent.type === "spark" ? "#e03e2d" : "#e3a765";
-            ctx.stroke();
-            ctx.font = "20px sans-serif";
-            ctx.textAlign = "center";
-            ctx.fillText(ent.type === "spark" ? "🔥" : (ent.type === "gold" ? "⭐" : "🎯"), ent.x, ent.y + 7);
-          });
-        }
-
-        if (!running) {
-          ctx.fillStyle = "rgba(18,15,13,0.72)";
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          ctx.fillStyle = "#e3a765";
-          ctx.font = "bold 22px system-ui";
-          ctx.textAlign = "center";
-          ctx.fillText(lives <= 0 ? `Koniec! Wynik: ${score}` : "Kliknij „Start / Restart”", canvas.width / 2, canvas.height / 2);
-        }
+        ctx.fillStyle = "#18120e"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        if (mode === "catch") { ctx.fillStyle = "#c88a4b"; ctx.fillRect(playerX, canvas.height - 28, 86, 14); entities.forEach(ent => { ctx.font = "22px sans-serif"; ctx.textAlign = "center"; ctx.fillText(ent.type === "spark" ? "🔥" : (ent.type === "gold" ? "⭐" : "🪵"), ent.x, ent.y); }); }
+        else { entities.forEach(ent => { ctx.beginPath(); ctx.arc(ent.x, ent.y, ent.r, 0, Math.PI * 2); ctx.fillStyle = ent.type === "spark" ? "rgba(224,62,45,0.28)" : "rgba(200,138,75,0.28)"; ctx.fill(); ctx.font = "20px sans-serif"; ctx.textAlign = "center"; ctx.fillText(ent.type === "spark" ? "🔥" : (ent.type === "gold" ? "⭐" : "🎯"), ent.x, ent.y + 7); }); }
+        if (!running) { ctx.fillStyle = "rgba(18,15,13,0.72)"; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = "#e3a765"; ctx.font = "bold 22px system-ui"; ctx.textAlign = "center"; ctx.fillText(lives <= 0 ? `Koniec! Wynik: ${score}` : "Kliknij „Start / Restart”", canvas.width / 2, canvas.height / 2); }
       }
-
       function loop() {
-        if (!running) return;
-        const cfg = getCfg();
-        tick++;
-
+        if (!running) return; const cfg = getCfg(); tick++;
         if (mode === "catch") {
           playerX = Math.max(8, Math.min(canvas.width - 94, playerX + moveDir * 7.5));
-          if (tick % cfg.spawn === 0) {
-            const r = Math.random();
-            const type = r < 0.25 ? "spark" : (r < 0.45 ? "gold" : "wood");
-            entities.push({ x: 24 + Math.random() * (canvas.width - 48), y: 12, vy: cfg.speed + Math.random() * 1.4, type });
-          }
+          if (tick % cfg.spawn === 0) { const r = Math.random(); entities.push({ x: 24 + Math.random() * (canvas.width - 48), y: 12, vy: cfg.speed + Math.random() * 1.4, type: r < 0.25 ? "spark" : (r < 0.45 ? "gold" : "wood") }); }
           entities.forEach(ent => { ent.y += ent.vy; });
-          entities = entities.filter(ent => {
-            const hit = ent.x >= playerX - 10 && ent.x <= playerX + 96 && ent.y >= canvas.height - 34 && ent.y <= canvas.height - 10;
-            if (hit) {
-              if (ent.type === "spark") lives--;
-              else score += ent.type === "gold" ? 30 : 15;
-              checkMission();
-              return false;
-            }
-            return ent.y < canvas.height + 20;
-          });
+          entities = entities.filter(ent => { const hit = ent.x >= playerX - 10 && ent.x <= playerX + 96 && ent.y >= canvas.height - 34 && ent.y <= canvas.height - 10; if (hit) { if (ent.type === "spark") lives--; else score += ent.type === "gold" ? 30 : 15; checkMission(); return false; } return ent.y < canvas.height + 20; });
         } else {
-          if (tick % Math.max(18, cfg.spawn + 6) === 0) {
-            const r = Math.random();
-            const type = r < 0.22 ? "spark" : (r < 0.4 ? "gold" : "target");
-            entities.push({
-              x: 40 + Math.random() * (canvas.width - 80),
-              y: 40 + Math.random() * (canvas.height - 80),
-              r: 22,
-              ttl: Math.max(45, 95 - Math.floor(cfg.speed * 10)),
-              type
-            });
-          }
-          entities.forEach(ent => { ent.ttl--; });
-          entities = entities.filter(ent => ent.ttl > 0);
+          if (tick % Math.max(18, cfg.spawn + 6) === 0) { const r = Math.random(); entities.push({ x: 40 + Math.random() * (canvas.width - 80), y: 40 + Math.random() * (canvas.height - 80), r: 22, ttl: Math.max(45, 95 - Math.floor(cfg.speed * 10)), type: r < 0.22 ? "spark" : (r < 0.4 ? "gold" : "target") }); }
+          entities.forEach(ent => { ent.ttl--; }); entities = entities.filter(ent => ent.ttl > 0);
         }
-
-        if (lives <= 0) running = false;
-        draw();
-        if (running) rafId = requestAnimationFrame(loop);
+        if (lives <= 0) running = false; draw(); if (running) rafId = requestAnimationFrame(loop);
       }
-
-      window.resetGameState = function () {
-        if (rafId) cancelAnimationFrame(rafId);
-        running = false;
-        score = 0;
-        lives = 3;
-        entities = [];
-        tick = 0;
-        updateHud();
-        draw();
-      };
-
-      window.startWoodStrike = function () {
-        resetGameState();
-        running = true;
-        loop();
-      };
-
+      window.resetGameState = () => { if (rafId) cancelAnimationFrame(rafId); running = false; score = 0; lives = 3; entities = []; tick = 0; updateHud(); draw(); };
+      window.startWoodStrike = () => { resetGameState(); running = true; loop(); };
       resetGameState();
     })();
 
-    renderFilters();
-    renderGrid();
-    updateOrderPreview();
-    drawEngraver();
+    renderFilters(); renderGrid(); renderGallery(); syncSlidersFromLayer(); drawEngraver(); renderCartAndTotals();
   </script>
 </body>
 </html>
